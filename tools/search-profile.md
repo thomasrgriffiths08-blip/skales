@@ -7,13 +7,13 @@ This is the file every SEO, GEO and page-engine agent trains on. It holds who th
 - **Person:** Tom Griffiths (also Thomas Griffiths), founder and the only builder. Instagram @tomxsystems.
 - **What it is:** a one-person UK studio that builds websites, online booking with a CRM and follow-up automation for UK service businesses, and runs Meta and Google ads that point at them.
 - **Area:** United Kingdom. The town for the single location page is still to come from Tom. No other location pages, ever.
-- **Domain:** skales.studio (bought 8 October 2026; the site runs on the github.io address until DNS is pointed).
+- **Domain:** skales.studio (bought 8 October 2026; the site has been live on it since 15 November 2026, served by Vercel).
 
 ## Facts bank (the only claims a page may make)
 1. Builds websites, online booking and follow-up automation for UK service businesses (trades and local operators).
 2. Runs Facebook and Instagram (Meta) ads, and Google search ads and Local Services Ads where the trade qualifies.
 3. One person: the person you message is the person who builds it.
-4. Thirty-six working demonstration builds run live on the site; every business in them is fictional, and each is labelled.
+4. Twelve demonstration websites and one system (six parts) run live on the site; every business in them is fictional, and each is labelled.
 5. One system a week is built in public on Instagram.
 6. Clients own their domain, code and accounts from day one; nothing is rented back to them monthly. Ad accounts are set up in the client's name.
 7. Every build is hand-coded, with no page builder and no theme.
@@ -33,7 +33,7 @@ Anything not on this list, and not already on the site, does not get published. 
 - Demos and films always carry "Fictional business · illustrative numbers".
 
 ## Do not touch
-- The cold open on the home page and the 36 demo builds in /demos/.
+- The cold open on the home page and the demo builds in /demos/.
 - /start/ (noindex, built for the Instagram bio and ads).
 - Tom's Instagram account: never visited, scraped or posted to.
 
@@ -57,6 +57,7 @@ Anything not on this list, and not already on the site, does not get published. 
 | /compare/directories/ | Checkatrade alternative, do I need a website if I am on Checkatrade, is Checkatrade worth it | Do I need a website if I am on Checkatrade? Is Checkatrade worth it? |
 | /compare/google-business-profile/ | do I need a website for Google Business Profile | Is a Google Business Profile enough without a website? |
 | /compare/facebook-page/ | Facebook page vs website | Do I need a website if I have a Facebook page? |
+| /compare/answering-services/ | call answering service, AI receptionist vs answering service | Is an AI receptionist better than an answering service? Do I need a call answering service? |
 | /for/<trade>/ | website for <trade>, booking system for <trade> | What does a website for a <trade> need? |
 | /faq/ | long-tail owner questions | All of the above, as short answers |
 | /try/<demo>/ | missed call text back demo, booking system demo | Can I try a booking system before buying? |
@@ -70,3 +71,4 @@ None of them sells the website, booking, follow-up and ads as one system: that i
 
 ## Run history
 - 2026-10-08: profile written with phase 4 (services, automations, compare, FAQ, 27 trade pages, build-time metadata check).
+- 2026-11-09: facts bank item 4 brought in line with the site (twelve websites and one system, since the 25 October rebuild); for Tom to confirm by merging.

@@ -86,6 +86,7 @@ module.exports = [
     faq: [
       ['Should I leave Checkatrade?', 'Not necessarily. Many trades use both: the directory for volume while the website builds up, and the website for the work that comes to you directly. The numbers in your CRM show when the balance has shifted.'],
       ['Is Checkatrade worth it?', 'It can be, if the jobs it brings in pay back the membership with room to spare. Log every directory enquiry in your CRM for a few months: how many came in, how many you won and what they were worth. If most of your work already comes from people searching for you by name, your own site and Google profile may be doing that job.'],
+      ['Are Bark and MyBuilder worth it for tradespeople?', 'They work differently from a listing. On lead sites like Bark and MyBuilder you pay for the chance to quote on a job that other businesses can quote for too, so you pay whether or not you win it. Log every lead in your CRM with what it cost and whether you won it, and after a few months you will know whether it pays.'],
       ['Can my directory reviews go on my website?', 'You can link to them, but reviews on your own Google Business Profile are the ones that help you in search. Review requests can send every new customer there.'],
     ],
   },
@@ -132,6 +133,30 @@ module.exports = [
       ['Is a Facebook page enough for a small business?', 'It can be at the start, or for a business that lives on word of mouth. Once you want new customers from search, bookings without the back-and-forth, or ads that pay their way, you need a website as well.'],
       ['Should I keep my Facebook page if I get a website?', 'Yes. Keep posting your work there and put the website link at the top. The page keeps your followers up to date; the website is where new customers find you, read about you and book.'],
       ['Do Facebook ads work better with a website?', 'Ads can send people to your page or to your website. Sending them to a page built for the job, with booking on it, lets you see which ads turned into booked work, which is how you know whether they are worth what you spend.'],
+    ],
+  },
+  {
+    slug: 'answering-services', them: 'a call answering service', short: 'Answering services',
+    title: 'Skales vs a call answering service',
+    description: 'A call answering service that takes messages, or an AI receptionist that books into your diary? An honest comparison, and when a person on the phone is better.',
+    card: 'A person taking messages for you, against an AI that books the job into your diary.',
+    h1: 'Skales or a call answering service?',
+    answer: 'A call answering service puts a person on your phone who takes a message or follows a simple script, and if your callers expect a human voice or the calls need judgement, that is the better choice. Skales builds an AI receptionist on your own diary, price list and rules, so it says it is an AI, books the job, sends the confirmation and passes anything unusual to you.',
+    rows: [
+      ['Who answers', 'A receptionist at the answering company', 'An AI receptionist that says it is an AI in its first sentence'],
+      ['What a call ends in', 'A message passed to you, or a booking if the service can see your diary', 'A job booked into your real diary, with a confirmation text to the caller'],
+      ['Prices on the call', 'Whatever the script tells them to say', 'Quoted from your own price list, and it says so when a job is not on it'],
+      ['When it answers', 'The hours your plan covers', 'Any hour, nights and weekends included'],
+      ['What you get after the call', 'A message by text or email', 'A written summary of every call, and anything urgent sent to your phone with the details'],
+      ['How you pay', 'A monthly plan, usually tied to the number of calls or minutes', 'A flat quote for the build, then a little per minute of calls, billed by the phone and voice providers'],
+    ],
+    them_when: ['Your callers expect to speak to a person, every time.', 'Many of your calls need judgement, such as complaints or difficult conversations, rather than a booking.', 'You only need messages taken, and there is no diary or price list to book from.'],
+    us_when: ['You want the call to end in a booked job, not a message to ring back.', 'Most of the calls you miss come out of hours or while you are on a job.', 'You want it to follow your own diary, prices and rules, and to hear about anything unusual straight away.'],
+    faq: [
+      ['Is an AI receptionist better than an answering service?', 'Not for every business. A person is better when calls need judgement or callers expect a human voice. An AI receptionist is better when most calls are bookings, prices and the questions you answer every day, because it books into your diary at any hour.'],
+      ['Will callers know they are talking to an AI?', 'Yes. It says so in its first sentence, and anyone who would rather speak to a person is told when you will ring them back.'],
+      ['Can I keep my phone number?', 'Usually, yes. Calls you do not pick up are passed to it, so customers keep ringing the number they already know.'],
+      ['Can I hear what a call sounds like first?', 'Yes. The AI page has recorded example calls for made-up businesses, with AI voices on both sides, so you can hear how a call goes before anything is set up.'],
     ],
   },
 ];
