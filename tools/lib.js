@@ -142,15 +142,15 @@ function baseGraph(){
       description: site.tagline + '. ' + site.facts[0],
       founder: { '@id': PERSON_ID }, foundingDate: site.founded,
       areaServed: { '@type': 'Country', name: site.areaServed },
-      knowsAbout: ['Web design for service businesses','Online booking systems','CRM for trades','Missed-call text-back automation','Customer follow-up automation','Trades websites','Review request automation','Facebook and Instagram advertising','Google Ads','Local SEO'],
+      knowsAbout: ['Web design for service businesses','Online booking systems','CRM for trades','Missed-call text-back automation','Customer follow-up automation','AI receptionists','AI phone agents','AI employees for small business admin','Business automation','Trades websites','Review request automation','Facebook and Instagram advertising','Google Ads','Local SEO'],
       sameAs: [site.instagram],
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: 'en-GB', areaServed: 'GB' },
       logo: { '@type': 'ImageObject', url: abs('/og/icon.png'), width: 512, height: 512 }, image: abs('/og/home.png'),
       hasOfferCatalog: { '@type': 'OfferCatalog', name: site.legalName + ' services', itemListElement: SERVICES.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': abs(`/services/${s.slug}/`) + '#service', name: s.name, url: abs(`/services/${s.slug}/`) } })) } },
     { '@type': 'Person', '@id': PERSON_ID, name: site.founder.name, alternateName: site.founder.alternateName,
       jobTitle: site.founder.jobTitle, worksFor: { '@id': ORG_ID }, url: abs('/why/'), sameAs: [site.instagram], nationality: 'GB',
-      description: `Builds the websites, booking systems and follow-up automation at ${site.name}, by hand, for UK service businesses.`,
-      knowsAbout: ['Web design', 'Online booking systems', 'CRM for service businesses', 'Missed-call text-back', 'Follow-up automation', 'Facebook and Instagram ads', 'Google Ads', 'Local SEO'] },
+      description: `Builds the websites, booking systems, AI receptionists, AI employees and automation at ${site.name}, by hand, for UK service businesses.`,
+      knowsAbout: ['Web design', 'Online booking systems', 'CRM for service businesses', 'Missed-call text-back', 'Follow-up automation', 'AI receptionists', 'AI employees', 'Business automation', 'Facebook and Instagram ads', 'Google Ads', 'Local SEO'] },
     { '@type': 'WebSite', '@id': SITE_ID, url: abs('/'), name: site.legalName, alternateName: site.name, description: site.tagline,
       publisher: { '@id': ORG_ID }, inLanguage: site.locale },
   ];
@@ -210,6 +210,7 @@ ${jsonld(nodes)}
 const NAV = [
   { key: 'work',    label: 'Work',         path: 'work/' },
   { key: 'try',     label: 'Try it',       path: 'try/' },
+  { key: 'ai',      label: 'AI',           path: 'ai/' },
   { key: 'services', label: 'Services',    path: 'services/' },
   { key: 'why',     label: 'About',        path: 'why/' },
 ];
@@ -234,17 +235,19 @@ function header(b, active){
 }
 function footer(b, o = {}){
   const link = ([t, p]) => `<a href="${/^(https?:|mailto:)/.test(p) ? p : b + p}"${/^https?:/.test(p) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
-  const work = [['All the work', 'work/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['Inbox and missed calls', 'work/inbox/'], ['Booking and the diary', 'work/booking/']];
-  const studio = [['Try it: live demos', 'try/'], ['Services', 'services/'], ['SEO and GEO', 'seo/'], ['By trade', 'for/'], ['Automations', 'automations/'], ['Compare', 'compare/'], ['Questions, answered', 'faq/'], ['About', 'why/'], ['Notes', 'notes/'], ['Book a call', 'book/'], ['Free teardown', 'teardown.html']];
+  const work = [['All the work', 'work/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
+  const services = [['All services', 'services/'], ['Websites', 'services/websites/'], ['Booking and CRM', 'services/booking-and-crm/'], ['AI receptionist', 'services/ai-receptionist/'], ['AI employees', 'services/ai-employees/'], ['Business automation', 'services/business-automation/'], ['Follow-up texts', 'services/follow-up-automation/'], ['Meta ads', 'services/meta-ads/'], ['Google ads', 'services/google-ads/']];
+  const studio = [['Every automation', 'automations/'], ['SEO and GEO', 'seo/'], ['By trade', 'for/'], ['Compare', 'compare/'], ['Questions, answered', 'faq/'], ['About', 'why/'], ['Notes', 'notes/'], ['Book a call', 'book/'], ['Free teardown', 'teardown.html']];
   const contact = [[site.email, 'mailto:' + site.email], [site.instagramHandle + ' on Instagram', site.instagram]];
   return `${o.mbar !== true ? '' : `<nav class="mbar" aria-label="Quick actions"><a href="${b}work/">The work</a><a class="go" href="${b}book/">Book a call</a></nav>`}
 <footer class="site-foot${o.dark === false ? '' : ' is-dark'}">
   <div class="wrap">
     <div class="f-top">
-      <div class="f-brand">${wordmark(b)}<p>${esc(site.tagline)}. One person, ${esc(site.areaServed)}. ${esc(workLine())} running live on this site, every business in them invented.</p></div>
+      <div class="f-brand">${wordmark(b)}<p>${esc(site.tagline)}. One person, ${esc(site.areaServed)}. ${esc(workLine())} running live on this site, every business in them invented.</p>
+        <div class="f-contact"><h2>Contact</h2>${contact.map(link).join('')}${site.whatsapp ? `<a data-wa="Hi Tom, found you through your site." href="${waHref('Hi Tom, found you through your site.')}">WhatsApp</a>` : ''}</div></div>
       <div><h2>Work</h2>${work.map(link).join('')}</div>
+      <div><h2>Services</h2>${services.map(link).join('')}</div>
       <div><h2>Studio</h2>${studio.map(link).join('')}</div>
-      <div><h2>Contact</h2>${contact.map(link).join('')}${site.whatsapp ? `<a data-wa="Hi Tom, found you through your site." href="${waHref('Hi Tom, found you through your site.')}">WhatsApp</a>` : ''}</div>
     </div>
     <div class="f-row">
       <span>&copy; <span data-year></span> ${esc(site.name)} &middot; ${esc(site.areaServed)}</span>

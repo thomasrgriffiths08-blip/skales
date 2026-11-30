@@ -58,6 +58,11 @@ const coverBg = x => {
   const [ph, ps, pl] = hsl(x.pg || '#000000');
   return ps > .3 && pl > .06 && pl < .3 && !(ph < 75 || ph > 320) ? x.pg : '#1B1C1F';
 };
+/* the website before and the one after, at the foot of a website's case page: the laptop screen from the top, so the
+   picture always starts at the header and the headline is whole (the phone clip cropped mid-headline) */
+const moreSite = (b, y, dir) => `<a class="tile cs-more" href="${b}work/${y.slug}/" data-n="${y.n}" data-kind="site">
+  <span class="cs-more-shot" style="--cv:${coverBg(y)}"><img src="${b}assets/screens/${pad(y.n)}-1200.webp" width="1200" height="750" alt="${esc(y.name)} on a laptop: ${esc(y.short)}" loading="lazy" decoding="async"></span>
+  <span class="cap"><span class="dir">${esc(dir)}</span><b>${esc(y.name)}</b><span>${esc(y.short)}</span></span></a>`;
 /* a website on /work/: its own colour behind it, the laptop screen and the phone together, then what it is and
    what it does for the owner. The phone plays its clip once as it comes into view (assets/site.js). */
 const cover = (b, x, i) => `<a class="wk-card" href="${b}work/${x.slug}/" data-view="${x.slug}" data-f="${WK_OF[x.slug]}" style="--cv:${coverBg(x)}">
@@ -143,7 +148,7 @@ ${L.header(b, 'work')}
       <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>The AI team · Kingpost</span></span>
       <picture><source media="(max-width: 640px)" srcset="${b}assets/work/ai-team-phone.webp" width="600" height="1076"><img src="${b}assets/work/ai-team-1440.webp" srcset="${b}assets/work/ai-team-800.webp 800w, ${b}assets/work/ai-team-1440.webp 1440w" sizes="(min-width: 1260px) 1200px, 92vw" width="1440" height="852" alt="The AI team demo: ten AI employees for a made-up building firm, with the hours each one saves" loading="lazy" decoding="async"></picture>
     </a>
-    <div class="wk-ai-foot"><a class="btn btn-live" href="${b}demos/ai-team/">Open the AI team</a><span>Fictional business · illustrative numbers</span></div>
+    <div class="wk-ai-foot"><a class="btn btn-live" href="${b}demos/ai-team/">Open the AI team</a><a class="tlink" href="${b}ai/">Hear the AI phone agent <span aria-hidden="true">→</span></a><span>Fictional business · illustrative numbers</span></div>
   </div>
 </section>
 <section class="hs wk-sys" id="system" aria-labelledby="h-system">
@@ -358,7 +363,7 @@ ${L.header(b, x.kind === 'site' ? 'websites' : 'system')}
     <div class="wrap inner">
       <div class="lab"><span class="sheet">More websites</span><span class="name">The one before and the one after</span></div>
       <div class="body">
-        <div class="pair">${L.tile(b, prev, { dir: 'Previous' })}${L.tile(b, next, { dir: 'Next' })}</div>
+        <div class="pair">${x.kind === 'site' ? moreSite(b, prev, 'Previous') + moreSite(b, next, 'Next') : L.tile(b, prev, { dir: 'Previous' }) + L.tile(b, next, { dir: 'Next' })}</div>
         <p class="f-note" style="margin-top:20px">${related.length ? `Same trade: ${related.map(y => `<a class="lnk" href="${b}work/${y.slug}/">${esc(y.name)}</a>`).join(', ')}. ` : ''}<a class="lnk" href="${b}work/">All ${Words(peers.length).toLowerCase()} websites</a>.</p>
       </div>
     </div>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<script>(function(){try{var h=["localhost","127.0.0.1","thomasrgriffiths08-blip.github.io","skales.studio","www.skales.studio"],r=document.referrer||"",o=r?new URL(r).hostname:"";if(o&&h.indexOf(o)>-1)return;if(/(^|[#&?])s=1(&|$)/.test(location.hash)||/(^|[#&?])s=1(&|$)/.test(location.search))return;}catch(e){}window.stop();document.documentElement.innerHTML="<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>This test page · runs inside Skales</title><style>html,body{height:100%;margin:0;background:#0E0E10;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif}main{min-height:100%;display:grid;place-items:center;padding:24px}div{max-width:42ch}p{margin:0 0 20px;color:rgba(255,255,255,.72);font-size:1.15rem;line-height:1.45;letter-spacing:-.01em}b{color:#fff;font-weight:600}a{display:inline-flex;align-items:center;height:52px;padding:0 22px;color:#141416;background:#fff;text-decoration:none;font-weight:600;border-radius:12px}small{display:block;margin-top:22px;font-size:13px;color:rgba(255,255,255,.45)}</style></head><body><main><div><p><b>This test page</b> is one of Skales’s working builds. It runs inside the site, not on its own.</p><a href=\"https://skales.studio/work/\">Open it on the site</a></div></main></body>";try{var p=location.pathname,i=p.indexOf("/demos/"),a=document.querySelector("main a");if(i>-1&&a)a.href=p.slice(0,i)+"/work/"}catch(e){}})();</script>
+<script>(function(){try{var h=["localhost","127.0.0.1","thomasrgriffiths08-blip.github.io","skales.studio","www.skales.studio"],r=document.referrer||"",o=r?new URL(r).hostname:"";if(o&&(h.indexOf(o)>-1||o===location.hostname))return;if(/(^|[#&?])s=1(&|$)/.test(location.hash)||/(^|[#&?])s=1(&|$)/.test(location.search))return;}catch(e){}window.stop();document.documentElement.innerHTML="<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>This test page · runs inside Skales</title><style>html,body{height:100%;margin:0;background:#0E0E10;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif}main{min-height:100%;display:grid;place-items:center;padding:24px}div{max-width:42ch}p{margin:0 0 20px;color:rgba(255,255,255,.72);font-size:1.15rem;line-height:1.45;letter-spacing:-.01em}b{color:#fff;font-weight:600}a{display:inline-flex;align-items:center;height:52px;padding:0 22px;color:#141416;background:#fff;text-decoration:none;font-weight:600;border-radius:12px}small{display:block;margin-top:22px;font-size:13px;color:rgba(255,255,255,.45)}</style></head><body><main><div><p><b>This test page</b> is one of Skales’s working builds. It runs inside the site, not on its own.</p><a href=\"https://skales.studio/work/\">Open it on the site</a></div></main></body>";try{var p=location.pathname,i=p.indexOf("/demos/"),a=document.querySelector("main a");if(i>-1&&a)a.href=p.slice(0,i)+"/work/"}catch(e){}})();</script>
 <!-- the same lock as every demo (tools/demo-lock.js): it only renders when reached from this site, or with #s=1 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@
 .dm-thread>*{flex:none}
 .rc-ai{display:inline-block;margin-right:6px;padding:0 4px;border:1px solid var(--line2);border-radius:4px;color:var(--tx2);font:400 11px/16px var(--mono);vertical-align:1px}
 .rc-chips{flex:none;align-self:flex-end;display:flex;gap:8px}
-.rc-chip{min-height:40px;padding:0 20px;border:1px solid var(--line2);border-radius:20px;background:#fff;color:var(--ink);font-size:15px;font-weight:500;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.rc-chip{min-height:40px;padding:0 20px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);font-size:15px;font-weight:500;transition:border-color .15s var(--ease),transform .15s var(--ease)}
 .rc-chip:hover{border-color:var(--tx4)}
 .rc-card{flex:none;align-self:stretch;margin:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .rc-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px}
@@ -34,6 +34,7 @@
 .rc-slot{display:grid;justify-items:center;gap:2px;min-height:52px;padding:8px 4px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);line-height:1.15;
   transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
 .rc-slot:hover{border-color:var(--tx4)}
+.rc-slot .st-tap.is-above{right:-8px;bottom:auto;top:-15px}
 .rc-slot small{font-size:12px;font-weight:400;color:var(--tx3)}
 .rc-slot b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
 .rc-slot.is-on{background:var(--biz);border-color:transparent;color:var(--biz-ink)}
@@ -69,7 +70,7 @@
 
 <main class="dm-main" id="main">
   <h1 class="dm-title"><span>Dan clocked off at 17:30.</span> <span>At 23:10 his assistant booked the job</span></h1>
-  <p class="rc-tag">Example tasks · confirm what you sell</p>
+  <p class="rc-tag">A scripted example for a made-up heating engineer in Leeds</p>
 
   <div class="dm-modes" role="group" aria-label="How to see it">
     <button type="button" class="dm-btn" data-dm="watch" aria-pressed="true">Watch it</button>
@@ -182,6 +183,7 @@ window.story = DemoShell.mount(document.body, {
   opening: '23:10. Dan has been asleep since 22:40.',
   result: '£95 job booked overnight, £30 deposit in. 0 minutes of Dan’s time.',
   tail: 2400,
+  threshold: 0.5,
   steps: [
     { at: 500, label: 'A text at 23:10', caption: 'A customer texts at 23:10: boiler fault, no hot water.',
       do: function(el, c){ c.show('[data-k=ask]', { from: 'right' }); c.log('23:10', 'Sam Whitfield, LS6: “F28, no hot water”'); } },
@@ -189,7 +191,7 @@ window.story = DemoShell.mount(document.body, {
       do: function(el, c){ c.show('[data-k=t1]', { from: 'left' }); } },
     { after: 1200, label: 'It answers', caption: 'The assistant answers in 2 seconds and checks it is safe to wait.',
       do: function(el, c){ c.hide('[data-k=t1]'); c.show('[data-k=q1]', { from: 'none' }); c.show('[data-k=chips]'); c.log('23:10', 'Replied in 2 seconds'); } },
-    { after: 1500, label: 'Two safety checks', waitFor: 'tap', target: '[data-k=no]', hint: 'Tap', hintAt: 'above', auto: 1300,
+    { after: 1500, label: 'Two safety checks', waitFor: 'tap', target: '[data-k=no]', hint: 'Tap', hintAt: 'left', auto: 1300,
       ask: { try: 'Your turn. You are Sam: tap No.', watch: 'Sam answers: no leak.' },
       caption: 'No leak, and the pressure is fine. It needs a visit, not a 999 call.',
       do: function(el, c){ c.hide('[data-k=chips]'); c.show('[data-k=a1]', { from: 'right' }); } },
