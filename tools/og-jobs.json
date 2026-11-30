@@ -327,6 +327,12 @@
     "sub": "A Facebook or Instagram page on its own, against a website you own."
   },
   {
+    "key": "compare-answering-services",
+    "title": "Skales vs a call answering service",
+    "kicker": "Compare",
+    "sub": "A person taking messages for you, against an AI that books the job into your diary."
+  },
+  {
     "key": "faq",
     "title": "Every question, answered",
     "kicker": "FAQ",
@@ -336,7 +342,7 @@
     "key": "for",
     "title": "Websites and booking for your trade",
     "kicker": "By trade",
-    "sub": "72 kinds of business, each with what its website needs and the demos set up for it."
+    "sub": "77 kinds of business, each with what its website needs and the demos set up for it."
   },
   {
     "key": "for-plumbers",
@@ -769,6 +775,36 @@
     "title": "Holiday clubs and kids’ camps",
     "kicker": "For your trade",
     "sub": "Places booked and paid, and parents back next holidays."
+  },
+  {
+    "key": "for-driveway-installers",
+    "title": "Driveway and patio installers",
+    "kicker": "For your trade",
+    "sub": "Every finished drive on show, every quote followed up."
+  },
+  {
+    "key": "for-riding-schools",
+    "title": "Riding schools and livery yards",
+    "kicker": "For your trade",
+    "sub": "Lessons booked and paid, with the rider’s details in hand."
+  },
+  {
+    "key": "for-soft-play",
+    "title": "Soft play and party venues",
+    "kicker": "For your trade",
+    "sub": "Play sessions and parties booked, with the deposit paid."
+  },
+  {
+    "key": "for-bike-repair",
+    "title": "Bike shops and mobile bike mechanics",
+    "kicker": "For your trade",
+    "sub": "Every bike booked in, and every rider back for the next service."
+  },
+  {
+    "key": "for-surveyors",
+    "title": "Property surveyors",
+    "kicker": "For your trade",
+    "sub": "Survey levels explained, and every quote followed up."
   },
   {
     "key": "why",

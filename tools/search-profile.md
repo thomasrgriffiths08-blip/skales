@@ -57,6 +57,7 @@ Anything not on this list, and not already on the site, does not get published. 
 | /compare/directories/ | Checkatrade alternative, do I need a website if I am on Checkatrade, is Checkatrade worth it | Do I need a website if I am on Checkatrade? Is Checkatrade worth it? |
 | /compare/google-business-profile/ | do I need a website for Google Business Profile | Is a Google Business Profile enough without a website? |
 | /compare/facebook-page/ | Facebook page vs website | Do I need a website if I have a Facebook page? |
+| /compare/answering-services/ | call answering service, AI receptionist vs answering service | Is an AI receptionist better than an answering service? Do I need a call answering service? |
 | /for/<trade>/ | website for <trade>, booking system for <trade> | What does a website for a <trade> need? |
 | /faq/ | long-tail owner questions | All of the above, as short answers |
 | /try/<demo>/ | missed call text back demo, booking system demo | Can I try a booking system before buying? |
