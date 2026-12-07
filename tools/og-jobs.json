@@ -333,6 +333,12 @@
     "sub": "A person taking messages for you, against an AI that books the job into your diary."
   },
   {
+    "key": "compare-booking-apps",
+    "title": "Skales vs a booking app",
+    "kicker": "Compare",
+    "sub": "A booking app’s page and marketplace, against a website and booking in your own name."
+  },
+  {
     "key": "faq",
     "title": "Every question, answered",
     "kicker": "FAQ",
@@ -342,7 +348,7 @@
     "key": "for",
     "title": "Websites and booking for your trade",
     "kicker": "By trade",
-    "sub": "77 kinds of business, each with what its website needs and the demos set up for it."
+    "sub": "82 kinds of business, each with what its website needs and the demos set up for it."
   },
   {
     "key": "for-plumbers",
@@ -805,6 +811,36 @@
     "title": "Property surveyors",
     "kicker": "For your trade",
     "sub": "Survey levels explained, and every quote followed up."
+  },
+  {
+    "key": "for-lawn-care",
+    "title": "Lawn care and lawn treatment",
+    "kicker": "For your trade",
+    "sub": "Every lawn on the round, booked in for the whole year."
+  },
+  {
+    "key": "for-hot-tub-servicing",
+    "title": "Hot tub servicing and repairs",
+    "kicker": "For your trade",
+    "sub": "Every hot tub serviced on time, and every breakdown answered."
+  },
+  {
+    "key": "for-caravan-servicing",
+    "title": "Caravan and motorhome servicing",
+    "kicker": "For your trade",
+    "sub": "Every van serviced before the season, booked without the phone."
+  },
+  {
+    "key": "for-fire-safety",
+    "title": "Fire extinguisher and fire alarm servicing",
+    "kicker": "For your trade",
+    "sub": "Every extinguisher and alarm serviced when it is due."
+  },
+  {
+    "key": "for-garage-doors",
+    "title": "Garage door installers and repairers",
+    "kicker": "For your trade",
+    "sub": "New doors quoted, broken doors answered, every quote chased."
   },
   {
     "key": "why",

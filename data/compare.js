@@ -159,4 +159,27 @@ module.exports = [
       ['Can I hear what a call sounds like first?', 'Yes. The AI page has recorded example calls for made-up businesses, with AI voices on both sides, so you can hear how a call goes before anything is set up.'],
     ],
   },
+  {
+    slug: 'booking-apps', them: 'a booking app', short: 'Booking apps',
+    title: 'Skales vs a booking app',
+    description: 'A booking app with its own page, or a website with booking in your own name? An honest comparison for appointment businesses, and when the app is enough.',
+    card: 'A booking app’s page and marketplace, against a website and booking in your own name.',
+    h1: 'Skales or a booking app?',
+    answer: 'A booking app gives you appointments, payments and reminders on its own platform, often with a marketplace that brings in new clients, and if that is where your clients find you, the app may be all you need. Skales builds a website with booking on your own domain, so customers book in your name, the follow-up runs in your words, and the site, the code and the accounts are yours from day one.',
+    rows: [
+      ['Where customers book', 'On the app’s page, or inside the app itself', 'On your own website, at your own address'],
+      ['Who else they see', 'Often other businesses near you, in the app’s marketplace', 'Only your business'],
+      ['How it looks', 'The app’s layout, shared with every business on it', 'Hand-coded for your business, with no page builder or theme'],
+      ['Follow-up', 'The reminders and messages the app offers', 'Reminders, missed-call text-back, quote chasing and review requests, written in your words'],
+      ['What you own', 'A page on the app’s platform, under its rules', 'Your domain, code and accounts, from day one'],
+      ['How you pay', 'A subscription, fees or both, set by the app', 'A flat quote for the build, agreed before anything starts, and nothing rented back to you monthly'],
+    ],
+    them_when: ['New clients find you through the app’s marketplace, and you would lose them without it.', 'You only need appointments and payments, and the app already does that well for you.', 'You rent a chair or a room and would rather not look after a website.'],
+    us_when: ['You want customers to book in your own name, at your own address, without being shown anyone else.', 'You want the website, booking and follow-up working as one system.', 'You would rather own the site and the booking than rent them.'],
+    faq: [
+      ['Do I need a website if I use a booking app?', 'Not always. If most of your clients find you inside the app, it may be enough. A website matters when people search for you by name or by what you do, and when you want them to book without being shown anyone else.'],
+      ['Can I keep my booking app and have a website?', 'Yes. Plenty of businesses keep the app and add a website that links to it. Moving the booking onto your own site makes sense when you want customers booking in your name.'],
+      ['What happens to my clients if I move off a booking app?', 'That depends on the app and what it lets you export, so check before you move. With Skales, the domain, the code and the accounts are yours from day one.'],
+    ],
+  },
 ];

@@ -58,6 +58,7 @@ Anything not on this list, and not already on the site, does not get published. 
 | /compare/google-business-profile/ | do I need a website for Google Business Profile | Is a Google Business Profile enough without a website? |
 | /compare/facebook-page/ | Facebook page vs website | Do I need a website if I have a Facebook page? |
 | /compare/answering-services/ | call answering service, AI receptionist vs answering service | Is an AI receptionist better than an answering service? Do I need a call answering service? |
+| /compare/booking-apps/ | booking app vs website, do I need a website if I use a booking app | Do I need a website if I use a booking app? Is a booking app enough for a salon? |
 | /for/<trade>/ | website for <trade>, booking system for <trade> | What does a website for a <trade> need? |
 | /faq/ | long-tail owner questions | All of the above, as short answers |
 | /try/<demo>/ | missed call text back demo, booking system demo | Can I try a booking system before buying? |
