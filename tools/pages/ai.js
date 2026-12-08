@@ -33,7 +33,7 @@ const MORE = [
     h: 'The AI team', p: 'Ten AI employees running the office of a made-up Bristol building firm, from invoices to the vans. Walk the floor, open each one and see the hours it gives back.', go: 'Open the AI team' },
 ];
 
-module.exports = { FAQ, pages: [{
+module.exports = { FAQ, MORE, shot, pages: [{
   url: '/ai/', og: 'ai', priority: 0.9, changefreq: 'monthly',
   meta: { key: 'ai', title: 'Your phone, answered by AI', kicker: 'AI voice agents · AI receptionist · AI team', sub: 'Hear an AI agent take a call, book the job and hand over when it should.' },
   render(b){
