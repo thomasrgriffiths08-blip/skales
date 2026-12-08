@@ -2,7 +2,11 @@
 .ig-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .ig-go span{font:400 .9375rem/1.4 var(--sans);color:var(--ink-tx2)}
 .ig-cue{margin-bottom:16px}
-.ig-steps{margin-bottom:clamp(32px,4vw,56px)}
+.ig-steps{margin-top:clamp(32px,4vw,56px)}
+.ig-four a{margin-top:4px;color:var(--ink-tx);font-weight:500;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px}
+.ig-also{margin-top:clamp(24px,3vw,36px);font:400 .9375rem/1.5 var(--sans);color:var(--ink-tx2)}
+.ig-also a{color:var(--ink-tx);text-decoration:underline;text-underline-offset:3px}
+.ig-bar{display:none}
 .ig-cal{border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;background:#121317;scroll-margin-top:16px}
 .ig-cal .calendly{height:720px}
 .ig-cal .calendly iframe{width:100%;height:100%;min-height:0;border:0;border-radius:0}
@@ -12,4 +16,9 @@
 @media (max-width:640px){
   .ig-go .btn{width:100%;justify-content:center}
   .ig-cal .calendly{height:760px}
+  .ig-four{grid-template-columns:minmax(0,1fr)}
+  body:has(.ig-bar){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .ig-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:var(--live,#ffe600);color:var(--live-ink,#0a0b0d);font:600 1.0625rem/1 var(--sans);box-shadow:0 12px 32px -8px rgba(0,0,0,.7);transition:transform .25s ease,opacity .25s ease}
+  .ig-bar.off{transform:translateY(120%);opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.ig-bar{transition:none}}
 }
