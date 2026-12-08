@@ -1,24 +1,58 @@
-/* /ig/ : the Instagram landing page. Everything else comes from home.css, voice.css and ai.css. */
-.ig-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.ig-go span{font:400 .9375rem/1.4 var(--sans);color:var(--ink-tx2)}
-.ig-cue{margin-bottom:16px}
-.ig-steps{margin-top:clamp(32px,4vw,56px)}
-.ig-four a{margin-top:4px;color:var(--ink-tx);font-weight:500;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px}
-.ig-also{margin-top:clamp(24px,3vw,36px);font:400 .9375rem/1.5 var(--sans);color:var(--ink-tx2)}
-.ig-also a{color:var(--ink-tx);text-decoration:underline;text-underline-offset:3px}
-.ig-bar{display:none}
-.ig-cal{border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;background:#121317;scroll-margin-top:16px}
-.ig-cal .calendly{height:720px}
+/* /ig/ : the Instagram landing page. The calendar is in the first screen; everything else comes from
+   home.css, voice.css and ai.css. The site menu is hidden here so nothing leads away from booking. */
+.ig-head .nav,.ig-head .hbook,.ig-head .mtoggle,.ig-head .mnav{display:none!important}
+.ig-hero{padding:clamp(20px,3vw,44px) 0 clamp(48px,6vw,88px)}
+.ig-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,4.5vw,72px);align-items:start}
+.ig-copy{display:grid;gap:clamp(18px,2vw,26px);padding-top:clamp(0px,2vw,28px)}
+.ig-copy h1{font-size:clamp(2.5rem,4.7vw,4.25rem);letter-spacing:-.045em;line-height:1;color:var(--ink-tx);text-wrap:balance}
+.ig-sub{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;color:var(--ink-tx2);max-width:46ch;text-wrap:pretty}
+.ig-sub strong{color:var(--ink-tx);font-weight:500}
+.ig-ticks{list-style:none;margin:0;padding:0;display:grid}
+.ig-ticks li{position:relative;padding:13px 0 13px 30px;border-top:1px solid rgba(255,255,255,.12);color:var(--ink-tx2);line-height:1.45}
+.ig-ticks li::before{content:"";position:absolute;left:2px;top:19px;width:13px;height:7px;border-left:2px solid var(--live,#ffe600);border-bottom:2px solid var(--live,#ffe600);transform:rotate(-45deg)}
+.ig-cal-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:500 .9375rem/1.3 var(--sans);color:var(--ink-tx2)}
+.ig-cal-top i{width:8px;height:8px;border-radius:50%;background:#3ddc84;flex:none}
+.ig-cal{border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;background:#fff;scroll-margin-top:56px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.ig-cal .calendly{height:640px}
 .ig-cal .calendly iframe{width:100%;height:100%;min-height:0;border:0;border-radius:0}
-.ig-wait,.ig-cal .fallback{padding:clamp(24px,4vw,40px);color:var(--ink-tx2)}
+.ig-wait{padding:clamp(24px,4vw,40px);color:#5b5f66}
+.ig-cal:has(.fallback:not([hidden])){background:#121317}
+.ig-cal .fallback{padding:clamp(24px,4vw,40px);color:var(--ink-tx2)}
+.ig-builds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ig-builds a{display:grid;gap:8px;align-content:start;color:inherit;text-decoration:none}
+.ig-shot{display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#121317;margin-bottom:8px}
+.ig-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ig-shot.is-land img{object-position:left top}
+.ig-builds a:hover .ig-shot img{transform:scale(1.03)}
+.ig-builds b{color:var(--ink-tx);font-size:1.125rem;letter-spacing:-.01em}
+.ig-builds a>span:last-child{color:var(--ink-tx2);font-size:.9375rem;line-height:1.45}
+.ig-also{margin-top:clamp(24px,3vw,36px);font:400 .9375rem/1.5 var(--sans);color:var(--ink-tx2)}
+.ig-also a,.ig-learn a{color:var(--ink-tx);text-decoration:underline;text-underline-offset:3px}
+.ig-end h2{max-width:16ch}
+.ig-end .hs-ctas span{font:400 .9375rem/1.4 var(--sans);color:var(--ink-tx2)}
 .ig-learn{margin-top:clamp(28px,3.4vw,44px);font:400 .9375rem/1.5 var(--sans);color:var(--ink-tx2)}
-.ig-learn a{color:var(--ink-tx);text-decoration:underline;text-underline-offset:3px}
+.ig-foot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0 32px;font:400 .8125rem/1.5 var(--sans);color:var(--ink-tx2)}
+.ig-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.ig-foot nav{display:flex;gap:16px;margin-left:auto}
+.ig-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ig-bar{display:none}
+@media (max-width:900px){
+  .ig-split{grid-template-columns:minmax(0,1fr);gap:20px}
+  .ig-copy{display:contents}
+  .ig-copy h1{order:1;font-size:clamp(2.25rem,10.5vw,3rem)}
+  .ig-sub{order:2}
+  .ig-calwrap{order:3}
+  .ig-ticks{order:4;margin-top:8px}
+  .ig-cal .calendly{height:620px}
+  .ig-builds{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(72vw,280px);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--pad,20px)*-1);padding-inline:var(--pad,20px);scrollbar-width:none}
+  .ig-builds::-webkit-scrollbar{display:none}
+  .ig-builds li{scroll-snap-align:start}
+  .ig-foot nav{margin-left:0}
+}
 @media (max-width:640px){
-  .ig-go .btn{width:100%;justify-content:center}
-  .ig-cal .calendly{height:760px}
-  .ig-four{grid-template-columns:minmax(0,1fr)}
+  .ig-end .btn{width:100%;justify-content:center}
   body:has(.ig-bar){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   .ig-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:var(--live,#ffe600);color:var(--live-ink,#0a0b0d);font:600 1.0625rem/1 var(--sans);box-shadow:0 12px 32px -8px rgba(0,0,0,.7);transition:transform .25s ease,opacity .25s ease}
   .ig-bar.off{transform:translateY(120%);opacity:0;pointer-events:none}
-  @media (prefers-reduced-motion:reduce){.ig-bar{transition:none}}
 }
+@media (prefers-reduced-motion:reduce){.ig-bar,.ig-shot img{transition:none}}
