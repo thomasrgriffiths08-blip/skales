@@ -348,7 +348,7 @@
     "key": "for",
     "title": "Websites and booking for your trade",
     "kicker": "By trade",
-    "sub": "82 kinds of business, each with what its website needs and the demos set up for it."
+    "sub": "87 kinds of business, each with what its website needs and the demos set up for it."
   },
   {
     "key": "for-plumbers",
@@ -841,6 +841,36 @@
     "title": "Garage door installers and repairers",
     "kicker": "For your trade",
     "sub": "New doors quoted, broken doors answered, every quote chased."
+  },
+  {
+    "key": "for-tv-aerial-installers",
+    "title": "TV aerial and satellite installers",
+    "kicker": "For your trade",
+    "sub": "Every lost signal turned into a booked visit."
+  },
+  {
+    "key": "for-oven-cleaning",
+    "title": "Oven cleaners",
+    "kicker": "For your trade",
+    "sub": "Every oven booked in again when it is due."
+  },
+  {
+    "key": "for-tailors-and-alterations",
+    "title": "Tailors and alterations",
+    "kicker": "For your trade",
+    "sub": "Every fitting booked and every garment collected."
+  },
+  {
+    "key": "for-upholsterers",
+    "title": "Upholsterers",
+    "kicker": "For your trade",
+    "sub": "Every chair and sofa quoted from photos, then followed up."
+  },
+  {
+    "key": "for-chauffeurs",
+    "title": "Chauffeur and executive car services",
+    "kicker": "For your trade",
+    "sub": "Every journey booked direct, not through an app."
   },
   {
     "key": "why",
