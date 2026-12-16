@@ -759,6 +759,12 @@
     "sub": "No ad or analytics cookies."
   },
   {
+    "key": "privacy",
+    "title": "Data deletion",
+    "kicker": "Skales Studio",
+    "sub": "How to have your information deleted, including Instagram messages."
+  },
+  {
     "key": "seo",
     "title": "Found on Google. Quoted by AI.",
     "kicker": "SEO · GEO · schema · metadata",
