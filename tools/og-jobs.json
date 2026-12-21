@@ -348,7 +348,7 @@
     "key": "for",
     "title": "Websites and booking for your trade",
     "kicker": "By trade",
-    "sub": "87 kinds of business, each with what its website needs and the demos set up for it."
+    "sub": "93 kinds of business, each with what its website needs and the demos set up for it."
   },
   {
     "key": "for-plumbers",
@@ -871,6 +871,42 @@
     "title": "Chauffeur and executive car services",
     "kicker": "For your trade",
     "sub": "Every journey booked direct, not through an app."
+  },
+  {
+    "key": "for-garden-rooms",
+    "title": "Garden room builders",
+    "kicker": "For your trade",
+    "sub": "Every garden room enquiry followed through to a build."
+  },
+  {
+    "key": "for-stairlifts",
+    "title": "Stairlift companies",
+    "kicker": "For your trade",
+    "sub": "Every stairlift enquiry answered, and every service booked."
+  },
+  {
+    "key": "for-stove-installers",
+    "title": "Stove and log burner installers",
+    "kicker": "For your trade",
+    "sub": "Every log burner quote followed up before winter."
+  },
+  {
+    "key": "for-van-hire",
+    "title": "Van and minibus hire",
+    "kicker": "For your trade",
+    "sub": "Every van booked online, with the deposit taken."
+  },
+  {
+    "key": "for-recording-studios",
+    "title": "Recording and rehearsal studios",
+    "kicker": "For your trade",
+    "sub": "Every room booked online, and every session paid for."
+  },
+  {
+    "key": "for-sign-makers",
+    "title": "Sign makers",
+    "kicker": "For your trade",
+    "sub": "Every sign enquiry quoted and followed up."
   },
   {
     "key": "why",
