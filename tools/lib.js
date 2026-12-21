@@ -265,7 +265,7 @@ function scripts(b, extra = []){
   return [`<script>window.SITE=${JSON.stringify({ base: b, name: site.name, origin: site.origin, whatsapp: site.whatsapp, email: site.email, instagram: site.instagram, calendly: site.calendly, leadEndpoint: site.leadEndpoint || '', defaultCh: DEFAULT_CH, track: tracking ? TRACK : undefined, lazy: { 'viewer.css': ver('viewer.css'), 'viewer.js': ver('viewer.js'), 'builds.js': ver('builds.js') } })};</script>`,
     `<script src="${b}assets/${ver('site.js')}"></script>`, ...(tracking ? ['consent.js'] : []).concat(extra).map(s => `<script src="${b}assets/${ver(s)}"></script>`)].join('\n');
 }
-const legal = b => `<a href="${b}privacy/">Privacy</a><a href="${b}cookies/">Cookies</a>${tracking ? '<button type="button" data-consent-open hidden>Cookie settings</button>' : ''}`;
+const legal = b => `<a href="${b}privacy/">Privacy</a><a href="${b}cookies/">Cookies</a><a href="${b}data-deletion/">Data deletion</a>${tracking ? '<button type="button" data-consent-open hidden>Cookie settings</button>' : ''}`;
 /* a heading never breaks at its own hyphen ("follow-/up", "text-/back"): hyphenated words in h1–h3 text are kept whole */
 const keepHyphens = html => html.replace(/<(h[1-3])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) =>
   `<${tag}${attrs}>${inner.split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part.replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, w => `<span class="nw">${w}</span>`)).join('')}</${tag}>`);

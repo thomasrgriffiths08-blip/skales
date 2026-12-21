@@ -2,7 +2,9 @@
    Every screen is a history entry, so the phone's back button steps back a question; answers live in
    sessionStorage, so a refresh keeps them. The answers go into the booking as Calendly's first question
    (a1) or into the request, with the channel they came from. The calendar script starts loading on the
-   first tap, so it is ready by the time they reach it. */
+   first tap, so it is ready by the time they reach it. Both routes ask for name, WhatsApp number and
+   email first: on the booking route they go into Calendly (name, email, and the number at the top of a1),
+   so every booking comes with a number Tom can ring before the call. */
 (function(){
   var d = document, S = window.SITE || {}, QS = window.STARTQS || [], B = window.STARTBUDGET || { min: 500, max: 10000, start: 1500 };
   var $ = function(id){ return d.getElementById(id); };
@@ -19,7 +21,10 @@
   store.set('st-utm', utm);
   var channel = utm.utm_source ? [utm.utm_source, utm.utm_medium, utm.utm_campaign].filter(Boolean).join(' / ') : (utm.ref || 'direct');
 
-  var a = store.get('st-c') || {}, cur = 'need', started = false;
+  var a = store.get('st-c') || {}, me = store.get('st-me') || {}, cur = 'need', started = false;
+  var reachSub = secs.reach && secs.reach.querySelector('.sf-sub'), reachSubText = reachSub ? reachSub.textContent : '';
+  var booking = function(){ return a.path === 'book'; };
+  var hasMe = function(){ return (me.name || '').length > 1 && String(me.tel || '').replace(/\D/g, '').length >= 9 && /^\S+@\S+\.\S+$/.test(me.mail || ''); };
   var FLOW = ['need', 'goal', 'when', 'budget', 'how'], TOTAL = FLOW.length + 1;
   var q = function(key){ for (var i = 0; i < QS.length; i++) if (QS[i].key === key) return QS[i]; return null; };
   var label = function(key, v){ var x = q(key); if (x) for (var j = 0; j < x.opts.length; j++) if (x.opts[j].v === v) return x.opts[j].t; return ''; };
@@ -44,7 +49,13 @@
       [].forEach.call(bands.querySelectorAll('[data-band]'), function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-band') === a.band)); });
     }
     var showNext = cur === 'need' || cur === 'goal' || cur === 'budget' || cur === 'reach';
-    next.hidden = !showNext; next.disabled = !ready(); next.textContent = cur === 'reach' ? 'Send request' : 'Continue';
+    next.hidden = !showNext; next.disabled = !ready(); next.textContent = cur === 'reach' ? (booking() ? 'Choose a time' : 'Send request') : 'Continue';
+    if (cur === 'reach'){
+      if (reachSub) reachSub.textContent = booking() ? 'So I can message you before the call. Then pick a time that suits you.' : reachSubText;
+      if (!$('fName').value && me.name) $('fName').value = me.name;
+      if (!$('fTel').value && me.tel) $('fTel').value = me.tel;
+      if (!$('fMail').value && me.mail) $('fMail').value = me.mail;
+    }
     back.hidden = cur === 'need' || cur === 'sent'; bar.hidden = cur === 'sent' || cur === 'book' || (back.hidden && next.hidden);
     bar.classList.toggle('solo', next.hidden);
     var at = FLOW.indexOf(cur), n = at > -1 ? at + 1 : TOTAL;
@@ -58,7 +69,7 @@
     if (push) history.pushState({ s: name }, '', name === 'need' ? location.pathname + location.search : '#' + name);
     scrollTo(0, 0);
     var h = secs[name].querySelector('h1,h2'); if (h && push) h.focus({ preventScroll: true });
-    if (name === 'book') openBook();
+    if (name === 'book'){ if (!hasMe()) return show('reach', false); openBook(); }
   }
   addEventListener('popstate', function(e){ show((e.state && e.state.s) || (location.hash || '').slice(1) || 'need'); });
   function goBack(){ if (history.state && history.state.s) history.back(); else show(FLOW[Math.max(0, FLOW.indexOf(cur) - 1)] || 'how', true); }
@@ -73,7 +84,7 @@
   form.addEventListener('click', function(e){
     if (e.target.closest('[data-back]')) return goBack();
     var p = e.target.closest('[data-path]');
-    if (p){ a.path = p.getAttribute('data-path'); save(); track(a.path === 'book' ? 'call_clicked' : 'request_clicked', { channel: channel }); return show(a.path, true); }
+    if (p){ a.path = p.getAttribute('data-path'); save(); track(a.path === 'book' ? 'call_clicked' : 'request_clicked', { channel: channel }); return show(a.path === 'book' ? 'reach' : a.path, true); }
     var o = e.target.closest('.sf-o[data-k]'); if (!o) return;
     var k = o.getAttribute('data-k'), v = o.getAttribute('data-v');
     if (!started){ started = true; track('check_started', { channel: channel }); warm(); }
@@ -111,15 +122,15 @@
     s.onerror = function(){ calLoaded = 'failed'; }; d.head.appendChild(s);
   }
   function openBook(){
-    var cal = $('cal'), none = $('calNone'), note = summary();
+    var cal = $('cal'), none = $('calNone'), note = 'WhatsApp: ' + me.tel + '\n' + summary();
     if (calBooted === note && cal.querySelector('iframe')) return;
     calBooted = note;
     function fallback(){ cal.innerHTML = ''; cal.hidden = true; none.hidden = false; }
     if (!S.calendly) return fallback();
     none.hidden = true; cal.hidden = false;
     var join = S.calendly.indexOf('?') > -1 ? '&' : '?';
-    if (/cal\.com\//.test(S.calendly)){ cal.innerHTML = '<iframe title="Book a call" src="' + S.calendly + join + 'embed=true&theme=dark&notes=' + enc(note) + '"></iframe>'; return; }
-    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=0a0b0d&text_color=f4f4f5&primary_color=ffe600&a1=' + enc(note);
+    if (/cal\.com\//.test(S.calendly)){ cal.innerHTML = '<iframe title="Book a call" src="' + S.calendly + join + 'embed=true&theme=dark&name=' + enc(me.name) + '&email=' + enc(me.mail) + '&notes=' + enc(note) + '"></iframe>'; return; }
+    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=0a0b0d&text_color=f4f4f5&primary_color=ffe600&name=' + enc(me.name) + '&email=' + enc(me.mail) + '&a1=' + enc(note);
     var boot = function(){ if (!window.Calendly) return fallback(); cal.innerHTML = ''; window.Calendly.initInlineWidget({ url: url, parentElement: cal }); };
     if (window.Calendly) boot();
     else { warm(); var waited = 0, iv = setInterval(function(){ waited += 150; if (window.Calendly){ clearInterval(iv); boot(); } else if (calLoaded === 'failed' || waited > 8000){ clearInterval(iv); fallback(); } }, 150); }
@@ -137,6 +148,8 @@
     var bad = name.length < 2 ? 'Add your name.' : tel.replace(/\D/g, '').length < 9 ? 'Add a WhatsApp number I can reach you on.' : !/^\S+@\S+\.\S+$/.test(mail) ? 'Add an email address.' : '';
     if (bad){ err.textContent = bad; err.hidden = false; return; }
     err.hidden = true;
+    me = { name: name, tel: tel, mail: mail }; store.set('st-me', me);
+    if (booking()){ track('details_added', { channel: channel }); return show('book', true); }
     var msg = 'Hi Tom, here is my request.\n\nName: ' + name + '\nWhatsApp: ' + tel + '\nEmail: ' + mail + '\n\n' + summary();
     var wa = String(S.whatsapp || '').replace(/\D/g, '');
     var mailHref = 'mailto:' + S.email + '?subject=' + enc('Request from ' + name) + '&body=' + enc(msg);
