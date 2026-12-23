@@ -105,84 +105,6 @@ const laneRow = (b, k) => {
     </div>`;
 };
 
-/* ---------- /work/ : everything ---------- */
-const gallery = {
-  url: '/work/', og: 'work', priority: 0.9, changefreq: 'weekly',
-  meta: { key: 'work', title: `${Words(SITES.length)} websites. One system behind them.`, kicker: `Work · every one running live`, sub: `${SITES.length} full websites and the system that answers, books and follows up.` },
-  render(b){
-    const title = `Work: ${SITES.length} live websites and the system behind them | ${site.name}`.length <= 60 ? `Work: ${SITES.length} live websites and the system behind them | ${site.name}` : `Work: ${SITES.length} websites and one system | ${site.name}`;
-    const description = `${Words(SITES.length)} full websites for made-up service businesses, running live, and the system behind them: missed-call text-back, booking with deposits, quotes, reviews and reminders.`.slice(0, 158);
-    const nodes = [
-      L.webPage({ path: '/work/', title, description, type: 'CollectionPage' }),
-      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]),
-      itemList('Working builds by ' + site.name, builds),
-    ];
-    const body = `
-${L.header(b, 'work')}
-<script>document.querySelector('.site-head').classList.add('on-dark')</script>
-<main id="main" class="home tp wk">
-<section class="hx tp-hero wk-hero" aria-labelledby="h-top">
-  <div class="hx-glow" aria-hidden="true"></div>
-  <div class="wrap tp-copy">
-    <p class="kick"><i></i>The work · every one running live</p>
-    <h1 id="h-top">${Words(SITES.length)} websites. One system behind them.</h1>
-    <p class="hx-sub">Each website is built from scratch for a different kind of business, and the system behind them answers the phone, books the job and follows up. The businesses are made up, so no client is on show.</p>
-    <div class="hx-ctas"><button type="button" class="btn btn-glass btn-lg" data-view="${WK[0].slug}">Flick through them all</button><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a></div>
-  </div>
-</section>
-<section class="hs wk-sites" id="websites" aria-labelledby="h-websites">
-  <div class="wrap">
-    <div class="wk-bar"><h2 id="h-websites" class="tp-rel-h">The websites · tap one to open it full screen</h2></div>
-    <div class="wk-filter" role="group" aria-label="Show websites for">${WK_F.map(([k, label], i) => `<button type="button" data-f="${k}" aria-pressed="${i ? 'false' : 'true'}">${esc(label)}<span>${k === 'all' ? WK.length : WK.filter(x => WK_OF[x.slug] === k).length}</span></button>`).join('')}</div>
-    <div class="wk-grid">${WK.map((x, i) => cover(b, x, i)).join('')}</div>
-  </div>
-</section>
-<section class="hs wk-ai" id="ai-team" aria-labelledby="h-ai">
-  <div class="wrap">
-    <div class="hs-head">
-      <p class="kick">AI employees</p>
-      <h2 id="h-ai">The AI team</h2>
-      <p class="lead">Ten AI employees running the office of a made-up Bristol building firm: invoices, the inbox, the vans, money owed, search, ads, content, paperwork, a manager and a coach. Walk the office floor, open each one and see the hours it gives back.</p>
-    </div>
-    <a class="sys-shot wk-ai-shot" href="${b}demos/ai-team/">
-      <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>The AI team · Kingpost</span></span>
-      <picture><source media="(max-width: 640px)" srcset="${b}assets/work/ai-team-phone.webp" width="600" height="1076"><img src="${b}assets/work/ai-team-1440.webp" srcset="${b}assets/work/ai-team-800.webp 800w, ${b}assets/work/ai-team-1440.webp 1440w" sizes="(min-width: 1260px) 1200px, 92vw" width="1440" height="852" alt="The AI team demo: ten AI employees for a made-up building firm, with the hours each one saves" loading="lazy" decoding="async"></picture>
-    </a>
-    <div class="wk-ai-foot"><a class="btn btn-live" href="${b}demos/ai-team/">Open the AI team</a><a class="tlink" href="${b}ai/">Hear the AI phone agent <span aria-hidden="true">→</span></a><span>Fictional business · illustrative numbers</span></div>
-  </div>
-</section>
-<section class="hs wk-sys" id="system" aria-labelledby="h-system">
-  <div class="wrap">
-    <div class="hs-head">
-      <p class="kick">Behind every website</p>
-      <h2 id="h-system">The system</h2>
-      <p class="lead">One app for the whole business. A missed call gets a text back in seconds, the customer books and pays a deposit, quotes chase themselves, and reviews and repeat work ask for themselves. Press around, it is the real thing.</p>
-    </div>
-    <a class="sys-shot" href="${b}work/system/" data-view="system">
-      <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>The system · Today</span></span>
-      <img src="${b}assets/home/system-today.webp" srcset="${b}assets/home/system-today-800.webp 800w, ${b}assets/home/system-today.webp 1600w" sizes="(min-width: 1260px) 1200px, 92vw" width="1600" height="1000" alt="The Skales system's Today screen: calls caught, jobs booked and what still needs the owner" loading="lazy" decoding="async">
-    </a>
-    <div class="wk-parts">${PARTS.filter(x => x.slug !== 'system').map(x => `<a href="${b}work/${x.slug}/" data-view="${x.slug}"><span class="wk-pshot"><img src="${L.clipSrc(b, x, 'webp')}" width="1280" height="800" alt="${esc(x.name)} on a laptop: ${esc(x.short)}" loading="lazy" decoding="async"></span><b>${esc(x.name)}</b><span>${esc(x.short)}</span></a>`).join('')}</div>
-    <p class="tp-rel-h wk-biz-h">Open it as one of six made-up businesses</p>
-    <div class="tp-chips">${BIZ.map(([k, n, t]) => `<a href="${b}demos/system/?t=${k}#s=1" data-view="system" data-q="t=${k}">${esc(n)} · ${esc(t)}</a>`).join('')}</div>
-  </div>
-</section>
-<section class="hs hs-book tp-book" id="book" aria-labelledby="h-book">
-  <div class="wrap">
-    <div class="hs-head">
-      <p class="kick">Book</p>
-      <h2 id="h-book">These are demos. Yours would have your name on it.</h2>
-      <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
-    </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}try/">Try a live demo</a></div>
-  </div>
-</section>
-</main>
-${L.footer(b)}`;
-    return L.page(L.head({ b, path: '/work/', title, description, og: 'work', css: ['home.css', 'trade.css', 'work.css'], nodes, palette: L.BRAND, dark: false }), body, L.scripts(b, ['wk.js']));
-  }
-};
-
 /* ---------- /work/websites/ : the four lanes, explained ---------- */
 const websites = {
   url: '/work/websites/', og: 'websites', priority: 0.9, changefreq: 'weekly',
@@ -192,7 +114,7 @@ const websites = {
     const description = `${Words(SITES.length)} full websites for invented businesses, running live, in four kinds: bold and animated, led by film, calm and plain, or built to get the phone ringing.`.slice(0, 158);
     const nodes = [
       L.webPage({ path: '/work/websites/', title, description, type: 'CollectionPage' }),
-      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Websites', path: '/work/websites/' }]),
+      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Examples', path: '/work/' }, { name: 'Websites', path: '/work/websites/' }]),
       itemList('Website examples by ' + site.name, SITES),
       { '@type': 'FAQPage', mainEntity: SITE_LANES.map(k => ({ '@type': 'Question', name: LANES[k].question, acceptedAnswer: { '@type': 'Answer', text: LANES[k].answer } })) },
     ];
@@ -200,7 +122,7 @@ const websites = {
 ${L.header(b, 'websites')}
 <main id="main">
 <section class="hero-w wrap">
-  ${crumbs(b, [['Home', ''], ['Work', 'work/'], ['Websites', 'work/websites/']])}
+  ${crumbs(b, [['Home', ''], ['Examples', 'work/'], ['Websites', 'work/websites/']])}
   <h1>Four kinds of website</h1>
   <p class="lead">A boxing club and an accountant should not get the same site. The first decision is the lane: <strong>how loud, how much moves, how fast it gets to the phone number.</strong> Every example is a full website for an invented business, running live.</p>
   <div class="lanes" style="margin-top:36px">
@@ -256,7 +178,7 @@ const cases = builds.map(x => {
       const description = `${x.short} ${x.long}`.slice(0, 158);
       const nodes = [
         L.webPage({ path: `/work/${x.slug}/`, title, description, extra: { primaryImageOfPage: { '@type': 'ImageObject', url: L.abs(`/assets/phones/${pad(x.n)}.webp`) } } }),
-        L.breadcrumb(x.slug === 'system' ? [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'The system', path: '/work/system/' }] : [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: lane.kindWord, path: '/' + lane.path }, { name: x.name, path: `/work/${x.slug}/` }]),
+        L.breadcrumb(x.slug === 'system' ? [{ name: 'Home', path: '/' }, { name: 'Examples', path: '/work/' }, { name: 'The system', path: '/work/system/' }] : [{ name: 'Home', path: '/' }, { name: 'Examples', path: '/work/' }, { name: lane.kindWord, path: '/' + lane.path }, { name: x.name, path: `/work/${x.slug}/` }]),
         { '@type': x.kind === 'site' ? 'CreativeWork' : 'SoftwareApplication', name: x.name, url: L.abs(`/work/${x.slug}/`),
           description: x.long, creator: { '@id': L.ORG_ID }, author: { '@id': L.PERSON_ID },
           image: L.abs(`/assets/phones/${pad(x.n)}.webp`), genre: x.kind === 'site' ? `Website design · ${lane.name}` : `Business software · ${lane.name}`,
@@ -270,7 +192,7 @@ ${L.header(b, x.kind === 'site' ? 'websites' : 'system')}
 <article class="case">
   <section class="case-hero${x.kind === 'tool' ? ' is-tool' : x.kind === 'site' ? ' is-site' : ''}">
     <div class="wrap">
-      ${crumbs(b, x.slug === 'system' ? [['Home', ''], ['Work', 'work/'], ['The system', 'work/system/']] : [['Home', ''], ['Work', 'work/'], [lane.kindWord, lane.path], [x.name, `work/${x.slug}/`]])}
+      ${crumbs(b, x.slug === 'system' ? [['Home', ''], ['Examples', 'work/'], ['The system', 'work/system/']] : [['Home', ''], ['Examples', 'work/'], [lane.kindWord, lane.path], [x.name, `work/${x.slug}/`]])}
       <h1>${esc(x.name)}</h1>
       <p class="lead short">${esc(x.short)}</p>
       ${x.slug === 'system' ? `${deskHTML(b)}
@@ -377,4 +299,4 @@ ${L.footer(b)}`;
   };
 });
 
-module.exports = { pages: [gallery, websites, ...cases] };
+module.exports = { pages: [websites, ...cases] };

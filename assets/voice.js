@@ -67,7 +67,7 @@
         bars.push([a / 35, whoAt((i + .5) * per), (i + 1) * per]);
       }
     };
-    var COL = { on: ['rgba(244,244,245,.32)', '#FFE600', 'rgba(244,244,245,.92)'], off: ['rgba(244,244,245,.12)', 'rgba(255,230,0,.30)', 'rgba(244,244,245,.28)'] };
+    var COL = { on: ['rgba(10,10,14,.26)', '#0088FF', 'rgba(10,10,14,.78)'], off: ['rgba(10,10,14,.10)', 'rgba(0,136,255,.28)', 'rgba(10,10,14,.20)'] };
     var draw = function(t){
       if (!W) return;
       ctx.clearRect(0, 0, W, H);
@@ -76,7 +76,7 @@
         ctx.fillStyle = (b[2] - C.len / bars.length / 2 <= t ? COL.on : COL.off)[b[1]];
         ctx.fillRect(x, Math.round((H - h) / 2), BW, h);
       }
-      if (t > 0){ ctx.fillStyle = 'rgba(244,244,245,.9)'; ctx.fillRect(Math.min(W - 1, Math.round(t / C.len * bars.length * STEP)), 0, 1, H); }
+      if (t > 0){ ctx.fillStyle = 'rgba(10,10,14,.85)'; ctx.fillRect(Math.min(W - 1, Math.round(t / C.len * bars.length * STEP)), 0, 1, H); }
     };
     var size = function(){
       var r = el.canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);

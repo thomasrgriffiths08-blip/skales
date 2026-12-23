@@ -20,7 +20,7 @@ module.exports = [
 <h2>What "rent" looks like</h2>
 <p>A monthly platform fee to keep your own site online. A page-builder account the site cannot leave. A domain registered in the agency’s name. Each one is a lever, and the lever only ever gets pulled one way.</p>
 <h2>What ownership looks like</h2>
-<p>Hand-written code with no page-builder and no theme, hosted in an account the client controls, with the domain registered to the client. Every build on the Work page of this site was made that way, and every client build is made the same way.</p>
+<p>Hand-written code with no page-builder and no theme, hosted in an account the client controls, with the domain registered to the client. Every build on the Examples page of this site was made that way, and every client build is made the same way.</p>
 <h2>Why do it this way</h2>
 <p>Because the work should be good enough that people stay by choice. Rent is what you charge when you are not sure it is.</p>`,
     links: [['work', 'See the builds']] },

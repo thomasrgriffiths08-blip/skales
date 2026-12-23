@@ -1,0 +1,122 @@
+/* ============================================================
+   FRONT: the home page and the live CRM. One vivid picture, one real app running on it, plenty of air.
+   ============================================================ */
+.fr{overflow-x:clip}
+.fr h2{font-size:clamp(2.1rem,4.4vw,3.6rem);letter-spacing:-.043em;line-height:1.04}
+.fr .lead{font-size:clamp(1.0625rem,1.45vw,1.3125rem);line-height:1.45;letter-spacing:-.014em}
+.fr-sec{padding:clamp(72px,9.5vw,144px) 0 0}
+.fr-sec:last-child{padding-bottom:clamp(72px,9vw,136px)}
+.fr-head{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(28px,4vw,56px)}
+.fr-head.is-mid{margin-inline:auto;text-align:center;justify-items:center}
+.fr-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:clamp(24px,3vw,40px)}
+
+/* ---------- first screen ---------- */
+.fr-top{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(14px,1.4vw,20px);padding:clamp(24px,2.8vw,44px) var(--pad) clamp(24px,2.6vw,38px);text-align:center}
+.fr-top h1{font-size:clamp(2.75rem,5.7vw,5.4rem);letter-spacing:-.055em;line-height:.98;text-wrap:balance}
+.fr-top h1 span{display:inline-block;white-space:nowrap}
+.fr-top .lead{max-width:44em;text-wrap:balance}
+.fr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+
+/* ---------- the live app on its picture ---------- */
+.live{position:relative;isolation:isolate;width:min(1400px,100% - 2*clamp(10px,1.6vw,24px));margin-inline:auto;padding:0 clamp(14px,4.4vw,72px) clamp(16px,4.4vw,64px);border-radius:clamp(26px,3vw,44px);scroll-margin-top:72px;overflow:hidden;background:#5aa9f2;display:grid;grid-template-columns:minmax(0,1fr)}
+.live-pic{position:absolute;inset:0;z-index:-1}
+.live-pic img{width:100%;height:100%;object-fit:cover}
+.live-win{position:relative;aspect-ratio:1240/760;border-radius:clamp(14px,1.5vw,22px);overflow:hidden;background:#1d1b1a;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 2px 6px rgba(4,20,60,.25),0 50px 100px -24px rgba(3,24,74,.62)}
+.live-win img,.live-win iframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;border:0;display:block}
+.live-win img{object-fit:cover;object-position:top;transition:opacity .5s var(--ease)}
+.live-win iframe{opacity:0;transition:opacity .5s var(--ease)}
+.live.is-ready .live-win iframe{opacity:1}
+.live.is-ready .live-win img{opacity:0}
+.live-go{position:absolute;inset:0;z-index:2;display:grid;place-items:center;width:100%;padding:0;border:0;background:rgba(6,12,28,0);cursor:pointer;transition:background-color .35s,opacity .3s}
+.live-go span{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 26px 0 20px;border-radius:29px;font-weight:600;font-size:1.0625rem;letter-spacing:-.012em;color:#fff;background:rgba(40,44,56,.42);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 1px rgba(255,255,255,.4),0 14px 40px rgba(0,0,0,.35);transition:transform .45s var(--spring)}
+.live-go svg{width:24px;height:24px}
+.live-go:hover{background:rgba(6,12,28,.16)}
+.live-go:hover span{transform:scale(1.05)}
+.live.is-on .live-go{opacity:0;pointer-events:none}
+/* the control over the app: pick a job to do and the app goes there */
+.live-foot{order:-1;display:grid;justify-items:center;gap:12px;min-width:0;padding:clamp(16px,1.9vw,28px) 0 clamp(14px,1.5vw,22px)}
+.live.is-plain .live-foot{order:1;padding-block:clamp(16px,2vw,26px) 0}
+.live.is-plain{padding-top:clamp(20px,4.4vw,64px);padding-bottom:clamp(16px,2vw,26px)}
+.seg{position:relative;display:inline-flex;max-width:100%;padding:4px;border-radius:26px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:21px;background:none;font:550 .9375rem/1 var(--sans);letter-spacing:-.012em;color:#16202e;cursor:pointer;white-space:nowrap}
+.seg button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg-th{position:absolute;z-index:0;left:0;top:4px;height:42px;border-radius:21px;background:rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(0,20,60,.14),0 4px 14px rgba(0,30,90,.16);transition:transform .5s var(--spring),width .5s var(--spring)}
+.seg button[aria-selected="true"]{color:#000}
+.live .seg{background:rgba(255,255,255,.3)}
+.live-tip{min-height:1.5em;margin:0;padding:0 8px;font-size:1rem;font-weight:550;letter-spacing:-.012em;color:#fff;text-shadow:0 1px 14px rgba(0,30,90,.55);text-align:center;text-wrap:balance}
+.fr-note{margin:18px auto 0;padding:0 var(--pad);font-size:.9375rem;color:var(--tx-2);text-align:center;max-width:60ch}
+
+/* ---------- what it does: four real screens ---------- */
+.day{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.day a{position:relative;display:grid;align-content:start;gap:10px;min-height:clamp(420px,42vw,560px);padding:clamp(24px,2.8vw,40px) clamp(24px,2.8vw,40px) 0;border-radius:var(--r-l);background:var(--alu);overflow:hidden;transition:background-color .3s}
+.day a:hover{background:#F0F0F3}
+.day h3{font-size:clamp(1.375rem,2vw,1.75rem);letter-spacing:-.032em;line-height:1.12}
+.day p{max-width:36ch;color:var(--tx-2);line-height:1.45}
+.day img{position:absolute;left:clamp(24px,2.8vw,40px);top:clamp(168px,14.5vw,200px);width:150%;max-width:none;height:auto;border-radius:16px 0 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 60px -12px rgba(15,20,40,.4);transition:transform .7s var(--ease)}
+.day a:hover img{transform:translate(-6px,-8px)}
+
+/* ---------- shelves of builds ---------- */
+.shelf{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(var(--pad),calc((100vw - var(--shell))/2)) 30px;margin-bottom:-30px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--shell))/2))}
+.shelf::-webkit-scrollbar{display:none}
+.shot{display:grid;align-content:start;gap:14px;scroll-snap-align:start}
+.shelf .shot{flex:0 0 min(620px,84vw)}
+.shot-pic{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--alu-2);box-shadow:0 0 0 1px rgba(10,10,20,.07)}
+.shot-pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .9s var(--ease)}
+.shot:hover .shot-pic img{transform:scale(1.02)}
+.shot-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:0 4px}
+.shot-cap b{font-size:1.1875rem;letter-spacing:-.022em}
+.shot-cap span{color:var(--tx-2);font-size:.9688rem;line-height:1.4;grid-column:1}
+.shot-cap i{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:16px;background:var(--fill);color:var(--c-text);font-style:normal;font-weight:650;font-size:.875rem;transition:background-color .2s}
+.shot:hover .shot-cap i{background:var(--fill-2)}
+.sites{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,22px)}
+.sites .shot{grid-column:span 3}
+.sites .shot:first-child{grid-column:1/-1}
+.sites .shot:first-child .shot-pic{aspect-ratio:2/1;border-radius:var(--r-l)}
+.sites .shot:nth-child(n+4){grid-column:span 2}
+
+/* ---------- how it works, and the calendar ---------- */
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.how li{display:grid;gap:8px;align-content:start;padding:26px 24px 30px;border-radius:var(--r-m);background:var(--alu);color:var(--tx-2);line-height:1.48}
+.how .n{display:grid;place-items:center;width:34px;height:34px;margin-bottom:22px;border-radius:50%;background:var(--pg);color:var(--c-text);font-weight:650;font-size:.9375rem}
+.how b{color:var(--tx);font-size:1.1875rem;letter-spacing:-.022em}
+.cal2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.cal2>div:first-child{display:grid;gap:18px;position:sticky;top:96px}
+.cal2 ul{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.fr .cal{position:relative;overflow:hidden;display:grid;place-items:center;align-content:center;gap:14px;min-height:320px;padding:32px;border-radius:var(--r-l);background:var(--alu);text-align:center;color:var(--tx-2)}
+.fr .cal.is-live{display:block;min-height:0;padding:0;background:var(--pg);box-shadow:0 0 0 1px var(--line),0 24px 70px -24px rgba(15,25,50,.16)}
+.fr .cal.is-live>:not(iframe){display:none}
+.fr .cal iframe{display:block;width:100%;height:700px;border:0}
+.fr .cal:not(.is-live) iframe{position:absolute;left:0;top:0;height:100%;opacity:0;pointer-events:none}
+
+@media (max-width:900px){
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cal2{grid-template-columns:minmax(0,1fr)}
+  .cal2>div:first-child{position:static}
+  .sites .shot,.sites .shot:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:640px){
+  .fr-top{padding-top:22px}
+  .fr-top h1{font-size:clamp(3.1rem,16vw,4.6rem);line-height:.96}
+  .fr-top h1 span{display:block}
+  .fr-top.is-long h1{font-size:clamp(2.5rem,12.6vw,4rem)}
+  /* the app is shown the way it looks on a phone, and opens full screen */
+  .live{padding:0 0 30px}
+  .live.is-plain{padding-top:30px}
+  .live.is-plain .live-win{aspect-ratio:390/700}
+  .live-win{aspect-ratio:390/700;width:min(300px,76vw);margin-inline:auto;border-radius:38px;box-shadow:0 0 0 7px #0c0c0f,0 0 0 8px rgba(255,255,255,.22),0 40px 70px -20px rgba(3,24,74,.7)}
+  .live-foot{padding-inline:12px}
+  .live-foot .seg{align-self:stretch}
+  .live-go{place-items:end center;padding-bottom:26px}
+  .live-go span{height:52px;white-space:nowrap}
+  .day{grid-template-columns:1fr}
+  .day a{min-height:430px}
+  .day img{top:158px;width:175%}
+  .sites{grid-template-columns:1fr}
+  .sites .shot,.sites .shot:first-child,.sites .shot:nth-child(n+4){grid-column:auto}
+  .sites .shot:first-child .shot-pic{aspect-ratio:16/10;border-radius:22px}
+  .how{grid-template-columns:1fr}
+  .how .n{margin-bottom:8px}
+  .fr-btns{width:100%;flex-wrap:nowrap}
+  .fr-btns .btn{flex:1 1 auto;padding:0 14px;font-size:1rem;white-space:nowrap}
+}

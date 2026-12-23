@@ -1,15 +1,87 @@
 [
   {
     "key": "home",
-    "title": "Get found, Get booked, Get paid",
-    "kicker": "Skales · websites · booking · ads · UK",
-    "sub": "Websites, booking and follow-up for UK trades, built by one person. Real builds run live on the page."
+    "title": "Get found. Get booked. Get paid.",
+    "kicker": "Skales · websites · CRMs · AI · UK",
+    "sub": "Websites and the CRM behind them for UK service businesses. A real one runs live on the page.",
+    "image": "assets/apps/emberwell-schedule.webp"
   },
   {
     "key": "work",
-    "title": "Twelve websites. One system behind them.",
-    "kicker": "Work · every one running live",
-    "sub": "12 full websites and the system that answers, books and follows up."
+    "title": "Every one opens and works.",
+    "kicker": "Examples · CRMs, websites and AI",
+    "sub": "30 live examples you can click through, from full CRMs to websites that quote the job.",
+    "image": "assets/apps/ostro-air-crm.webp"
+  },
+  {
+    "key": "crm",
+    "title": "A CRM you can use right now.",
+    "kicker": "Live CRM · no sign-up",
+    "sub": "Book a job, move it, price one as the customer and watch the invoice chase itself.",
+    "image": "assets/apps/emberwell-schedule.webp"
+  },
+  {
+    "key": "work-ostro-air-crm",
+    "title": "Ostro Air office",
+    "kicker": "CRM · Air conditioning · live demo",
+    "sub": "Each engineer’s day drawn as a current of air. When it runs hot, someone has too much on.",
+    "image": "assets/apps/ostro-air-crm.webp"
+  },
+  {
+    "key": "work-tarnwell-pools-crm",
+    "title": "Tarnwell office",
+    "kicker": "CRM · Pool building and care · live demo",
+    "sub": "Every pool on the books, from the first sketch to this week’s water test.",
+    "image": "assets/apps/tarnwell-pools-crm.webp"
+  },
+  {
+    "key": "work-tollerbeck",
+    "title": "Tollerbeck",
+    "kicker": "CRM · Plumbing, live dispatch · live demo",
+    "sub": "Twelve vans moving on a live map while seven AI agents run the day.",
+    "image": "assets/apps/tollerbeck.webp"
+  },
+  {
+    "key": "work-brackwell",
+    "title": "Brackwell Group",
+    "kicker": "CRM · Property and construction · live demo",
+    "sub": "AI agents doing the office work, with a person signing off what matters.",
+    "image": "assets/apps/brackwell.webp"
+  },
+  {
+    "key": "work-ostro-air",
+    "title": "Ostro Air",
+    "kicker": "Website · Air conditioning · live demo",
+    "sub": "Turn the dial and the air in the room changes with it.",
+    "image": "assets/apps/ostro-air.webp"
+  },
+  {
+    "key": "work-tarnwell-pools",
+    "title": "Tarnwell Pools",
+    "kicker": "Website · Swimming pools · live demo",
+    "sub": "Draw your own pool, fill it with water and see a guide price.",
+    "image": "assets/apps/tarnwell-pools.webp"
+  },
+  {
+    "key": "work-wrenlow",
+    "title": "Wrenlow Gardens",
+    "kicker": "Website · Garden design · live demo",
+    "sub": "Design a new garden on a photo of the old one, then see it at dusk.",
+    "image": "assets/apps/wrenlow.webp"
+  },
+  {
+    "key": "work-facet",
+    "title": "Facet",
+    "kicker": "Website · Planning app · live demo",
+    "sub": "A glass prism that splits one busy week into four clear lanes.",
+    "image": "assets/apps/facet.webp"
+  },
+  {
+    "key": "work-paraph",
+    "title": "Paraph",
+    "kicker": "Website · Document signing · live demo",
+    "sub": "Your cursor is the pen. Sign the page and it stays signed.",
+    "image": "assets/apps/paraph.webp"
   },
   {
     "key": "websites",

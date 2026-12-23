@@ -7,17 +7,18 @@ Static, hand-built, no dependencies. Every page is generated from a few data fil
 | Want to… | Edit | Then |
 |---|---|---|
 | Rename the brand, change the domain, add the WhatsApp number or the Calendly link | `data/site.js` | `node tools/build.js` |
-| Add a build | Build it against `../showcase/briefs/SPEC.md` (+ a per-build brief), then `node tools/ingest.js` — it validates the meta and copies it into `data/builds/` | `python3 tools/phones.py NN` (the phone still every tile uses) · `NODE_PATH=<terser+clean-css dir> node tools/demos.js` · `node tools/build.js && ./tools/og.sh` |
+| Add a build | Build it against `../showcase/briefs/SPEC.md` (+ a per-build brief), then `node tools/ingest.js` — it validates the meta and copies it into `data/builds/` | `python3 tools/phones.py NN` (the phone still every tile uses) · `NODE_PATH=<terser+clean-css dir> node tools/demos.js` · `node tools/build.js && node tools/og.js` |
 | Edit one of the original sixteen | `data/builds.js` | same as above |
-| Add a note | `data/notes.js` — add an entry with `slug`, `date`, `title`, `summary`, `body` | `node tools/build.js && ./tools/og.sh` |
+| Add a note | `data/notes.js` — add an entry with `slug`, `date`, `title`, `summary`, `body` | `node tools/build.js && node tools/og.js` |
+| Add or change a full app (CRM or interactive website) | `data/apps.js` holds its name, copy and pictures. Keep its readable source **outside this repo, which is public** | `VAULT_SRC=<folder of sources> NODE_PATH=<esbuild, terser, javascript-obfuscator, sharp> node tools/vault.js <slug>` seals it into `demos/<slug>/` (`vault.js` is kept out of this repo on purpose) · `node tools/build.js` · `node tools/og.js work-<slug>` |
 | Change page copy or layout | `tools/pages/*.js` | `node tools/build.js` |
-| Change the look | `assets/*.css` | nothing — CSS is served as-is |
+| Change the look | Colours and sizes are the tokens at the top of `assets/site.css`; the glass, menu, tab bar and buttons are `assets/glass.css` (loaded last on every page) | `node tools/build.js` (it stamps the file versions) |
 
 Then `git add -A && git commit -m "…" && git push`. GitHub Pages redeploys in about a minute.
 
 ## What the build writes
 
-Every page (`index.html`, `work/`, `work/<slug>/`, `what-i-do/`, `why/`, `book/`, `notes/`, `teardown.html`, `404.html`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `manifest.webmanifest`, `humans.txt`, `assets/builds.js` and `tools/og-jobs.json` (the list `tools/og.sh` renders into `og/`).
+Every page (`index.html`, `crm/`, `work/`, `work/<slug>/`, `what-i-do/`, `why/`, `book/`, `notes/`, `teardown.html`, `404.html`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `manifest.webmanifest`, `humans.txt`, `assets/builds.js` and `tools/og-jobs.json` (the list `tools/og.js` renders into `og/`).
 
 ## The lanes
 

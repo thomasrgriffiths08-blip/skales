@@ -52,7 +52,7 @@ ${L.header(b, 'why')}
         <div><dt>Base</dt><dd>${esc(site.areaServed)}. Built for how UK service businesses get work: the phone, Google, word of mouth.</dd></div>
         <div><dt>Cadence</dt><dd>One system a week, built in public on <a class="lnk" href="${site.instagram}" target="_blank" rel="noopener">Instagram (${esc(site.instagramHandle)})</a>.</dd></div>
         <div><dt>Method</dt><dd>Hand-coded. No page builders and no themes.</dd></div>
-        <div><dt>Proof</dt><dd>${L.workLine()} on <a class="lnk" href="${b}work/">the Work page</a>, every one open to use.</dd></div>
+        <div><dt>Proof</dt><dd>${L.workLine()} on <a class="lnk" href="${b}work/">the Examples page</a>, every one open to use.</dd></div>
         <div><dt>Contact</dt><dd><a class="lnk" href="mailto:${esc(site.email)}">${esc(site.email)}</a> &middot; <a class="lnk" href="${b}book/">book a call</a></dd></div>
       </dl>
     </div>

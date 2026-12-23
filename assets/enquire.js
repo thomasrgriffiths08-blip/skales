@@ -163,7 +163,7 @@
     none.hidden = true; cal.hidden = false;
     var join = S.calendly.indexOf('?') > -1 ? '&' : '?';
     if (/cal\.com\//.test(S.calendly)){ cal.innerHTML = '<iframe title="Book a call" src="' + S.calendly + join + 'embed=true&theme=dark&name=' + enc(val('name')) + '&email=' + enc(val('mail')) + '&notes=' + enc(note) + '"></iframe>'; return; }
-    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=0a0b0d&text_color=f4f4f5&primary_color=ffe600&name=' + enc(val('name')) + '&email=' + enc(val('mail')) + '&a1=' + enc(note);
+    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3&name=' + enc(val('name')) + '&email=' + enc(val('mail')) + '&a1=' + enc(note);
     var boot = function(){ if (!window.Calendly) return fallback(); cal.innerHTML = ''; window.Calendly.initInlineWidget({ url: url, parentElement: cal }); };
     if (window.Calendly) boot();
     else { warm(); var waited = 0, iv = setInterval(function(){ waited += 150; if (window.Calendly){ clearInterval(iv); boot(); } else if (calLoaded === 'failed' || waited > 8000){ clearInterval(iv); fallback(); } }, 150); }

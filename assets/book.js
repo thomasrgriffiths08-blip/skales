@@ -26,7 +26,7 @@
   if (/cal\.com\//.test(S.calendly)){
     cal.innerHTML = '<iframe title="Book a call" src="' + S.calendly + join + 'embed=true&theme=dark' + (note.length ? '&notes=' + enc(note.join('\n')) : '') + '"></iframe>'; done = true;
   } else {
-    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=121317&text_color=f4f4f5&primary_color=ffe600' + (note.length ? '&a1=' + enc(note.join('\n')) : '');
+    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3' + (note.length ? '&a1=' + enc(note.join('\n')) : '');
     var tag = d.createElement('script'); tag.src = 'https://assets.calendly.com/assets/external/widget.js'; tag.async = true;
     tag.onload = function(){ if (!window.Calendly) return fallback(); cal.innerHTML = ''; window.Calendly.initInlineWidget({ url: url, parentElement: cal }); done = true; };
     tag.onerror = fallback;

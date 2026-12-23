@@ -48,7 +48,6 @@ module.exports = { FAQ, pages: [{
     ];
     const body = `
 ${L.header(b, 'ai')}
-<script>document.querySelector('.site-head').classList.add('on-dark')</script>
 <main id="main" class="home ai">
 <section class="hx ai-hero" aria-labelledby="h-top">
   <div class="wrap">
@@ -131,7 +130,7 @@ ${L.header(b, 'ai')}
 </section>
 </main>
 ${L.footer(b, { mbar: false, dark: true })}`;
-    return L.page(L.head({ b, path: '/ai/', title, description, og: 'ai', css: ['home.css', V.css, 'ai.css'], nodes, palette: L.BRAND, theme: '#0A0B0D', dark: false }), body,
+    return L.page(L.head({ b, path: '/ai/', title, description, og: 'ai', css: ['home.css', V.css, 'ai.css'], nodes, palette: L.BRAND, dark: false }), body,
       L.scripts(b, [V.js]));
   }
 }]};

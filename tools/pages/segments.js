@@ -51,7 +51,6 @@ const segPage = s => ({
     const peers = SG.filter(x => x.group === s.group && x !== s);
     const body = `
 ${L.header(b, 'services')}
-<script>document.querySelector('.site-head').classList.add('on-dark')</script>
 <main id="main" class="home tp">
 <section class="hx tp-hero" aria-labelledby="h-top">
   <div class="hx-glow" aria-hidden="true"></div>
@@ -133,7 +132,7 @@ ${L.header(b, 'services')}
 </section>
 </main>
 ${L.footer(b, { mbar: false, dark: true })}`;
-    return L.page(L.head({ b, path, title, description: s.description, og: `for-${s.slug}`, css: ['home.css', 'trade.css'], nodes, palette: L.BRAND, theme: '#0A0B0D', dark: false }), body, L.scripts(b, ['trade.js']));
+    return L.page(L.head({ b, path, title, description: s.description, og: `for-${s.slug}`, css: ['home.css', 'trade.css'], nodes, palette: L.BRAND, dark: false }), body, L.scripts(b, ['trade.js']));
   },
 });
 
@@ -147,7 +146,6 @@ const segIndex = {
       { '@type': 'ItemList', '@id': L.abs(path) + '#list', name: 'Trades', itemListElement: SG.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs(`/for/${s.slug}/`), name: s.label })) }];
     const body = `
 ${L.header(b, 'services')}
-<script>document.querySelector('.site-head').classList.add('on-dark')</script>
 <main id="main" class="home tp">
 <section class="hx tp-hero tp-idx" aria-labelledby="h-top">
   <div class="hx-glow" aria-hidden="true"></div>
@@ -175,7 +173,7 @@ ${GROUPS.map(g => `    <h2 class="tp-rel-h" id="g-${g.replace(/\W+/g, '-').toLow
 </section>
 </main>
 ${L.footer(b, { mbar: false, dark: true })}`;
-    return L.page(L.head({ b, path, title, description, og: 'for', css: ['home.css', 'trade.css'], nodes, palette: L.BRAND, theme: '#0A0B0D', dark: false }), body, L.scripts(b));
+    return L.page(L.head({ b, path, title, description, og: 'for', css: ['home.css', 'trade.css'], nodes, palette: L.BRAND, dark: false }), body, L.scripts(b));
   },
 };
 

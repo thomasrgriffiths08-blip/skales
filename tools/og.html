@@ -3,33 +3,37 @@
 @font-face{font-family:"Geist";src:url(/assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Geist";src:url(/assets/fonts/geist-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#0A0B0D;color:#F4F4F5;overflow:hidden;position:relative;font-family:"Geist",-apple-system,sans-serif}
-body::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.06);pointer-events:none}
-.pad{position:relative;padding:56px 64px;height:100%;display:flex;flex-direction:column;justify-content:space-between;width:100%}
-body.has-phone .pad{width:760px}
+body{width:1200px;height:630px;background:#FFF;color:#0A0A0A;overflow:hidden;position:relative;font-family:"Geist",-apple-system,sans-serif}
+.pad{position:relative;z-index:2;padding:56px 0 56px 64px;height:100%;width:760px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:20px}
-.wm{font-weight:700;font-size:32px;letter-spacing:-.045em}.wm i{font-style:normal;color:#FFE600}
-.kick{font-size:18px;font-weight:500;color:rgba(244,244,245,.6)}
-h1{font-weight:600;font-size:80px;line-height:1;letter-spacing:-.04em;max-width:1040px;overflow-wrap:anywhere;text-wrap:balance}
-.sub{color:rgba(244,244,245,.66);font-size:24px;max-width:44ch;line-height:1.4;font-weight:450}
-.foot{display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;color:rgba(244,244,245,.6)}
-.foot b{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:12px;background:#FFE600;color:#141416;font-weight:600}
-.phone{position:absolute;right:64px;top:64px;width:330px;height:700px;padding:9px;background:#1B1C21;border-radius:52px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.8)}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:43px;background:#fff}
+.wm{font-weight:700;font-size:34px;letter-spacing:-.045em}.wm i{font-style:normal;color:#0088FF}
+.kick{font-size:19px;font-weight:500;color:#63636A;letter-spacing:-.012em}
+h1{font-weight:650;font-size:84px;line-height:.98;letter-spacing:-.052em;overflow-wrap:anywhere;text-wrap:balance}
+.sub{color:#5B5B62;font-size:25px;max-width:26em;line-height:1.36;font-weight:450;letter-spacing:-.014em}
+.wall{position:absolute;right:24px;top:24px;bottom:24px;width:328px;border-radius:44px;background:#5AA9F2 url(/assets/apps/silk.webp) 62% 40%/auto 118%;overflow:hidden}
+/* a phone standing on the silk */
+.phone{position:absolute;left:34px;top:64px;width:260px;height:562px;padding:7px;background:#0B0B0D;border-radius:46px;box-shadow:0 40px 80px -24px rgba(3,24,74,.7)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:39px;background:#fff}
+/* or a laptop window under the words */
+body.has-win .pad{width:100%;padding-right:64px;justify-content:flex-start;gap:26px}
+body.has-win .sub{display:none}
+body.has-win h1{font-size:72px;max-width:15em}
+body.has-win .wall{left:24px;right:24px;width:auto;top:290px;background-size:cover;background-position:50% 30%}
+.win{position:absolute;left:70px;right:70px;top:44px;height:680px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px -24px rgba(3,24,74,.7)}
+.win img{display:block;width:100%}
 </style></head><body>
 <div class="pad">
   <div class="top"><span class="wm" id="wm"></span><span class="kick" id="kick"></span></div>
   <h1 id="t"></h1>
-  <div><p class="sub" id="s"></p></div>
+  <p class="sub" id="s"></p>
 </div>
+<div class="wall" id="w"></div>
 <script>
-var q=new URLSearchParams(location.search), wm=q.get('wm')||'s|k|ales';
-document.getElementById('wm').innerHTML=wm.indexOf('|')>-1?wm.split('|').map(function(x,i){return i===1?'<i>'+x+'</i>':x}).join(''):wm;
-document.getElementById('kick').textContent=(q.get('k')||'').replace(/\s*·\s*/g,' · ');
-var t=q.get('t')||''; document.getElementById('t').textContent=t;
-document.getElementById('s').textContent=q.get('s')||'';
-var p=q.get('p'); if(p){document.body.classList.add('has-phone');var d=document.createElement('div');d.className='phone';d.innerHTML='<img src="/'+p+'" alt="">';document.body.appendChild(d);}
-var h=document.getElementById('t'); if(p){h.style.fontSize='64px';h.style.maxWidth='620px'}
-if(t.length>44) h.style.fontSize=p?'56px':'64px';
-if(t.length>70) h.style.fontSize=p?'44px':'52px';
+var q=new URLSearchParams(location.search), $=function(i){return document.getElementById(i)}, wm=q.get('wm')||'s|k|ales';
+$('wm').innerHTML=wm.split('|').map(function(x,i){return i===1?'<i>'+x+'</i>':x}).join('');
+$('kick').textContent=(q.get('k')||'').replace(/\s*·\s*/g,' · ');
+var t=q.get('t')||''; $('t').textContent=t; $('s').textContent=q.get('s')||'';
+var p=q.get('p'), i=q.get('i');
+if(i){document.body.classList.add('has-win');$('w').innerHTML='<div class="win"><img src="/'+i+'" alt=""></div>'}
+else{ if(p)$('w').innerHTML='<div class="phone"><img src="/'+p+'" alt=""></div>'; $('t').style.fontSize=t.length>70?'52px':t.length>44?'62px':t.length>26?'74px':'84px'; }
 </script></body></html>

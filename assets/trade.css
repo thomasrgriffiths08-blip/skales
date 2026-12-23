@@ -13,9 +13,9 @@
 .tp-copy{display:grid;gap:20px;align-content:start}
 .tp-hero h1{font-size:clamp(2.5rem,4.4vw,4rem);font-weight:600;letter-spacing:-.05em;line-height:1;max-width:13ch;text-wrap:balance}
 .tp-stage{margin:0;display:grid;gap:14px;min-width:0}
-.tp-lap{position:relative;border-radius:14px;overflow:hidden;background:#111215;border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 50px 120px -30px rgba(0,0,0,.85),0 0 90px -20px rgba(var(--g),.45)}
-.tp-scr{position:relative;display:block;aspect-ratio:1600/1000;background:#0F1013;overflow:hidden}
+.tp-lap{position:relative;border-radius:14px;overflow:hidden;background:#F5F5F7;border:1px solid rgba(10,10,14,.074);
+  box-shadow:0 1px 0 rgba(10,10,14,.037) inset,0 50px 120px -30px rgba(20,30,50,.22),0 0 90px -20px rgba(var(--g),.45)}
+.tp-scr{position:relative;display:block;aspect-ratio:1600/1000;background:var(--alu);overflow:hidden}
 .tp-open{position:absolute;inset:0;display:block}
 .tp-open img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
 .tp-scr iframe{position:absolute;left:0;top:0;width:1280px;height:800px;max-width:none;border:0;background:#fff;transform:scale(var(--s,.5));transform-origin:0 0;opacity:0;transition:opacity .5s var(--ease)}
@@ -31,7 +31,7 @@
 /* what it needs */
 .tp .answer{color:var(--ink-tx2);max-width:64ch}
 .tp-needs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
-.tp-needs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-content:start;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);color:var(--ink-tx);line-height:1.5;font-size:.9688rem}
+.tp-needs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-content:start;padding:18px 0;border-top:1px solid rgba(10,10,14,.087);color:var(--ink-tx);line-height:1.5;font-size:.9688rem}
 .tp-needs .n{font:600 .875rem/1.9 var(--sans);font-variant-numeric:tabular-nums;color:var(--c)}
 
 /* websites: three, not six */
@@ -39,8 +39,8 @@
 
 /* the three automations */
 .tp-autos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.tp-auto{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,30px);border-radius:16px;background:var(--ink-2);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,transform .25s var(--ease)}
-.tp-auto:hover{border-color:rgba(255,255,255,.26);transform:translateY(-2px)}
+.tp-auto{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,30px);border-radius:16px;background:var(--ink-2);border:1px solid rgba(10,10,14,.062);transition:border-color .2s,transform .25s var(--ease)}
+.tp-auto:hover{border-color:rgba(10,10,14,.161);transform:translateY(-2px)}
 .tp-auto h3{font-size:1.25rem;letter-spacing:-.02em;color:var(--ink-tx)}
 .tp-auto p{color:var(--ink-tx2);line-height:1.55;font-size:.9688rem;flex:1}
 .tp-auto .tlink{min-height:32px}
@@ -49,8 +49,8 @@
 /* questions */
 .tp-faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
 .tp-faq .hs-head{margin:0;position:sticky;top:calc(var(--head-h) + 32px)}
-.tp-qs details{border-top:1px solid rgba(255,255,255,.14)}
-.tp-qs details:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.tp-qs details{border-top:1px solid rgba(10,10,14,.087)}
+.tp-qs details:last-child{border-bottom:1px solid rgba(10,10,14,.087)}
 .tp-qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0}
 .tp-qs summary::-webkit-details-marker{display:none}
 .tp-qs summary h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink-tx)}
@@ -63,8 +63,8 @@
 .tp .tp-rel-h{font:600 1rem/1.3 var(--sans);color:var(--ink-tx);margin:0 0 14px}
 .tp .tp-rel-h+.tp-chips+.tp-rel-h{margin-top:32px}
 .tp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.tp-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:8px;border:1px solid rgba(255,255,255,.14);color:var(--ink-tx2);font-size:.875rem;font-weight:500;transition:color .2s,border-color .2s,background-color .2s}
-.tp-chips a:hover{color:var(--ink-tx);border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.04)}
+.tp-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:8px;border:1px solid rgba(10,10,14,.087);color:var(--ink-tx2);font-size:.875rem;font-weight:500;transition:color .2s,border-color .2s,background-color .2s}
+.tp-chips a:hover{color:var(--ink-tx);border-color:rgba(10,10,14,.211);background:rgba(10,10,14,.025)}
 
 /* fold: a long answer shows its first sentence on a phone */
 .more-b{display:none}

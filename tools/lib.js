@@ -19,7 +19,7 @@ const ver = f => {
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pad = n => String(n).padStart(2, '0');
 const abs = p => site.origin.replace(/\/$/, '') + '/' + String(p).replace(/^\//, '');
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Cpath d='M22 16v32M43 17L25 33l18 15' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Cpath d='M22 16v32M43 17L25 33l18 15' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
 const UPDATED = new Date();
 const monthYear = d => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;   // local, never toISOString
@@ -45,7 +45,7 @@ builds.forEach(x => Object.assign(x, world(x.c)));
 const DEFAULT_CH = 17;
 const defaultBuild = () => builds.find(x => x.n === DEFAULT_CH) || builds[0];
 /* every Skales page wears the one brand colour; a build's own colours stay inside the build */
-const BRAND = { c: '#FFE600', cInk: '#141416', cText: '#5B3FE0' };
+const BRAND = { c: '#0071E3', cInk: '#FFFFFF', cText: '#0066CC' };
 const paletteStyle = () => `--c:${BRAND.c};--c-ink:${BRAND.cInk};--c-text:${BRAND.cText}`;
 
 /* ---------- lanes: the four kinds of website and the two kinds of tool ----------
@@ -70,8 +70,9 @@ const WORDS = ['zero','one','two','three','four','five','six','seven','eight','n
 const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 const words = n => n < 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : '');
 const Words = n => { const w = words(n); return w[0].toUpperCase() + w.slice(1); };
-/* what the work is, in words: "Twelve websites and one system" */
-const workLine = () => `${Words(builds.filter(x => x.kind === 'site').length)} websites and one system`;
+/* what is on show, in words: "Five CRMs and seventeen websites" */
+const APPS = require('../data/apps.js');
+const workLine = () => `${Words(APPS.filter(x => x.kind === 'crm').length)} CRMs and ${words(builds.filter(x => x.kind === 'site').length + APPS.filter(x => x.kind === 'site').length)} websites`;
 const wordmark = (b) => `<a class="wordmark" href="${b || './'}" aria-label="${esc(site.name)} home">${esc(site.wordmark.a)}<i>${esc(site.wordmark.x)}</i>${esc(site.wordmark.b)}</a>`;
 
 /* ---------- the tile: a build as it looks in use ----------
@@ -167,7 +168,7 @@ function webPage({ path, title, description, type = 'WebPage', extra = {} }){
 const jsonld = nodes => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(), ...nodes] }).replace(/</g,'\\u003c')}</script>`;
 
 /* ---------- head ---------- */
-function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#0A0B0D', dark = true }){
+function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#FFFFFF', dark = true }){
   const canon = abs(path);
   return `<!doctype html>
 <html lang="${site.locale}" style="${paletteStyle(palette || defaultBuild())}">
@@ -201,41 +202,42 @@ ${article ? `<meta property="article:published_time" content="${article.publishe
 <link rel="sitemap" type="application/xml" href="${b}sitemap.xml">
 <link rel="preload" href="${b}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}assets/${ver('site.css')}">
-${(dark ? [...css, 'dark.css'] : css).map(c => `<link rel="stylesheet" href="${b}assets/${ver(c)}">`).join('\n')}
+${[...css, 'glass.css'].map(c => `<link rel="stylesheet" href="${b}assets/${ver(c)}">`).join('\n')}
 ${jsonld(nodes)}
 </head>`;
 }
 
 /* ---------- header / footer ---------- */
+const IC = {
+  home: '<path d="M4 10.8 12 4l8 6.8V19a1.4 1.4 0 0 1-1.4 1.4h-3.9v-5.6H9.3v5.6H5.4A1.4 1.4 0 0 1 4 19z"/>',
+  crm: '<rect x="3.6" y="5" width="16.8" height="14.6" rx="3.2"/><path d="M3.6 10h16.8M8.2 3.4v3.4M15.8 3.4v3.4M8 14h3.4"/>',
+  work: '<rect x="4" y="4" width="7" height="7" rx="2.1"/><rect x="13" y="4" width="7" height="7" rx="2.1"/><rect x="4" y="13" width="7" height="7" rx="2.1"/><rect x="13" y="13" width="7" height="7" rx="2.1"/>',
+  services: '<path d="M12 3.6 20 8l-8 4.4L4 8z"/><path d="m4.4 12.2 7.6 4.2 7.6-4.2M4.4 16.2l7.6 4.2 7.6-4.2"/>',
+  book: '<path d="M6.6 4h3l1.5 4.2-2 1.3a10.5 10.5 0 0 0 5.4 5.4l1.3-2L20 14.4v3a2.2 2.2 0 0 1-2.4 2.2C10.6 19 5 13.4 4.4 6.4A2.2 2.2 0 0 1 6.6 4z"/>',
+};
 const NAV = [
-  { key: 'work',    label: 'Work',         path: 'work/' },
-  { key: 'try',     label: 'Try it',       path: 'try/' },
-  { key: 'ai',      label: 'AI',           path: 'ai/' },
-  { key: 'services', label: 'Services',    path: 'services/' },
-  { key: 'why',     label: 'About',        path: 'why/' },
+  { key: 'crm',      label: 'Live CRM',  path: 'crm/' },
+  { key: 'work',     label: 'Examples',  path: 'work/' },
+  { key: 'services', label: 'Services',  path: 'services/' },
+  { key: 'ai',       label: 'AI',        path: 'ai/' },
+  { key: 'why',      label: 'About',     path: 'why/' },
 ];
-const isWork = k => ['work', 'websites', 'tools', 'system'].includes(k);
+const TABS = [['home', 'Home', ''], ['crm', 'Live CRM', 'crm/'], ['work', 'Examples', 'work/'], ['services', 'Services', 'services/'], ['book', 'Book', 'book/']];
+const isWork = k => ['work', 'websites', 'tools', 'system', 'try'].includes(k);
+/* three floating pieces on a laptop; on a phone the menu is a glass tab bar at the bottom */
 function header(b, active){
-  const cur = n => (active === n.key || (n.key === 'work' && isWork(active))) ? ' aria-current="page"' : '';
-  const links = NAV.map(n => `<a href="${b}${n.path}"${cur(n)}>${n.label}</a>`).join('');
+  const on = k => active === k || (k === 'work' && isWork(active)) ? ' aria-current="page"' : '';
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="bar">
-    ${wordmark(b)}
-    <nav class="nav" aria-label="Primary">${links}<a class="btn btn-live btn-sm" href="${b}book/">Book a call</a></nav>
-    <a class="btn btn-live btn-sm hbook" href="${b}book/">Book a call</a>
-    <button class="mtoggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button>
-  </div>
-  <nav class="mnav" id="mnav" aria-label="Primary (mobile)" hidden>
-    ${NAV.map(n => `<a href="${b}${n.path}"${cur(n)}>${n.label}</a>`).join('')}
-    <a href="${b}teardown.html">Free teardown</a>
-    <a href="${b}book/" class="mcta">Book a call</a>
-  </nav>
-</header>`;
+<header class="site-head hd">
+  ${wordmark(b)}
+  <nav class="hd-nav gl" aria-label="Main">${NAV.map(n => `<a href="${b}${n.path}"${on(n.key)}>${n.label}</a>`).join('')}</nav>
+  <a class="hd-book gl" href="${b}book/">Book a call</a>
+</header>
+<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
 }
 function footer(b, o = {}){
   const link = ([t, p]) => `<a href="${/^(https?:|mailto:)/.test(p) ? p : b + p}"${/^https?:/.test(p) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
-  const work = [['All the work', 'work/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
+  const work = [['All the examples', 'work/'], ['Live CRM', 'crm/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
   const services = [['All services', 'services/'], ['Websites', 'services/websites/'], ['Booking and CRM', 'services/booking-and-crm/'], ['AI receptionist', 'services/ai-receptionist/'], ['AI employees', 'services/ai-employees/'], ['Business automation', 'services/business-automation/'], ['Follow-up texts', 'services/follow-up-automation/'], ['Meta ads', 'services/meta-ads/'], ['Google ads', 'services/google-ads/']];
   const studio = [['Every automation', 'automations/'], ['SEO and GEO', 'seo/'], ['By trade', 'for/'], ['Compare', 'compare/'], ['Questions, answered', 'faq/'], ['About', 'why/'], ['Notes', 'notes/'], ['Book a call', 'book/'], ['Free teardown', 'teardown.html']];
   const contact = [[site.email, 'mailto:' + site.email], [site.instagramHandle + ' on Instagram', site.instagram]];
@@ -245,7 +247,7 @@ function footer(b, o = {}){
     <div class="f-top">
       <div class="f-brand">${wordmark(b)}<p>${esc(site.tagline)}. One person, ${esc(site.areaServed)}. ${esc(workLine())} running live on this site, every business in them invented.</p>
         <div class="f-contact"><h2>Contact</h2>${contact.map(link).join('')}${site.whatsapp ? `<a data-wa="Hi Tom, found you through your site." href="${waHref('Hi Tom, found you through your site.')}">WhatsApp</a>` : ''}</div></div>
-      <div><h2>Work</h2>${work.map(link).join('')}</div>
+      <div><h2>Examples</h2>${work.map(link).join('')}</div>
       <div><h2>Services</h2>${services.map(link).join('')}</div>
       <div><h2>Studio</h2>${studio.map(link).join('')}</div>
     </div>
@@ -263,7 +265,7 @@ const TRACK = { pixel: site.metaPixel || '', ga: site.googleTag || '', ads: site
 const tracking = !!(TRACK.pixel || TRACK.ga || TRACK.ads);
 function scripts(b, extra = []){
   return [`<script>window.SITE=${JSON.stringify({ base: b, name: site.name, origin: site.origin, whatsapp: site.whatsapp, email: site.email, instagram: site.instagram, calendly: site.calendly, leadEndpoint: site.leadEndpoint || '', defaultCh: DEFAULT_CH, track: tracking ? TRACK : undefined, lazy: { 'viewer.css': ver('viewer.css'), 'viewer.js': ver('viewer.js'), 'builds.js': ver('builds.js') } })};</script>`,
-    `<script src="${b}assets/${ver('site.js')}"></script>`, ...(tracking ? ['consent.js'] : []).concat(extra).map(s => `<script src="${b}assets/${ver(s)}"></script>`)].join('\n');
+    `<script src="${b}assets/${ver('site.js')}"></script>`, `<script src="${b}assets/${ver('glass.js')}"></script>`, ...(tracking ? ['consent.js'] : []).concat(extra).map(s => `<script src="${b}assets/${ver(s)}"></script>`)].join('\n');
 }
 const legal = b => `<a href="${b}privacy/">Privacy</a><a href="${b}cookies/">Cookies</a><a href="${b}data-deletion/">Data deletion</a>${tracking ? '<button type="button" data-consent-open hidden>Cookie settings</button>' : ''}`;
 /* a heading never breaks at its own hyphen ("follow-/up", "text-/back"): hyphenated words in h1–h3 text are kept whole */
