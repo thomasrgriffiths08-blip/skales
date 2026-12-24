@@ -15,7 +15,7 @@ module.exports = { pages: [{
       L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Book a call', path: '/book/' }]),
     ];
     const body = `
-${L.header(b, 'book')}
+${L.header(b, 'book', { bar: false })}
 <main id="main">
 <section class="wrap bk">
   <div class="bk-copy">

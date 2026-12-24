@@ -6,7 +6,7 @@ const L = require('../lib.js');
 const { site, esc } = L;
 const { parts: P } = require('./services.js');
 
-const UPDATED = '16 December 2026';
+const UPDATED = '24 December 2026';
 const T = L.TRACK;
 const hostCo = /github\.io/.test(site.origin) ? 'GitHub' : 'Vercel';   // skales.studio is served by Vercel (project skales-hero) since 2026-11-12
 const host = hostCo === 'GitHub' ? 'GitHub Pages, run by GitHub' : 'Vercel, run by Vercel Inc.';
@@ -54,7 +54,8 @@ const privacy = {
       <p>Tom Griffiths, trading as Skales Studio, in the United Kingdom. For anything on this page, email ${contact}.</p>
 
       <h2>What is collected, and why?</h2>
-      <p><b>The questions before a call.</b> The Instagram form, the booking page and the home page ask who you are, your business, your mobile and email, and what you need. Your answers stay in your browser until you press the button on the last question. Then they are emailed to me${site.formKey ? ' through Web3Forms' : ''}, with the page you came from, so I can message you about the call, even if you do not pick a time. The page also checks that the number and email look usable, in your browser.</p>
+      <p><b>What the site does to suit you.</b> It uses what your browser sends on every visit: the kind of device, your local time, the page or link you came from. That sets the look, the wallpaper and the first line. It isn’t used to work out who you are, and none of it is sent to me unless you send me your details.</p>
+      <p><b>The questions before a call.</b> The home page, the Instagram page and the booking page ask who you are, your business, your mobile and what you need. Your answers stay in your browser until you press the button on the last question. Then they are emailed to me${site.formKey ? ' through Web3Forms' : ''}, with where you came from, the kind of device, the time and the pages you looked at, so I can message you about the call, even if you do not pick a time. Before we talk I look up public information about your business: its website, Google listing, Companies House entry and trade registers. I do that because I have a legitimate interest in turning up prepared. Tell me to stop, or to delete it, and I will. The page also checks that the number and email look usable, in your browser.</p>
       ${site.formKey ? `<p><b>The enquiry form.</b> Your business details, answers, name, email and mobile. When you press Send they are emailed to me through Web3Forms, so I can reply; if you book a call, they go with the booking too.</p>
 ` : ''}      <p><b>Booking a call.</b> Your name, email and those answers. ${bookLine}</p>
       <p><b>The free teardown.</b> Your name, number and a line about your business, sent from your own WhatsApp or email.</p>

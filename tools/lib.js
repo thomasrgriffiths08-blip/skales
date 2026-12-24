@@ -167,7 +167,16 @@ function webPage({ path, title, description, type = 'WebPage', extra = {} }){
 }
 const jsonld = nodes => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(), ...nodes] }).replace(/</g,'\\u003c')}</script>`;
 
-/* ---------- head ---------- */
+/* ---------- head ----------
+   BOOT runs before the first paint, so nobody sees the page change its mind. It sets, on <html>:
+   data-os   mac, win, ios, ipad or android: the page wears the look of the machine it is on (assets/glass.css, assets/path.css)
+   data-day  dawn, day, dusk or night, by the visitor's own clock: which wallpaper is up
+   data-in   set inside Instagram's, Facebook's or TikTok's own browser
+   Nothing is stored or sent. ?os=win and ?day=dusk show another look for the rest of the visit. */
+const BOOT = `(function(d,n){var u=n.userAgent,p=(n.userAgentData&&n.userAgentData.platform)||n.platform||'',h=new Date().getHours(),q=location.search,o='mac',t=h<5||h>21?'night':h<10?'dawn':h<17?'day':'dusk';
+if(/iPhone|iPod/.test(u))o='ios';else if(/iPad/.test(u)||(/Mac/.test(p)&&n.maxTouchPoints>1))o='ipad';else if(/Android/.test(u))o='android';else if(/Win/.test(p))o='win';
+var g=function(k,l,v){var m=q.match(new RegExp('[?&]'+k+'=('+l+')(?![a-z])'));try{if(m)sessionStorage.setItem('sk_'+k,m[1]);return sessionStorage.getItem('sk_'+k)||v}catch(e){return m?m[1]:v}};
+d.className+=' js';d.dataset.real=o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)`;
 function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#FFFFFF', dark = true }){
   const canon = abs(path);
   return `<!doctype html>
@@ -175,7 +184,7 @@ function head({ b, path, title, description, og, type = 'website', css = [], nod
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script>
+<script>${BOOT}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canon}">
@@ -207,29 +216,29 @@ ${jsonld(nodes)}
 </head>`;
 }
 
-/* ---------- header / footer ---------- */
-const IC = {
-  home: '<rect x="3.6" y="5" width="16.8" height="14" rx="3.2"/><path d="M3.6 9.4h16.8M9 14.4l2.2 2.1 4-4.2"/>',
-  work: '<rect x="4" y="4" width="7" height="7" rx="2.1"/><rect x="13" y="4" width="7" height="7" rx="2.1"/><rect x="4" y="13" width="7" height="7" rx="2.1"/><rect x="13" y="13" width="7" height="7" rx="2.1"/>',
-  book: '<path d="M6.6 4h3l1.5 4.2-2 1.3a10.5 10.5 0 0 0 5.4 5.4l1.3-2L20 14.4v3a2.2 2.2 0 0 1-2.4 2.2C10.6 19 5 13.4 4.4 6.4A2.2 2.2 0 0 1 6.6 4z"/>',
-};
-/* three things in the menu: see yours, see the work, talk to me. Everything else is in the footer and on the home page list */
+/* ---------- header / footer ----------
+   The menu bar: the name, four places to go, and the two things worth pressing. "See yours" is the guided path on the front
+   page, and every other page points at it, so there is always one obvious next step. On a phone the places fold into Menu,
+   and See yours sits under the thumb. */
 const NAV = [
-  { key: 'home', label: 'See yours', path: '' },
-  { key: 'work', label: 'Work',      path: 'work/' },
+  { key: 'work', label: 'Work', path: 'work/' },
+  { key: 'services', label: 'What I build', path: 'services/' },
+  { key: 'why', label: 'About', path: 'why/' },
+  { key: 'faq', label: 'Questions', path: 'faq/' },
 ];
-const TABS = [['home', 'See yours', ''], ['work', 'Work', 'work/'], ['book', 'Book', 'book/']];
 const isWork = k => ['work', 'websites', 'tools', 'system', 'try', 'crm', 'visualisers'].includes(k);
-/* three floating pieces on a laptop; on a phone just the name at the top and a glass tab bar at the bottom */
-function header(b, active){
-  const on = k => active === k || (k === 'work' && isWork(active)) ? ' aria-current="page"' : '';
+const seeYours = (b, o = {}) => `${b || './'}${o.t ? '?t=' + o.t + (o.k ? '&amp;k=' + encodeURIComponent(o.k) : '') : o.w ? '?w=' + o.w : ''}`;
+function header(b, active, o = {}){
+  const on = k => active === k || (k === 'work' && isWork(active)) ? ' aria-current="page"' : '', home = active === 'home';
+  const links = NAV.map(n => `<a href="${b}${n.path}"${on(n.key)}>${n.label}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="site-head hd">
+<header class="site-head hd${home ? ' is-home' : ''}">
   ${wordmark(b)}
-  <nav class="hd-nav gl" aria-label="Main">${NAV.map(n => `<a href="${b}${n.path || (b ? '' : './')}"${on(n.key)}>${n.label}</a>`).join('')}</nav>
-  <a class="hd-book gl" href="${b}book/">Book a call</a>
-</header>
-<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
+  <nav class="hd-nav" aria-label="Main">${links}</nav>
+  <div class="hd-end"><time class="hd-time" data-clock aria-hidden="true"></time><a class="hd-book" href="${b}book/">Book a call</a>${home ? '' : `<a class="hd-set" href="${seeYours(b, o)}" data-set>See yours</a>`}
+    <details class="hd-more"><summary>Menu</summary><nav class="hd-sheet" aria-label="Menu">${links}<a href="${b}book/">Book a call</a>${site.whatsapp ? `<a data-wa="Hi Tom, found you through your site." href="${waHref('Hi Tom, found you through your site.')}">WhatsApp me</a>` : ''}</nav></details></div>
+</header>${home || o.bar === false ? '' : `
+<div class="gobar"><a class="btn btn-live" href="${seeYours(b, o)}" data-set>See one with your name on</a></div>`}`;
 }
 function footer(b, o = {}){
   const link = ([t, p]) => `<a href="${/^(https?:|mailto:)/.test(p) ? p : b + p}"${/^https?:/.test(p) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
@@ -301,4 +310,4 @@ const fold = (text, cls = 'lead') => {
   const t = String(text), m = t.match(/^(.{60,}?[.?!])\s+(.{80,})$/s);
   return m ? `<p class="${cls} fold"><span>${esc(m[1])}</span><span class="more-t"> ${esc(m[2])}</span> <button class="more-b" type="button">Read more</button></p>` : `<p class="${cls}">${esc(t)}</p>`;
 };
-module.exports = { leadForm, BRAND, workLine, forLine, fold, tracking, TRACK, legal, LANES, builtFor, world, DEFAULT_CH, defaultBuild, paletteStyle, contrast, hex, SITE_LANES, TOOL_LANES, laneOf, kindWord, words, Words, waHref, site, builds, esc, pad, abs, head, header, footer, scripts, page, breadcrumb, webPage, ORG_ID, PERSON_ID, SITE_ID, UPDATED, monthYear, iso, tile, wall, device, ctaBand, forgeInvite, phoneSrc, clipSrc, heroPhone, TRADES, tradeKey };
+module.exports = { seeYours, leadForm, BRAND, workLine, forLine, fold, tracking, TRACK, legal, LANES, builtFor, world, DEFAULT_CH, defaultBuild, paletteStyle, contrast, hex, SITE_LANES, TOOL_LANES, laneOf, kindWord, words, Words, waHref, site, builds, esc, pad, abs, head, header, footer, scripts, page, breadcrumb, webPage, ORG_ID, PERSON_ID, SITE_ID, UPDATED, monthYear, iso, tile, wall, device, ctaBand, forgeInvite, phoneSrc, clipSrc, heroPhone, TRADES, tradeKey };

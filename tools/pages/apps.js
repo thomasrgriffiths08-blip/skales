@@ -66,7 +66,9 @@ ${H.data({ TRADES: T, JOBS: Y.JOBS, CALL: Y.CALL })}`;
   }
 };
 const end = (b, h, t, to = 'book/', cta = 'Book a call') => `<div class="end"><h2>${h}</h2><p class="lead">${t}</p><div class="fr-btns"><a class="btn btn-live btn-lg" href="${b}${to}">${cta}</a></div></div>`;
-const wantLink = x => `start/?want=${x.slug}&amp;kind=${x.kind === 'crm' ? 'crm' : x.tool ? 'tool' : 'site'}&amp;from=work-${x.slug}`;
+/* 'Get one like this' opens the guided path on that trade, already saying which build they liked */
+const APPT = { ferncroft: 'drive', 'tarnwell-pools': 'pool', 'tarnwell-pools-crm': 'pool', wrenlow: 'garden', hartsorrel: 'garden', wrenfield: 'ext', 'ostro-air': 'air', 'ostro-air-crm': 'air', emberwell: 'heat' };
+const wantLink = x => `?${APPT[x.slug] ? 't=' + APPT[x.slug] + '&amp;' : ''}want=${x.slug}&amp;from=work-${x.slug}`;
 
 /* ---------- /work/<slug>/ : one example, live, with what to press and what it is for ---------- */
 const one = x => ({
@@ -188,7 +190,7 @@ const full = x => ({
 <header class="lv-bar">
   <a class="lv-back" href="${b}${page}" aria-label="Back to ${esc(site.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span class="wordmark">${esc(site.wordmark.a)}<i>${esc(site.wordmark.x)}</i>${esc(site.wordmark.b)}</span></a>
   <h1 class="lv-name"><b data-lv-name>${esc(x.name)}</b><span data-lv-what>Demo of a made-up ${esc(x.noun)}</span></h1>
-  <a class="btn btn-live btn-sm" data-lv-want href="${b}start/?want=${x.slug}&amp;kind=${x.kind === 'crm' ? 'crm' : x.tool ? 'tool' : 'site'}&amp;from=demo-${x.slug}">Get one like this</a>
+  <a class="btn btn-live btn-sm" data-lv-want href="${b}?${APPT[x.slug] ? 't=' + APPT[x.slug] + '&amp;' : ''}want=${x.slug}&amp;from=demo-${x.slug}">Get one like this</a>
 </header>
 <main class="lv-main"><iframe id="lv" title="${esc(x.name)}, running live" allow="clipboard-write; fullscreen" data-src="${b}demos/${x.slug}/?s=1"></iframe></main>
 <script type="application/json" id="lv-all">${JSON.stringify(Object.fromEntries(APPS.map(y => [y.slug, [y.name, `Demo of a made-up ${y.noun}`, y.slug === 'emberwell' ? 'crm/' : `work/${y.slug}/`, y.kind === 'crm' ? 'crm' : y.tool ? 'tool' : 'site']])))}</script>`;

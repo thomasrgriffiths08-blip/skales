@@ -14,7 +14,9 @@ const B = n => builds.find(x => x.n === n);
 const svc = s => SV.find(x => x.slug === s);
 const auto = s => AU.find(x => x.slug === s);
 const demo = s => DEMOS.find(x => x.slug === s);
-const utm = (b, medium, slug) => `${b}start/?from=${medium}-${slug}`;
+/* which part of the setup a service or automation page is about: See yours opens there */
+const PART = { websites: 'site', 'booking-and-crm': 'book', 'ai-receptionist': 'phone', 'follow-up-automation': 'chase', 'missed-call-text-back': 'phone', 'review-requests': 'review', 'service-reminders': 'book', 'quote-chasing': 'chase', 'booking-deposits': 'chase', 'on-my-way-texts': 'book' };
+const utm = (b, medium, slug) => `${b}?${PART[slug] ? 'w=' + PART[slug] + '&amp;' : ''}from=${medium}-${slug}`;
 const crumbs = (b, items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => i === items.length - 1 ? `<span aria-current="page">${esc(it[0])}</span>` : `<a href="${b}${it[1]}">${esc(it[0])}</a><span>/</span>`).join('')}</nav>`;
 const crumbNodes = items => L.breadcrumb(items.map(([name, p]) => ({ name, path: '/' + p })));
 const faqNode = (qs, id) => ({ '@type': 'FAQPage', '@id': L.abs(id) + '#faq', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -97,7 +99,7 @@ const autoCards = (b, slugs, h) => !slugs.length ? '' : `<section class="sec" id
     <div class="hub-list${slugs.length === 2 || slugs.length === 4 ? ' is-2' : ''}">${slugs.map(auto).filter(Boolean).map(a => `<a class="hub-card" href="${b}automations/${a.slug}/"><h3>${esc(a.name)}</h3><p>${esc(a.card)}</p><span class="try-go">How it works <span aria-hidden="true">→</span></span></a>`).join('')}</div>
   </div>
 </section>`;
-const ctaRow = (b, demos, medium, slug, cta) => `<div class="cta-row hero-cta"><a class="btn btn-live" href="${b}book/">Book a call</a>${cta ? `<a class="btn btn-ghost" href="${b}${cta[0]}">${esc(cta[1])}</a>` : demos.length ? `<a class="btn btn-ghost" href="${b}try/${demos[0]}/">Try the demo</a>` : `<a class="btn btn-ghost" href="${utm(b, medium, slug)}">See what you’re missing</a>`}</div>`;
+const ctaRow = (b, demos, medium, slug, cta) => `<div class="cta-row hero-cta"><a class="btn btn-live" data-set href="${utm(b, medium, slug)}">See one with your name on</a>${cta ? `<a class="btn btn-ghost" href="${b}${cta[0]}">${esc(cta[1])}</a>` : demos.length ? `<a class="btn btn-ghost" href="${b}try/${demos[0]}/">Try the demo</a>` : `<a class="btn btn-ghost" href="${b}book/">Book a call</a>`}</div>`;
 /* the AI demos a service page shows: a framed still that opens the demo (stills in assets/work/) */
 const still = (b, name, alt) => `<picture><source media="(max-width: 640px)" srcset="${b}assets/work/${name}-phone.webp" width="600" height="1076"><img src="${b}assets/work/${name}-1440.webp" srcset="${b}assets/work/${name}-800.webp 800w, ${b}assets/work/${name}-1440.webp 1440w" sizes="(min-width: 900px) 640px, 92vw" width="1440" height="852" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 const showcase = (b, items) => !items || !items.length ? '' : `<section class="sec" id="see" aria-labelledby="h-see">
@@ -197,7 +199,7 @@ const servicePage = s => ({
     const others = SV.filter(x => x !== s);
     const hx = s.builds.length ? B(s.builds[0]) : null;
     const body = `
-${L.header(b, 'services')}
+${L.header(b, 'services', { w: PART[s.slug] })}
 <main id="main">
 <section class="hero-w wrap${hx ? ' hero-split' : ''}">
   <div class="hs-copy">
@@ -257,7 +259,7 @@ ${L.header(b, 'services')}
   ${crumbs(b, [['Home', ''], ['Services', 'services/']])}
   <h1>Websites, booking, AI and automation for service businesses.</h1>
   <p class="lead answer">${esc(site.name)} builds eight things for UK trades and service businesses: a website that turns a visit into a job, online booking with a CRM, an AI receptionist that answers every call, AI employees for the office work, follow-up texts and business automation that run themselves, and Meta and Google ads that point at all of it. They work as one system, and everything is set up in your name.</p>
-  <div class="cta-row hero-cta"><a class="btn btn-live" href="${b}book/">Book a call</a><a class="btn btn-ghost" href="${b}try/">Try the live demos</a></div>
+  <div class="cta-row hero-cta"><a class="btn btn-live" data-set href="${b}">See one with your name on</a><a class="btn btn-ghost" href="${b}book/">Book a call</a></div>
 </section>
 <section class="sec" aria-label="The eight services">
   <div class="wrap"><div class="hub-list hub-8">${SV.map(s => `<a class="hub-card"${s.legacy ? ` id="${s.legacy}"` : ''} href="${b}services/${s.slug}/"><span class="try-n">${s.n}</span><h2>${esc(s.name)}</h2><p>${esc(s.card)}</p><span class="try-go">More <span aria-hidden="true">→</span></span></a>`).join('')}</div></div>
@@ -296,7 +298,7 @@ const autoPage = a => ({
     const others = AU.filter(x => x !== a);
     const hx = a.builds.length ? B(a.builds[0]) : null;
     const body = `
-${L.header(b, 'services')}
+${L.header(b, 'services', { w: PART[a.slug] })}
 <main id="main">
 <section class="hero-w wrap${hx ? ' hero-split' : ''}">
   <div class="hs-copy">
@@ -343,7 +345,7 @@ ${L.header(b, 'services')}
   ${crumbs(b, [['Home', ''], ['Automations', 'automations/']])}
   <h1>Six texts that send themselves.</h1>
   <p class="lead answer">These are the automations I set up for UK service businesses: each one sends a text at the moment it matters, written in your words, so missed calls, quiet quotes, no-shows and forgotten reviews stop costing you work. They run on their own once they are set up.</p>
-  <div class="cta-row hero-cta"><a class="btn btn-live" href="${b}book/">Book a call</a><a class="btn btn-ghost" href="${b}try/missed-call/">Try the missed-call demo</a></div>
+  <div class="cta-row hero-cta"><a class="btn btn-live" data-set href="${b}">See one with your name on</a><a class="btn btn-ghost" href="${b}try/missed-call/">Try the missed-call demo</a></div>
 </section>
 <section class="sec" aria-label="The six automations">
   <div class="wrap"><div class="hub-list">${AU.map(a => `<a class="hub-card" href="${b}automations/${a.slug}/"><h2>${esc(a.name)}</h2><p>${esc(a.card)}</p><span class="try-go">How it works <span aria-hidden="true">→</span></span></a>`).join('')}</div></div>

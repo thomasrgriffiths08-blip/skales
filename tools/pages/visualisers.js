@@ -6,7 +6,7 @@ const SG = require('../../data/segments.js');
 const APP = Object.fromEntries(require('../../data/apps.js').map(x => [x.slug, x]));
 
 /* Visualisers: the hub, and one page per kind. The tool itself is the picture on every one of them. */
-const want = (b, slug, camp) => `${b}start/?want=${slug}&amp;kind=tool&amp;from=visualisers-${camp}`;
+const want = (b, slug, camp) => `${b}?want=${slug}&amp;from=visualisers-${camp}`;
 const stageOf = v => [{ ...v, tab: v.also ? 'Build it in 3D' : undefined }, ...(v.also ? [{ app: v.also, h: APP[v.also].tool.h, tab: 'Change a photo' }] : [])];
 const card = (b, v, sizes) => `<a class="shot" href="${b}visualisers/${v.slug}/"><span class="shot-pic"><img src="${b}assets/apps/${v.pic}-800.webp" srcset="${b}assets/apps/${v.pic}-800.webp 800w, ${b}assets/apps/${v.pic}.webp 1800w" sizes="${sizes}" width="1800" height="1125" alt="${esc(v.label)}: ${esc(APP[v.app].short)}" loading="lazy" decoding="async"></span><span class="shot-cap"><b>${esc(v.label)}</b><span>${esc(v.card)}</span><i>Try it</i></span></a>`;
 const faq = (h, list) => `<section class="fr-sec" id="faq" aria-labelledby="h-faq"><div class="wrap faq faq-n">

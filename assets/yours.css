@@ -261,7 +261,7 @@ img.y-in{animation:y-fade .5s}
 .rm-all{padding-top:clamp(56px,7vw,104px)}
 .rm-all .fr-head{margin-bottom:22px}
 @media (max-width:820px){
-  .rm-top{padding:2px 0 14px}
+  .rm-top{padding:20px 0 16px}
   .rm-top h1{font-size:clamp(1.9rem,8.6vw,3rem)}
   .rm-top .lead{display:none}
   .rm-list{gap:0;width:100%;margin:0}

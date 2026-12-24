@@ -4,6 +4,7 @@
    questions. Pages are only added for trades with something real to say; never one per town. */
 /* which trade the visualiser on the home page opens with, when someone presses See yours on a trade page */
 const YOURS = { plumbers: 'heat', electricians: 'elec', roofers: 'roof', builders: 'ext', 'kitchen-and-bathroom-fitters': 'kitchen', landscapers: 'garden', cleaners: 'clean', 'window-cleaners': 'clean', 'carpet-cleaners': 'clean', 'driveway-cleaning': 'clean', garages: 'garage', 'mobile-mechanics': 'garage', salons: 'salon', 'beauty-clinics': 'salon', 'nail-technicians': 'salon', 'makeup-artists': 'salon', 'driveway-installers': 'drive', 'heat-pump-installers': 'heat', 'stove-installers': 'heat', 'loft-conversions': 'ext', 'garden-rooms': 'garden', 'lawn-care': 'garden', 'oven-cleaning': 'clean', 'car-body-repair': 'garage', 'car-valeting': 'garage', 'caravan-servicing': 'garage', 'security-installers': 'elec', 'solar-installers': 'elec', 'tv-aerial-installers': 'elec' };
+const yours = s => YOURS[s.slug] ? { t: YOURS[s.slug] } : { t: 'other', k: s.label };
 const L = require('../lib.js');
 const { site, esc } = L;
 const SG = require('../../data/segments.js');
@@ -59,7 +60,7 @@ const segPage = s => ({
     ];
     const peers = SG.filter(x => x.group === s.group && x !== s);
     const body = `
-${L.header(b, 'services')}
+${L.header(b, 'services', yours(s))}
 <main id="main" class="home tp">
 <section class="hx tp-hero" aria-labelledby="h-top">
   <div class="hx-glow" aria-hidden="true"></div>
@@ -68,7 +69,7 @@ ${L.header(b, 'services')}
       ${P.crumbs(b, cr)}
       <h1 id="h-top">${esc(s.h1)}</h1>
       <p class="hx-sub">The website, booking and follow-up ${article(s.word)} ${esc(s.word)} needs, built by one person. The system here is live, so try it.</p>
-      <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${tryHref(s.demos[0])}">Try it as ${article(s.word)} ${esc(s.word)}</a></div>
+      <div class="hx-ctas"><a class="btn btn-live btn-lg" data-set href="${L.seeYours(b, yours(s))}">See one with your name on</a><a class="btn btn-glass btn-lg" href="${tryHref(s.demos[0])}">Try it as ${article(s.word)} ${esc(s.word)}</a></div>
     </div>
     ${lead ? '' : `    <figure class="tp-stage">
       <div class="tp-lap" data-live="${live}" data-title="${esc(part.name)}, set up for ${esc(biz)}">
@@ -146,7 +147,7 @@ ${vzFor(s).length && !lead ? `<section class="hs tp-vz" id="visualiser" aria-lab
       <h2 id="h-book">Want this working for your business?</h2>
       <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
     </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}?t=${YOURS[s.slug] || 'other&amp;k=' + encodeURIComponent(s.label)}">See yours</a></div>
+    <div class="hx-ctas"><a class="btn btn-live btn-lg" data-set href="${L.seeYours(b, yours(s))}">See one with your name on</a><a class="btn btn-glass btn-lg" href="${b}book/">Book a call</a></div>
   </div>
 </section>
 </main>
@@ -187,7 +188,7 @@ ${GROUPS.map(g => `    <h2 class="tp-rel-h" id="g-${g.replace(/\W+/g, '-').toLow
       <h2 id="h-book">Not on the list? Book a call anyway.</h2>
       <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
     </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?from=for-index">Book in three taps</a></div>
+    <div class="hx-ctas"><a class="btn btn-live btn-lg" data-set href="${b}">See one with your name on</a><a class="btn btn-glass btn-lg" href="${b}book/">Book a call</a></div>
   </div>
 </section>
 </main>

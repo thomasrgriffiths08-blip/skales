@@ -6,6 +6,15 @@
   if (matchMedia('(max-width: 800px)').matches){ var fold = function(){ d.querySelectorAll('.f-col').forEach(function(c){ c.open = false; }); }; if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', fold); else fold(); }
   var moving = function(){ root.classList.toggle('is-moving', scrollY > (window.skHero || 40)); };
   addEventListener('scroll', moving, { passive: true }); moving();
+  /* the clock in the menu bar, the visitor's own */
+  var ck = d.querySelector('[data-clock]'), tell = function(){ var n = new Date(); ck.textContent = n.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '') + '  ' + n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  if (ck){ tell(); setInterval(tell, 15000); }
+  /* someone part way through setting theirs up is offered the rest of it, by name */
+  try { var me = JSON.parse(sessionStorage.getItem('sk_path') || 'null'), nm = me && me.trade && String(me.name || '').trim(); if (nm) d.querySelectorAll('[data-set]').forEach(function(a){ a.href = (window.SITE && SITE.base || './'); a.textContent = a.classList.contains('hd-set') ? 'Back to yours' : 'Back to ' + nm; }); } catch (e){}
+  /* the pages looked at this visit. Stays in this tab, and goes to Tom only with the details someone chooses to send */
+  try { var pg = JSON.parse(sessionStorage.getItem('sk_pages')) || [], me2 = location.pathname; if (pg[pg.length - 1] !== me2){ pg.push(me2); sessionStorage.setItem('sk_pages', JSON.stringify(pg.slice(-10))); } } catch (e){}
+  /* the menu shuts when you press elsewhere */
+  d.addEventListener('click', function(e){ var m = d.querySelector('.hd-more[open]'); if (m && !m.contains(e.target)) m.open = false; });
   if (!/Chrome\/\d+/.test(navigator.userAgent) || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
   var n = 0, host, NS = 'http://www.w3.org/2000/svg';
   function lens(w, h, r, band){

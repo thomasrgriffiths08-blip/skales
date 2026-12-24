@@ -329,7 +329,7 @@ ${L.header(b, 'try')}
   <p class="lead">Each demo runs right here on your phone. You play the customer, then see what the business sees. Every business in them is pretend, and nothing is sent.</p>
 </section>
 <section class="wrap try-list">${live.map((x, i) => card(b, x, i, { h: 'h2' })).join('')}</section>
-${L.ctaBand(b, 'Want this running for your business?', 'Sixty seconds of taps shows what missed calls are likely costing you and what I would build first.', `<a class="btn btn-ghost" href="${b}start/?utm_source=site&amp;utm_medium=try">See what I’m missing</a>`)}
+${L.ctaBand(b, 'Want this running for your business?', 'Type your business name in and watch the whole thing run as yours.', `<a class="btn btn-ghost" href="${b}">See yours</a>`)}
 </main>
 ${L.footer(b)}`;
       return L.page(L.head({ b, path: '/try/', title, description, og: 'try', nodes, css: ['try.css'] }), body, L.scripts(b));

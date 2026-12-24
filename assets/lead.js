@@ -3,6 +3,8 @@
              their + code. Made-up ones are refused: 0000, 1234567, and the 07700 900 range kept for films and examples.
    - mail(): shape, throwaway inboxes and the usual typos (gmial.com).
    - grade(): how strong the lead looks and why, at the top of the email Tom gets.
+   - brief(): under it, how to open the call, their setup with their name on it, one-tap public look-ups on the business, and how
+             they got here. Only what they typed or what the browser sends anyway. Nothing is looked up from this page.
    - send(): emails the lead through Web3Forms (data/site.js formKey) as soon as the details are given, so someone who never
              picks a time is still a name and a number. It answers true only when the inbox took it.
    - calendar(): Calendly inline with name, email and answers filled in.
@@ -59,14 +61,33 @@
     var s = 0, good = [], bad = [], t = L.tel(x.tel), m = L.mail(x.mail), site = String(x.site || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
     if (x.role === 'owner'){ s += 2; good.push('owns the business'); } else if (x.role === 'staff') bad.push('works there, may not decide');
     if (x.when === 'asap' || x.when === 'month'){ s += 2; good.push('wants to start soon'); } else if (x.when === 'exploring'){ s -= 2; bad.push('just exploring'); }
+    if (x.named && x.snag){ s += 1; good.push('went through the whole setup'); }
     if (x.pounds >= 3500){ s += 2; good.push('budget fits a full build'); } else if (x.pounds && x.pounds < 1500){ s -= 1; bad.push('small budget'); }
     if (site && /\.[a-z]{2,}$/.test(site)){ s += 1; good.push('has a website to look at'); if (m.ok && m.dom === site){ s += 1; good.push('email matches the website'); } } else if (x.site !== undefined) bad.push('no website given');
     if (t.ok && !t.mobile) bad.push('landline, no WhatsApp'); if (t.ok && !t.uk) bad.push('number is outside the UK');
     if (x.secs && x.secs < (x.from === 'start' ? 25 : 7)){ s -= 2; bad.push('filled in very fast (' + Math.round(x.secs) + ' seconds)'); }
-    return { label: !x.role ? 'New lead' : s >= 5 ? 'Strong' : s >= 2 ? 'Worth a call' : 'Check first', good: good, bad: bad };
+    return { label: !x.role && !x.when ? 'New lead' : s >= 5 ? 'Strong' : s >= 2 ? 'Worth a call' : 'Check first', good: good, bad: bad };
   };
 
-  /* x: { name, tel, mail, biz, lines[], role, when, pounds, site, want, route, from } */
+  L.brief = function(x){
+    var o = [], biz = String(x.biz || '').trim(), q = enc('"' + biz + '"'), site = String(x.site || '').trim(), at = /instagram\.com\/([\w.]+)/i.exec(site) || /^@([\w.]+)$/.exec(site), dom = !at && (/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i.exec(site) || [])[1], home = String(S.origin || location.origin).replace(/\/$/, '') + '/';
+    if (x.open) o.push('HOW TO OPEN THE CALL', x.open);
+    if (x.code) o.push('Their setup, with their name on it: ' + home + '?t=' + x.code + (x.code === 'other' && x.trade ? '&k=' + enc(x.trade) : '') + (biz ? '&n=' + enc(biz) : '') + (x.snag && x.snag !== 'all' ? '&w=' + x.snag : ''));
+    if (biz){
+      o.push('', 'LOOK THEM UP');
+      if (dom) o.push('Their website: https://' + dom, 'How fast it loads on a phone: https://pagespeed.web.dev/analysis?url=' + enc('https://' + dom), 'What it used to look like: https://web.archive.org/web/*/' + dom);
+      if (at) o.push('Their Instagram: https://www.instagram.com/' + at[1] + '/');
+      o.push('Google: https://www.google.com/search?q=' + q + (x.trade ? '+' + enc(x.trade) : ''), 'Google Maps and reviews: https://www.google.com/maps/search/?api=1&query=' + enc(biz),
+        'Companies House: https://find-and-update.company-information.service.gov.uk/search/companies?q=' + enc(biz), 'Checkatrade: https://www.google.com/search?q=site%3Acheckatrade.com+' + q, 'Facebook: https://www.facebook.com/search/pages/?q=' + enc(biz));
+    }
+    var pages = []; try { pages = JSON.parse(sessionStorage.getItem('sk_pages')) || []; } catch (e){}
+    var kit = { win: 'a Windows PC', mac: 'a Mac', ios: 'an iPhone', ipad: 'an iPad', android: 'an Android phone' }[d.documentElement.getAttribute('data-real')], n = new Date();
+    o.push('', 'HOW THEY GOT HERE', (kit ? 'On ' + kit + ', ' : '') + n.toLocaleDateString('en-GB', { weekday: 'long' }) + ' at ' + n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' their time. ' + (x.secs > 90 ? 'Spent about ' + Math.round(x.secs / 60) + ' minutes setting it up.' : 'Went through in under two minutes.'));
+    if (pages.length > 1) o.push('Pages they looked at: ' + pages.join(', '));
+    return o;
+  };
+
+  /* x: { name, tel, mail, biz, lines[], role, when, pounds, site, want, route, from }, and from the path: trade, code, snag, open, ask, named */
   L.send = function(x, cb){
     var hp = d.querySelector('[data-hp]'), t = L.tel(x.tel), first = String(x.name || '').trim().split(/\s+/)[0], key = 'lead:' + [x.mail, digits(x.tel), (x.lines || []).join('|')].join('|');
     cb = cb || function(){};
@@ -74,9 +95,9 @@
     if ((hp && (hp.checked || hp.value && hp.type !== 'checkbox')) || x.secs < 2){ track('lead_blocked', { from: x.from }); return cb(false, 'bot'); }
     if (!S.formKey) return cb(false, 'no key');
     try { if (sessionStorage.getItem('sk_lead') === key) return cb(true, 'already'); } catch (e){}
-    var g = L.grade(x), hello = 'Hi ' + first + ', Tom from Skales here. Thanks for telling me about ' + (x.biz || 'your business') + '.';
+    var g = L.grade(x), hello = 'Hi ' + first + ', Tom from Skales here. Thanks for telling me about ' + (x.biz || 'your business') + '.' + (x.ask ? ' ' + x.ask : '');
     var msg = [g.label.toUpperCase() + (g.good.length ? ': ' + g.good.join(', ') : ''), g.bad.length ? 'Look out for: ' + g.bad.join(', ') : '', '',
-      'Name: ' + x.name, 'Business: ' + (x.biz || 'not given'), 'Mobile: ' + (t.e164 || x.tel), 'Email: ' + (x.mail || 'not asked for yet, they add it when they pick a time')].concat(x.lines || [], ['',
+      'Name: ' + x.name, 'Business: ' + (x.biz || 'not given'), 'Mobile: ' + (t.e164 || x.tel), 'Email: ' + (x.mail || 'not asked for yet, they add it when they pick a time')].concat(x.lines || [], [''], x.from === 'path' ? L.brief(x) : [], ['',
       x.route === 'call' ? 'They were shown the calendar next. No Calendly email in the next few minutes means they did not pick a time, so message them.' : 'They were not offered the calendar. They are expecting a message from you.', '',
       t.ok && t.mobile ? 'Message them: https://wa.me/' + t.wa + '?text=' + enc(hello) : 'Ring them: ' + (t.e164 || x.tel)]).filter(function(l, i, a){ return l !== '' || a[i - 1] !== ''; }).join('\n');
     var settled = false, done = function(ok){ if (settled) return; settled = true; if (ok){ try { sessionStorage.setItem('sk_lead', key); } catch (e){} track('lead_sent', { from: x.from, grade: g.label }); } cb(ok); };
