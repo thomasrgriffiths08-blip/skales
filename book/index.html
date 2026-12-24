@@ -6,7 +6,7 @@
 <script>(function(d,n){var u=n.userAgent,p=(n.userAgentData&&n.userAgentData.platform)||n.platform||'',h=new Date().getHours(),q=location.search,o='mac',t=h<5||h>21?'night':h<10?'dawn':h<17?'day':'dusk';
 if(/iPhone|iPod/.test(u))o='ios';else if(/iPad/.test(u)||(/Mac/.test(p)&&n.maxTouchPoints>1))o='ipad';else if(/Android/.test(u))o='android';else if(/Win/.test(p))o='win';
 var g=function(k,l,v){var m=q.match(new RegExp('[?&]'+k+'=('+l+')(?![a-z])'));try{if(m)sessionStorage.setItem('sk_'+k,m[1]);return sessionStorage.getItem('sk_'+k)||v}catch(e){return m?m[1]:v}};
-d.className+=' js';d.dataset.real=o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)</script>
+d.className+=' js';d.dataset.real=o==='mac'&&!/Mac/.test(p)?'pc':o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)</script>
 <title>Book a free 45-minute call | Skales</title>
 <meta name="description" content="Pick a time for a free 45-minute call with Tom, who builds every website, visualiser and CRM himself. Six details, then the calendar. For UK service businesses.">
 <link rel="canonical" href="https://skales.studio/book/">
@@ -102,6 +102,6 @@ d.className+=' js';d.dataset.real=o;d.dataset.os=g('os','mac|win|ios|ipad|androi
 <script>window.SITE={"base":"../","name":"Skales","origin":"https://skales.studio","whatsapp":"447413399910","email":"thomasrgriffiths08@gmail.com","instagram":"https://www.instagram.com/tomxsystems/","calendly":"https://calendly.com/thomasrgriffiths08/skales","leadEndpoint":"","formKey":"80cf2d99-90ee-4295-9bab-b18181a34053","defaultCh":17,"lazy":{"viewer.css":"viewer.css?v=f89a1c0f","viewer.js":"viewer.js?v=dd3ec4e6","builds.js":"builds.js?v=147f57fa"}};</script>
 <script src="../assets/site.js?v=79d3dc06"></script>
 <script src="../assets/glass.js?v=42bad876"></script>
-<script src="../assets/lead.js?v=c562c4e7"></script>
+<script src="../assets/lead.js?v=4ad537c7"></script>
 </body>
 </html>

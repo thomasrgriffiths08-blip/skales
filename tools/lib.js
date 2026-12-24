@@ -176,7 +176,7 @@ const jsonld = nodes => `<script type="application/ld+json">${JSON.stringify({ '
 const BOOT = `(function(d,n){var u=n.userAgent,p=(n.userAgentData&&n.userAgentData.platform)||n.platform||'',h=new Date().getHours(),q=location.search,o='mac',t=h<5||h>21?'night':h<10?'dawn':h<17?'day':'dusk';
 if(/iPhone|iPod/.test(u))o='ios';else if(/iPad/.test(u)||(/Mac/.test(p)&&n.maxTouchPoints>1))o='ipad';else if(/Android/.test(u))o='android';else if(/Win/.test(p))o='win';
 var g=function(k,l,v){var m=q.match(new RegExp('[?&]'+k+'=('+l+')(?![a-z])'));try{if(m)sessionStorage.setItem('sk_'+k,m[1]);return sessionStorage.getItem('sk_'+k)||v}catch(e){return m?m[1]:v}};
-d.className+=' js';d.dataset.real=o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)`;
+d.className+=' js';d.dataset.real=o==='mac'&&!/Mac/.test(p)?'pc':o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)`;
 function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#FFFFFF', dark = true }){
   const canon = abs(path);
   return `<!doctype html>

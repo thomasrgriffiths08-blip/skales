@@ -81,7 +81,7 @@
         'Companies House: https://find-and-update.company-information.service.gov.uk/search/companies?q=' + enc(biz), 'Checkatrade: https://www.google.com/search?q=site%3Acheckatrade.com+' + q, 'Facebook: https://www.facebook.com/search/pages/?q=' + enc(biz));
     }
     var pages = []; try { pages = JSON.parse(sessionStorage.getItem('sk_pages')) || []; } catch (e){}
-    var kit = { win: 'a Windows PC', mac: 'a Mac', ios: 'an iPhone', ipad: 'an iPad', android: 'an Android phone' }[d.documentElement.getAttribute('data-real')], n = new Date();
+    var kit = { win: 'a Windows PC', mac: 'a Mac', ios: 'an iPhone', ipad: 'an iPad', android: 'an Android phone', pc: 'a computer' }[d.documentElement.getAttribute('data-real')], n = new Date();
     o.push('', 'HOW THEY GOT HERE', (kit ? 'On ' + kit + ', ' : '') + n.toLocaleDateString('en-GB', { weekday: 'long' }) + ' at ' + n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' their time. ' + (x.secs > 90 ? 'Spent about ' + Math.round(x.secs / 60) + ' minutes setting it up.' : 'Went through in under two minutes.'));
     if (pages.length > 1) o.push('Pages they looked at: ' + pages.join(', '));
     return o;

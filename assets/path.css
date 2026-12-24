@@ -159,7 +159,8 @@
 .wv.is-off i{animation:none;transform:scaleY(.16);transition:transform .4s;opacity:.5}
 @keyframes wv{to{transform:scaleY(1)}}
 .hear{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:14px;padding:0 15px;border:0;border-radius:var(--rb);background:#14141C;color:#fff;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hear svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hear span{white-space:nowrap}
+.hear svg{flex:none;width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ap-main{display:flex;flex-direction:column;min-height:0;overflow:hidden;scroll-behavior:smooth;padding:clamp(14px,3cqh,24px) clamp(14px,2.6cqw,26px)}
 .tk{display:flex;flex-direction:column;gap:8px}
 .bb{max-width:84%;padding:9px 14px;border-radius:var(--bub);background:#E9E9EE;font-size:.9688rem;line-height:1.36;letter-spacing:-.01em;align-self:flex-start;border-bottom-left-radius:6px;animation:up .5s var(--go) both;overflow-wrap:anywhere}
@@ -230,7 +231,7 @@ html[data-os=ios] .os,html[data-os=ipad] .os{--rw:24px;--rp:30px}
 html[data-os=ios] .ctl,html[data-os=android] .ctl,html[data-os=ios] .win-bar b+*,.os[data-step=trade] .no-ctl{display:none}
 
 html[data-os=win] .os{--f:"Segoe UI Variable Text","Segoe UI","Geist",sans-serif;--acc:#0067C0;--acc-h:#00569F;--acc-s:rgba(0,103,192,.12);--rw:8px;--rp:8px;--rb:4px;--ri:4px;--rc:6px;--bub:8px;--me:#0067C0;--on:#0067C0;
-  --glass:rgba(243,243,248,.84);--edge:inset 0 0 0 1px rgba(255,255,255,.4);--drop:0 0 0 1px rgba(20,20,40,.17),0 32px 64px -16px rgba(0,0,0,.42),0 2px 21px rgba(0,0,0,.16);--go:cubic-bezier(0,0,0,1);--t:.28s;padding-top:18px}
+  --glass:rgba(243,243,248,.84);--edge:inset 0 0 0 1px rgba(255,255,255,.4);--drop:0 0 0 1px rgba(20,20,40,.17),0 32px 64px -16px rgba(0,0,0,.42),0 2px 21px rgba(0,0,0,.16);--go:cubic-bezier(0,0,0,1);--t:.28s}
 html[data-os=win] .tom h1,html[data-os=win] .tom h2{font-family:"Segoe UI Variable Display","Segoe UI","Geist",sans-serif;font-weight:600;letter-spacing:-.024em}
 html[data-os=win] .win-bar{justify-content:flex-start;height:40px;padding:0 150px 0 16px;background:#F3F3F7;box-shadow:none}
 html[data-os=win] .ctl{left:auto;right:0;gap:0;height:100%}
@@ -272,7 +273,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 /* a Windows PC gets its bar along the bottom, with everything on it */
 @media (min-width:1020px){
   html[data-os=win] .hd.is-home{top:auto;position:absolute;left:0;right:0;bottom:auto;top:calc(max(600px,100svh) - 52px);height:52px}
-  html[data-os=win] .os{padding-bottom:0}
+  html[data-os=win] .os{padding-top:18px;padding-bottom:0}
   html[data-os=win] .os-in{height:min(680px,100svh - 116px)}
   html[data-os=win] .dock{height:52px;margin:0 auto;padding:4px;gap:4px;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:52;align-items:center}
   html[data-os=win] .dock li{width:46px;height:44px;gap:0;place-content:center;border-radius:5px}
@@ -298,7 +299,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 
 @media (max-width:899px){
   .os{min-height:100svh;padding:max(54px,calc(env(safe-area-inset-top) + 48px)) 0 calc(10px + env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr) auto}
-  .os-in{display:flex;flex-direction:column;gap:9px;width:auto;height:auto;min-height:0;margin:0 10px}
+  .os-in{display:flex;flex-direction:column;gap:9px;width:auto;height:auto;min-width:0;min-height:0;margin:0 10px}
   .tom{padding:15px 17px 16px;flex:none}
   .tom-b{margin-top:12px}
   .tom-i{width:30px;height:30px;font-size:.875rem}
@@ -373,8 +374,21 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .os[data-step=plan] .os-in{justify-content:center}.os[data-step=plan] .sy{padding:10px 24px}.os[data-step=plan] .sy label{padding:14px 4px}
   .os[data-step=snag] .tom,.os[data-step=who] .tom{width:min(560px,100%);margin-inline:auto}
 }
+/* older messages fade out as the chat moves up, as they do in a real one */
+@media (max-width:899px){.ap-main{-webkit-mask-image:linear-gradient(transparent,#000 20px);mask-image:linear-gradient(transparent,#000 20px)}}
 /* a short phone keeps the button on the screen */
 @media (max-width:899px) and (max-height:700px){.os[data-step=tour] .win{min-height:240px}.tom{padding:12px 15px 13px}.tom-p{font-size:.9375rem}.dock .app{--z:38px}.dock{padding:6px 10px 5px}.b-go,.b-r,.b-2{min-height:46px}.b-r{width:46px}}
+/* a phone on its side, or a page zoomed right in: the window and the words sit next to each other */
+@media (min-width:600px) and (max-width:1019px) and (max-height:480px){
+  .os:not([data-step=trade]) .dock{display:none}
+  .os.os,.is-path .os.os{min-height:max(320px,100svh);padding-bottom:8px}
+  .os:not([data-step=trade]) .os-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;width:auto;height:max(270px,100svh - 62px);min-height:0;margin:0 max(12px,env(safe-area-inset-left))}
+  .os:not([data-step=trade]) .win{order:2;min-height:0}.os[data-step=tour] .win{min-height:0}
+  .os .tom{padding:14px 18px;overflow-y:auto;width:auto;margin:0}.os .tom h1,.os .tom h2{font-size:1.375rem}.os .tom-p{font-size:.9375rem;margin-top:6px}.act{padding-top:10px}
+  .os:is([data-step=snag],[data-step=who]) .os-in{grid-template-columns:minmax(0,1fr)}.os[data-step=snag] .sn{grid-template-columns:1fr 1fr}.os[data-step=who] .tom form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.os[data-step=who] .tom form>:not(.fl):not(label){grid-column:1/-1}
+  .ap-q{align-content:center}.pp .st{margin-top:4px}.pp header{display:none}
+  .os .win-bar{height:32px}.os[data-step=plan] .sy label{padding:7px 4px}.ap-side .hear{margin-top:0}
+}
 @media (max-width:599px) and (max-height:620px){
   .os:not([data-step=trade]) .dock{display:none}.os[data-step=tour] .win{min-height:0}
   .sy-t span{display:none}.os .sy label{padding:7px 2px}.os[data-step=plan] .win{min-height:0}

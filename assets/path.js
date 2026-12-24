@@ -169,7 +169,7 @@
     },
 
     plan(){
-      const live = D.LIVE[S.trade], n = root.dataset.real === 'win' ? 'Windows PC' : { ios: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android phone' }[root.dataset.real];
+      const live = D.LIVE[S.trade], n = root.dataset.real === 'win' ? 'Windows PC' : { ios: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android phone' }[root.dataset.real] || 'computer';
       talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p">Switch off anything you don’t want. What’s left is one flat price. We agree it on a call before anything starts, and it’s all in your name.</p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
         <div class="act">${backBtn}${btn('Get my price', 'type="button" data-next')}</div>`);
       show(biz() + '’s setup', `<div class="sy">${order().map((a, i) => `<label style="animation-delay:${i * .06}s"><input type="checkbox" data-a="${a.k}"${S.off.includes(a.k) ? '' : ' checked'}>${appIcon(a.k)}<span class="sy-t"><b>${label(a)}</b><span>${t().kind === 'visit' && a.k === 'chase' ? 'Brings people back when they’re due' : a.d}</span></span><span class="sw2"></span></label>`).join('')}</div>`);
