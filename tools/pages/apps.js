@@ -29,9 +29,10 @@ const chips = r => `<div class="y-chips">${Y.TRADES[r.key].o.map((o, i) => `<but
 const phone = (b, k) => { const x = typeof k === 'number' ? old(N(k)) : app(bySlug[k]); return `<a href="${b}${x.page}" aria-label="${esc(x.name)}: ${esc(x.trade)}"><img src="${b}${x.ph}" width="585" height="1206" alt="${esc(x.name)} on a phone: ${esc(x.short)}" loading="lazy" decoding="async"></a>`; };
 const room = (b, r, i) => {
   const vis = r.key ? H.ba(b, r.key, !i) : r.kind === 'sites' ? `<div class="rm-phones" tabindex="0" role="group" aria-label="Websites on a phone">${Y.PHONES.map(k => phone(b, k)).join('')}</div>`
+    : r.kind === 'salon' ? `${H.photo(b, r.im)}<div class="y-ov"><div class="y-card"><b>Sarah Cole, Thursday at 9:00</b><small>Cut and colour. Reminder sent on Wednesday, and asked back in six weeks.</small></div></div>`
     : `${H.photo(b, r.im)}<div class="y-ov" data-${r.kind === 'office' ? 'office' : 'call'}></div>`;
-  const want = r.key ? `?t=${r.key}` : r.want ? `?w=${r.want}` : '';
-  const more = r.key ? [`live/${r.app}/`, 'Try it'] : r.kind === 'office' ? ['live/emberwell/', 'Open it'] : r.kind === 'phone' ? ['ai/', 'Hear a call'] : ['work/websites/', 'All websites'];
+  const want = r.key || r.kind === 'salon' ? `?t=${r.key || r.kind}` : r.want ? `?w=${r.want}` : '';
+  const more = r.key ? [`live/${r.app}/`, 'Try it'] : r.kind === 'office' ? ['live/emberwell/', 'Open it'] : r.kind === 'phone' ? ['ai/', 'Hear a call'] : r.kind === 'salon' ? [r.page, 'Book a chair'] : ['work/websites/', 'All websites'];
   return `<section class="rm" data-room="${r.key || r.kind}" aria-labelledby="rm-${i}"><div class="rm-vis">${vis}</div>
   <div class="rm-bot"><h2 id="rm-${i}">${r.h}</h2><p>${r.p}</p>${r.key ? chips(r) : ''}<div class="rm-acts"><a class="btn btn-glass" href="${b}${more[0]}">${more[1]}</a><a class="btn btn-live" href="${b}${want}">I want this</a></div></div></section>`;
 };

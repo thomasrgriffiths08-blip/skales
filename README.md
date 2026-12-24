@@ -23,6 +23,7 @@ Static, hand-built, no dependencies. Every page is generated from a few data fil
 | Change the page behind the Instagram link | `tools/pages/ig.js` (`/ig/`) | `node tools/build.js` |
 | Change page copy or layout | `tools/pages/*.js` | `node tools/build.js` |
 | Change the look | Colours and sizes are the tokens at the top of `assets/site.css`; the glass, menu bar, wallpaper and buttons are `assets/glass.css` (loaded last on every page) | `node tools/build.js` (it stamps the file versions) |
+| Change the glass switches and pickers | `tools/controls/controls.jsx`, then rebuild `assets/controls.js` with the command at the top of that file. Built on Glisse (MIT); keep `assets/controls-licence.txt` beside it | `node tools/build.js` |
 
 Then `git add -A && git commit -m "…" && git push`. Vercel deploys skales.studio from the `claude/see-it-work` branch.
 

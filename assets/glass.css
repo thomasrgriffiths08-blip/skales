@@ -10,7 +10,7 @@ h1,h2,h3{font-weight:650}
 /* ---------- the menu bar ----------
    Sits on the wallpaper at the top of every page: the name, four places to go, Book a call, and See yours in blue. On a phone
    the places fold into Menu, and See yours is a button under the thumb (.gobar). */
-.hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;height:52px;padding:0 clamp(12px,1.8vw,24px);color:#0B0B10;font-size:.9063rem;letter-spacing:-.01em}
+.hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;height:44px;padding:0 clamp(12px,1.8vw,24px);color:#0B0B10;font-size:.9063rem;letter-spacing:-.01em}
 .hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,250,255,.58);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 .5px 0 rgba(10,12,40,.16)}
 .hd .wordmark{display:inline-flex;align-items:center;height:44px;padding:0 14px 2px 4px}
 .wordmark{font-weight:700;font-size:1.375rem;letter-spacing:-.045em;line-height:1;color:var(--tx)}
@@ -33,7 +33,7 @@ h1,h2,h3{font-weight:650}
 .hd-sheet a:active,.hd-sheet a:hover{background:rgba(20,20,60,.08)}
 .hd-sheet a[aria-current="page"]{font-weight:650}
 /* on the front page the bar is part of the desktop: clear glass over the wallpaper, and it scrolls away with it */
-.hd.is-home{position:absolute;inset:0 0 auto;height:44px}
+.hd.is-home{position:fixed;inset:0 0 auto}
 .hd.is-home::before{background:rgba(250,250,255,.62);box-shadow:none}
 .gobar{display:none}
 
@@ -56,7 +56,8 @@ html:has(main.sf),body:has(>main.sf){background:var(--pg)}body:has(>main.sf)::be
 body>main.sf:not(.is-desk){margin:0 auto;border-radius:0;box-shadow:none;overflow:visible}
 html[data-os=win] :is(.hd-nav a,.hd-book,.hd-set,.hd-more summary,.hd-sheet a){border-radius:5px}
 html[data-os=win] .hd-sheet{border-radius:8px}
-html[data-os=win] .hd{font-family:"Segoe UI Variable Text","Segoe UI","Geist",sans-serif}
+/* a Windows PC gets its own type and corners on every page, not only the first */
+html[data-os=win]{--sans:"Segoe UI Variable Text","Segoe UI","Geist",sans-serif}html[data-os=win] :is(.hd-nav a,.hd-book,.hd-set){border-radius:5px}html[data-os=win] .btn{border-radius:6px}html[data-os=win] .cta-band{border-radius:8px}
 html:is([data-os=mac],[data-os=ios],[data-os=ipad]) .hd{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif}
 
 @media (max-width:899px){
@@ -68,7 +69,10 @@ html:is([data-os=mac],[data-os=ios],[data-os=ipad]) .hd{font-family:-apple-syste
   .hd .wordmark{padding-left:6px}
   body>main:not(.is-desk){margin:8px 0 0;border-radius:26px}
   .is-desk .sheet{margin:0}
-  .gobar{position:fixed;z-index:45;left:0;right:0;bottom:0;display:block;padding:26px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(255,255,255,.9) 46%);pointer-events:none}
+  .gobar{position:fixed;z-index:45;left:0;right:0;bottom:0;display:block;padding:26px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(255,255,255,.96) 52%);pointer-events:none;transition:transform .45s var(--ease),visibility .45s;animation:gobar .45s .6s var(--ease) backwards}
+  @keyframes gobar{from{transform:translateY(110%);visibility:hidden}}
+  /* the button on the page is already in view: one of them is enough */
+  .gobar.is-in{transform:translateY(110%);visibility:hidden}
   .gobar .btn{width:100%;height:54px;pointer-events:auto;box-shadow:0 10px 30px -8px rgba(0,80,200,.55)}
   body:has(.gobar) .site-foot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   .cnst{bottom:calc(88px + env(safe-area-inset-bottom)) !important}
@@ -116,7 +120,7 @@ main{position:relative}
 .badge{background:var(--c);color:#fff}
 
 /* the last band before the footer: a soft grey sheet, the one blue button on it */
-.cta-band{margin:0 auto clamp(40px,6vw,80px);width:min(var(--shell),100% - 2*var(--pad));padding:clamp(36px,5vw,64px);border-radius:var(--r-l);background:var(--alu);color:var(--tx);border:0}
+.cta-band{margin:clamp(14px,1.8vw,26px) auto clamp(40px,6vw,80px);width:min(var(--shell),100% - 2*var(--pad));padding:clamp(36px,5vw,64px);border-radius:var(--r-l);background:var(--alu);color:var(--tx);border:0;position:relative;z-index:1}
 .cta-band .wrap{width:100%}
 .cta-band .lead{color:var(--tx-2);opacity:1}
 .cta-band .btn-live{background:var(--c);color:#fff}

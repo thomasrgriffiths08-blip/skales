@@ -72,7 +72,7 @@
   L.brief = function(x){
     var o = [], biz = String(x.biz || '').trim(), q = enc('"' + biz + '"'), site = String(x.site || '').trim(), at = /instagram\.com\/([\w.]+)/i.exec(site) || /^@([\w.]+)$/.exec(site), dom = !at && (/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i.exec(site) || [])[1], home = String(S.origin || location.origin).replace(/\/$/, '') + '/';
     if (x.open) o.push('HOW TO OPEN THE CALL', x.open);
-    if (x.code) o.push('Their setup, with their name on it: ' + home + '?t=' + x.code + (x.code === 'other' && x.trade ? '&k=' + enc(x.trade) : '') + (biz ? '&n=' + enc(biz) : '') + (x.snag && x.snag !== 'all' ? '&w=' + x.snag : ''));
+    if (x.code) o.push('Their setup, with their name on it: ' + home + '?t=' + x.code + (x.code === 'other' && x.trade ? '&k=' + enc(x.trade) + (x.how ? '&how=' + x.how : '') : '') + (biz ? '&n=' + enc(biz) : '') + (x.snag && x.snag !== 'all' ? '&w=' + x.snag : ''));
     if (biz){
       o.push('', 'LOOK THEM UP');
       if (dom) o.push('Their website: https://' + dom, 'How fast it loads on a phone: https://pagespeed.web.dev/analysis?url=' + enc('https://' + dom), 'What it used to look like: https://web.archive.org/web/*/' + dom);
@@ -137,16 +137,17 @@
     var bad = function(n, why){ err.textContent = why; err.hidden = false; el(n).setAttribute('aria-invalid', 'true'); el(n).focus(); };
     f.addEventListener('submit', function(e){
       e.preventDefault();
-      var v = {}; ['name', 'biz', 'tel', 'mail', 'site'].forEach(function(n){ v[n] = el(n).value.trim(); });
+      var v = {}; ['name', 'biz', 'tel', 'mail', 'site'].forEach(function(n){ v[n] = el(n) ? el(n).value.trim() : (me[n] || ''); });
       var t = L.tel(v.tel), m = L.mail(v.mail), sel = el('need');
       if (!L.named(v.name)) return bad('name', 'Add your name.');
       if (!L.named(v.biz)) return bad('biz', 'Add the name of your business.');
       if (!t.ok) return bad('tel', t.why);
-      if (!m.ok){ if (m.fix) el('mail').value = m.fix; return bad('mail', m.why); }
-      if (!sel.value) return bad('need', 'Pick what you need, even roughly.');
+      if (!t.mobile) return bad('tel', 'Add a mobile, so I can message you.');
+      if (el('mail') && !m.ok){ if (m.fix) el('mail').value = m.fix; return bad('mail', m.why); }
+      if (sel && !sel.value) return bad('need', 'Pick what you need, even roughly.');
       try { sessionStorage.setItem('sk_me', JSON.stringify(v)); } catch (x){}
-      var lines = ['Needs: ' + sel.options[sel.selectedIndex].text, 'Website: ' + (v.site || 'none given'), want ? 'Liked: ' + want : '', from === 'book' && draft() || '', 'Came from: ' + src.channel].filter(Boolean);
-      var x = { name: v.name, biz: v.biz, tel: v.tel, mail: m.mail, site: v.site, lines: lines, route: 'call', from: from, born: begun || born, src: src };
+      var lines = [sel ? 'Needs: ' + sel.options[sel.selectedIndex].text : '', 'Website: ' + (v.site || 'none given'), want ? 'Liked: ' + want : '', from === 'book' && draft() || '', 'Came from: ' + src.channel].filter(Boolean);
+      var x = { name: v.name, biz: v.biz, tel: v.tel, mail: m.ok ? m.mail : '', site: v.site, lines: lines, route: 'call', from: from, born: begun || born, src: src };
       var bot = false; L.send(x, function(sent, why){ bot = why === 'bot'; });
       if (bot) return bad('name', 'Something went wrong. Message me on WhatsApp instead.');
       track('details_added', { from: from });

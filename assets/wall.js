@@ -21,11 +21,11 @@
   var PAL = {
     dawn:  ['FFE3D2', 'FFB9C4', 'F58FC0', 'B98CF5', '7D9BFF', '4A7BFF', 'BFE0FF'],
     day:   ['CDEBFF', '8CCBFF', '4BA3FF', '2F7BFF', '6E7BFF', 'B79BFF', 'FFC9E2'],
-    dusk:  ['3A2BB0', '6A38E0', 'A843E8', 'F0529F', 'FF7F86', 'FFB08A', '7A4BF0'],
+    dusk:  ['2B2B9C', '4A45CF', '7A58DE', 'A873D6', 'D59AC8', 'F3C8C4', '5E55DD'],
     night: ['0E1450', '1F2FA8', '3B45EA', '7A4DF5', 'C24FE0', '4F7DFF', '1A2388']
   };
   /* what a fold's shadow does to the colour under it: deeper, never greyer */
-  var SHADE = { dawn: [.80, .52, .88], day: [.42, .60, .96], dusk: [.52, .20, .66], night: [.30, .26, .72] };
+  var SHADE = { dawn: [.80, .52, .88], day: [.42, .60, .96], dusk: [.38, .26, .72], night: [.30, .26, .72] };
   var START = { dawn: 11.2, day: 41.5, dusk: 23.6, night: 67.3 };
   var rgb = function(h){ return [0, 2, 4].map(function(i){ return Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1); }); };
 

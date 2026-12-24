@@ -33,7 +33,9 @@ const TRADES = {
     st: { want: 'Sarah wants her hair done.', pick: 'She picks what she wants.', end: 'You did the hair.' } },
   kitchen: { n: 'Kitchens', eg: 'Brackwell Kitchens', more: 1, biz: 'kitchen fitter', href: 'for/kitchen-and-bathroom-fitters/', c: '#2F3A3F', h: 'Your next kitchen, priced before we visit.', seq: ['kitchen'], o: [['Refresh', 0, 4800], ['New kitchen', 0, 12500], ['Full refit', 0, 19800]], job: 'a new kitchen', build: 1,
     st: { want: 'Sarah wants a new kitchen.', pick: 'She prices it herself, on your website.', what: '', pay: 'The deposit lands before you start.', q: 'Any questions on the kitchen? We could start on the 12th.', end: 'You fitted the kitchen.' } },
-  other: { n: 'Something else', eg: 'Brackwell Services', more: 2, biz: 'business', href: 'for/', c: '#26262B', h: '{k}, booked in a minute.', seq: ['other'], o: [['Starter', 0, 45], ['Standard', 0, 85], ['Full', 0, 140]], job: 'a job',
+  other: { n: 'Something else', eg: 'Brackwell Services', more: 2, biz: 'business', href: 'for/', c: '#26262B', visit: 1, h: 'Book with {n} in a minute.', seq: ['room'], o: [['First visit', 0, 35], ['Regular', 0, 45], ['The works', 0, 70]], job: 'a job',
+    /* the same, for a business that quotes for its work instead of taking bookings */
+    quote: { h: 'Tell us the job, get a price.', seq: ['van'], o: [['Small job', 0, 180], ['Standard', 0, 450], ['Big job', 0, 1400]] },
     st: { want: 'Sarah needs a job doing.', pick: 'She sees your price straight away.', end: 'You did the job.' } },
 };
 
@@ -71,6 +73,7 @@ const STORIES = Object.fromEntries(Object.keys(TRADES).map(k => { const s = stor
 const ROOM = [
   { key: 'drive', app: 'ferncroft', h: 'Driveways', p: 'Your customer picks the finish and sees the price move.' },
   { key: 'pool', app: 'tarnwell-pools', h: 'Pools', p: 'They shape the pool and fill it before you have visited.' },
+  { kind: 'salon', page: 'try/booking/?kind=salon', im: 'salon', h: 'Salons', p: 'She books from her sofa, gets a reminder and comes back when she’s due.', want: '' },
   { key: 'garden', app: 'wrenlow', h: 'Gardens', p: 'They choose the style. You get the brief and their number.' },
   { key: 'ext', app: 'wrenfield', h: 'Extensions', p: 'They see it on the back of the house first.' },
   { kind: 'office', app: 'emberwell', page: 'crm/', im: 'heat', h: 'The office', p: 'A whole CRM behind one button. Go on, run the job.', want: 'book' },

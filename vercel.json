@@ -74,6 +74,16 @@
   ],
   "redirects": [
     {
+      "source": "/about/",
+      "destination": "/why/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/why/",
+      "permanent": false
+    },
+    {
       "source": "/work/northgate-quote-engine/",
       "destination": "/work/quotes/",
       "permanent": true

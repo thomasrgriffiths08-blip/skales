@@ -279,9 +279,7 @@ function leadForm(b, from, trades){
         ${f('name', 'Your name', 'type="text" autocomplete="name" maxlength="80" required')}
         ${f('biz', 'Business name', 'type="text" autocomplete="organization" maxlength="90" required')}
         ${f('tel', 'Mobile', 'type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required')}
-        ${f('mail', 'Email', 'type="email" autocomplete="email" inputmode="email" autocapitalize="none" maxlength="120" required')}
         ${f('site', 'Website, if you have one', 'type="text" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="160"')}
-        <label class="lf-f"><span>What do you need?</span><select name="need" required><option value="">Choose one</option>${NEEDS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
       </div>
       <label class="lf-hp" aria-hidden="true">Leave this empty<input type="checkbox" data-hp tabindex="-1" autocomplete="off"></label>
       <p class="lf-err" data-err hidden role="alert"></p>

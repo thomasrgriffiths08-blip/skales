@@ -7,7 +7,7 @@ const FAQ = [
   [`Are the builds on this site real clients?`, `No, and deliberately so. Every business, person, review and phone number in the demonstration builds is invented, so nothing on this site exposes anyone ${site.name} works with. They are real working software, just for businesses that do not exist.`],
   ['Who actually does the work?', `${site.founder.name}. ${site.name} is one person: there is no account manager and no handover to a junior. The person you message is the person who builds it.`],
   ['What kind of businesses is this for?', `UK service businesses whose work comes in by phone: plumbers, heating engineers, electricians, roofers, kitchen fitters, landscapers, cleaners, salons and similar trades and local operators.`],
-  ['What happens after I book a call or send the form?', `${site.founder.name} looks at your website, your Google listing and what happens when someone tries to reach you, then messages you three things: what is leaking, what to fix first, and what it is worth in jobs. If you want it fixed, you get a flat quote. If not, you keep the list.`],
+  ['What happens after I book a call or send the form?', `I look at your website, your Google listing and what happens when someone tries to reach you, then message you three things: what is leaking, what to fix first, and what it is worth in jobs. If you want it fixed, you get a flat quote. If not, you keep the list.`],
   ['Do you use page-builders or templates?', `No. Every build is hand-coded, with no page builder and no theme, so it does exactly what your business needs and nothing it does not.`],
 ];
 module.exports = { FAQ, pages: [{
@@ -34,8 +34,8 @@ ${L.header(b, 'why')}
     <div class="lab"><span class="sheet">Ownership</span><span class="name">Yours from day one</span></div>
     <div class="body">
       <h2>Why should you own your own website?</h2>
-      <p class="lead">You should own your website because it is where your work comes from, and anything that important should not depend on a monthly payment to the person who built it. With ${esc(site.name)}, the domain, the code and every account sit in the client&rsquo;s name from the first day.</p>
-      <p>Some builders charge every month, forever, just to keep a site alive. A page-builder account the site cannot leave, a domain registered in the agency&rsquo;s name, a &ldquo;platform fee&rdquo;: each one is a lever, and it only gets pulled one way. Every build here is hand-coded, hosted in an account the client controls, with the domain registered to the client. Sack ${esc(site.founder.name)} tomorrow and everything keeps working.</p>
+      <p class="lead">You should own your website because it is where your work comes from, and anything that important should not depend on a monthly payment to the person who built it. With ${esc(site.name)}, the domain, the code and every account sit in your name from the first day.</p>
+      <p>Some builders charge every month, forever, just to keep a site alive. A page-builder account the site cannot leave, a domain registered in the agency&rsquo;s name, a &ldquo;platform fee&rdquo;: each one is a lever, and it only gets pulled one way. Every build here is hand-coded, hosted in an account you control, with the domain registered to you. Stop working with me tomorrow and everything keeps working.</p>
       <p class="warn"><i>*</i><span>If a quote includes a &ldquo;monthly platform fee&rdquo; to keep your own site online, that is rent. Walk away.</span></p>
     </div>
   </div>
@@ -46,7 +46,7 @@ ${L.header(b, 'why')}
     <div class="lab"><span class="sheet">One person</span><span class="name">No account manager</span></div>
     <div class="body">
       <h2>Who builds it?</h2>
-      <p class="lead">${esc(site.founder.name)} does. ${esc(site.name)} is one person, based in the ${esc(site.areaServed)}, and the person you message is the person who does the work. There is no sales call handed to a junior, and nothing gets lost in a handover because there is not one.</p>
+      <p class="lead">I do. I&rsquo;m ${esc(site.founder.name)}, ${esc(site.name)} is just me, based in the ${esc(site.areaServed)}, and the person you message is the person who does the work. There is no sales call handed to a junior, and nothing gets lost in a handover because there is not one.</p>
       <dl class="nameplate">
         <div><dt>Operator</dt><dd><b>${esc(site.founder.name)}.</b> Builds every site and system personally.</dd></div>
         <div><dt>Base</dt><dd>${esc(site.areaServed)}. Built for how UK service businesses get work: the phone, Google, word of mouth.</dd></div>

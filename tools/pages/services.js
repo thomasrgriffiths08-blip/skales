@@ -111,7 +111,7 @@ const showcase = (b, items) => !items || !items.length ? '' : `<section class="s
     </article>`).join('')}</div>
   </div>
 </section>`;
-const band = (b, medium, slug) => L.ctaBand(b, 'Want this working for your business?', 'A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.', `<a class="btn btn-ghost" href="${utm(b, medium, slug)}">Book in three taps</a>`);
+const band = (b, medium, slug) => L.ctaBand(b, 'Want this working for your business?', 'A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.', `<a class="btn btn-ghost" href="${utm(b, medium, slug)}">See yours</a>`);
 const fill = (html, b) => html.replace(/\{\{b\}\}/g, b);
 
 /* ---------- the ad previews on the two ads pages (a made-up business, labelled) ---------- */
@@ -444,7 +444,7 @@ const faqHub = {
     const nodes = [L.webPage({ path, title, description, type: 'FAQPage', extra: { mainEntity: all.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } }),
       crumbNodes([['Home', ''], ['FAQ', 'faq/']])];
     const body = `
-${L.header(b, 'services')}
+${L.header(b, 'faq')}
 <main id="main">
 <section class="hero-w wrap">
   ${crumbs(b, [['Home', ''], ['FAQ', 'faq/']])}

@@ -10,7 +10,9 @@
   var ck = d.querySelector('[data-clock]'), tell = function(){ var n = new Date(); ck.textContent = n.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '') + '  ' + n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
   if (ck){ tell(); setInterval(tell, 15000); }
   /* someone part way through setting theirs up is offered the rest of it, by name */
-  try { var me = JSON.parse(sessionStorage.getItem('sk_path') || 'null'), nm = me && me.trade && String(me.name || '').trim(); if (nm) d.querySelectorAll('[data-set]').forEach(function(a){ a.href = (window.SITE && SITE.base || './'); a.textContent = a.classList.contains('hd-set') ? 'Back to yours' : 'Back to ' + nm; }); } catch (e){}
+  try { var me = JSON.parse(sessionStorage.getItem('sk_path') || 'null'), nm = me && me.trade && String(me.name || '').trim(); if (nm) d.querySelectorAll('[data-set]').forEach(function(a){ a.href = (window.SITE && SITE.base || './') + '#back'; a.textContent = a.classList.contains('hd-set') ? 'Back to yours' : 'Back to ' + nm; }); } catch (e){}
+  /* the button under the thumb steps aside while the page's own is in view */
+  var gb = d.querySelector('.gobar'); if (gb && window.IntersectionObserver){ var seen = new Set(), io = new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.isIntersecting ? 'add' : 'delete'](e.target); }); gb.classList.toggle('is-in', seen.size > 0); }, { rootMargin: '-44px 0px -8px' }); d.querySelectorAll('main .btn-live, .cta-band .btn-live, .site-foot').forEach(function(x){ io.observe(x); }); }
   /* the pages looked at this visit. Stays in this tab, and goes to Tom only with the details someone chooses to send */
   try { var pg = JSON.parse(sessionStorage.getItem('sk_pages')) || [], me2 = location.pathname; if (pg[pg.length - 1] !== me2){ pg.push(me2); sessionStorage.setItem('sk_pages', JSON.stringify(pg.slice(-10))); } } catch (e){}
   /* the menu shuts when you press elsewhere */

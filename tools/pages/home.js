@@ -37,12 +37,12 @@ const first = b => `<section class="os" id="os" data-step="trade" aria-label="Se
       <div class="tom-b" data-tom>
         <h1 id="h-top" tabindex="-1">See your business run itself.</h1>
         <p class="tom-p" data-hello>${esc(P.HELLO.any)}</p>
-        <p class="tom-a"><a class="lnk" href="${b}book/">Rather just talk? Book a call</a></p>
+        <p class="tom-a"><a class="lnk" href="${b}book/">Rather just talk? Book a call</a><button class="lnk" type="button" data-down>What it costs, and other questions</button></p>
       </div>
     </div>
     <div class="win" id="win">
       <div class="win-bar"><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span><b data-title>What do you do?</b></div>
-      <div class="win-in" data-win><div class="tls">${Object.keys(T).map((k, i) => tile(b, k, i)).join('')}<button class="tl is-tog" type="button" data-all><img src="${b}assets/yours/t-other.webp" width="560" height="380" alt="" decoding="async"><span>Something else</span></button></div></div>
+      <div class="win-in" data-win><div class="tls">${Object.keys(T).map((k, i) => tile(b, k, i)).join('')}<button class="tl is-tog" type="button" data-all><img src="${b}assets/yours/t-other.webp" width="560" height="380" alt="" decoding="async"><span>More trades</span></button><button class="tl is-less" type="button" data-less><span>Back</span></button></div></div>
     </div>
   </div>
   <ul class="dock" aria-label="What gets set up">${P.APPS.map(a => `<li data-app="${a.k}">${icon(a.k)}<span>${a.n}</span></li>`).join('')}</ul>
@@ -73,7 +73,7 @@ const show = b => `<section class="rd" id="work" aria-labelledby="h-work"><div c
 </div></section>`;
 
 const QA = [
-  ['What does it cost?', 'One flat price for the parts you want. We agree it on the call, before anything starts, and it doesn’t move unless you ask for something extra.'],
+  ['What does it cost?', 'One flat price for the parts you want. We agree it on the call, before anything starts, and it doesn’t move unless you ask for something extra. Phone answering and texts also have a small running cost, billed by the companies that carry them, and you get that figure on the call too.'],
   ['Do I have to have all five?', 'No. Plenty of people start with the website or the phone and add the rest later. They’re built to join up when you do.'],
   ['Who owns it?', 'You do. The domain, the code and the accounts are in your name from day one, so nothing is rented back to you.'],
   ['Will customers know the phone is AI?', 'Yes. It says so when it picks up, and it passes the call to you when someone asks for a person or it isn’t sure.'],
@@ -107,7 +107,7 @@ module.exports = { ba, photo, data, icon, T, first, pathData, pages: [{
 ${L.header(b, 'home')}
 <main id="main" class="fr is-desk">
 ${first(b)}
-<div class="sheet">
+<div class="sheet"><button class="os-up" type="button" data-down aria-label="More below: the five parts, what it costs, who builds it"></button>
 ${read(b)}
 ${show(b)}
 ${who(b)}

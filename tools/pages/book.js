@@ -6,10 +6,10 @@ const KIND = { heating: 'Plumbing & heating', electrical: 'Electrical', roofing:
 const DRAFT_TRADES = Object.fromEntries(require('../../data/trades.js').filter(t => t.builder !== false).map(t => [t.key, [t.label, KIND[t.key] || 'Another service business']]));
 module.exports = { pages: [{
   url: '/book/', og: 'book', priority: 0.9, changefreq: 'monthly',
-  meta: { key: 'book', title: 'Book a call', kicker: 'Free · 45 minutes · with Tom', sub: 'Six details, then every free time. No pitch, no proposal deck.' },
+  meta: { key: 'book', title: 'Book a call', kicker: 'Free · 45 minutes · with Tom', sub: 'Your name and number, then every free time. No pitch, no proposal deck.' },
   render(b){
     const title = `Book a free 45-minute call | ${site.name}`;
-    const description = `Pick a time for a free 45-minute call with Tom, who builds every website, visualiser and CRM himself. Six details, then the calendar. For UK service businesses.`;
+    const description = `Pick a time for a free 45-minute call with Tom, who builds every website and CRM himself. Your name and number, then the calendar. UK service businesses.`;
     const nodes = [
       L.webPage({ path: '/book/', title, description, type: 'ContactPage', extra: { potentialAction: { '@type': 'ReserveAction', name: 'Book a call', target: L.abs('/book/') } } }),
       L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Book a call', path: '/book/' }]),

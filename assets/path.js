@@ -21,16 +21,19 @@
   const im = n => `${base}assets/yours/${n}${wide.matches ? '' : '-p'}.webp`, gbp = n => '£' + Math.round(n).toLocaleString('en-GB');
   const track = (n, p) => { if (window.skTrack) skTrack(n, p); };
   const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-  const BACK = ic('<path d="m14.5 6-6 6 6 6"/>'), PAUSE = ic('<path d="M9 6v12M15 6v12"/>'), PLAY = ic('<path d="M8 5.500v13l10.500-6.500z"/>'), TICK = ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), LOT = ic('<path d="M5 7h14M5 12h14M5 17h14"/>');
-  const appIcon = k => $(`.dock [data-app="${k}"] .app`).outerHTML;
+  const BACK = ic('<path d="m14.5 6-6 6 6 6"/>'), PAUSE = ic('<path d="M9 6v12M15 6v12"/>'), PLAY = ic('<path d="M8 5.500v13l10.500-6.500z"/>'), TICK = ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), LOT = ic('<path d="M5 7h14M5 12h14M5 17h14"/>'), AGAIN = ic('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400"/><path d="M19.800 3.800v4h-4"/><path d="M12 8.400V12l2.400 1.700"/>'), QUOTE = $('.dock [data-app=chase] svg').outerHTML;
+  const appIcon = k => $(`.dock [data-app="${k}"] .app`).outerHTML.replace(/<svg.*<\/svg>/, m => k === 'chase' && T[S.trade] && t().kind === 'visit' ? AGAIN : m);
   const key = look === 'win' ? 'Enter' : look === 'mac' ? 'return' : '';
   const load = l => l.filter(Boolean).forEach(n => { new Image().src = im(n); });
 
   /* ---------- what they have told it ---------- */
-  const S = { trade: '', kind: '', name: '', snag: '', opt: 0, off: [], at: 0, me: '', tel: '', site: '', when: '', role: '', seen: 0 };
+  const S = { trade: '', kind: '', name: '', snag: '', opt: 0, off: [], how: '', at: 0, me: '', tel: '', site: '', when: '', role: '', seen: 0 };
   try { Object.assign(S, JSON.parse(sessionStorage.getItem('sk_path')) || {}); } catch (e){}
   const keep = () => { try { sessionStorage.setItem('sk_path', JSON.stringify(S)); let m = {}; try { m = JSON.parse(sessionStorage.getItem('sk_me')) || {}; } catch (e){} sessionStorage.setItem('sk_me', JSON.stringify(Object.assign(m, S.name && { biz: S.name }, S.me && { name: S.me }, S.tel && { tel: S.tel }, S.site && { site: S.site }))); } catch (e){} };
-  const t = () => T[S.trade] || T.drive, biz = () => S.name.trim() || t().eg, first = () => [...biz()][0].toUpperCase();
+  /* something else: does it take bookings, or quote for the job? Guessed from what they type, and theirs to change */
+  const QUOTES = /fenc|plaster|paint|decorat|build|carpen|join|plumb|electr|window|glaz|blind|floor|carpet|til(e|ing)|pav|tree|roof|remov|solar|weld|scaffold|gutter|render|loft|pest|smith|handy|garden|landscap|construct|install|surve|architect|design|photo|film|cater|event|print|sign|market|account|consult|it support|web/i;
+  Object.values(T).forEach(x => { if (x.alt) x.alt = Object.assign({}, x, x.alt); }); const how = () => S.how || (QUOTES.test(S.kind) ? 'quote' : 'book');
+  const t = () => { const x = T[S.trade] || T.drive; return x.alt && how() === 'quote' ? x.alt : x; }, biz = () => S.name.trim() || t().eg, first = () => [...biz()][0].toUpperCase();
   const trade = () => S.trade === 'other' && S.kind.trim() ? S.kind.trim() : t().n;
   const label = a => a.k === 'chase' && t().kind === 'visit' ? 'Rebooking' : a.n;
   const order = () => { const i = Math.max(0, APPS.findIndex(a => a.k === S.snag)); return APPS.slice(i).concat(APPS.slice(0, i)); };
@@ -40,7 +43,7 @@
   if (Lead) Lead.source('sk_utm'); /* keeps ?utm_, ?want= and ?from= for the lead before the address is tidied */
   let came = ''; try { came = (sessionStorage.getItem('sk_src') || '') + ' ' + (sessionStorage.getItem('sk_utm') || ''); } catch (e){}
   const social = !!root.dataset.in || /insta|facebook|tiktok|meta|fb\b/i.test(came);
-  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].toLowerCase()).replace(/\{k\}/g, () => { const k = S.kind.trim() || 'Your work'; return k[0].toUpperCase() + k.slice(1); });
+  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()));
 
   /* the real glass controls, for Apple machines */
   let redraw = null, ctl = null; const controls = () => { if (ctl || !D.CTL || !/^(mac|ios|ipad)$/.test(look)) return; ctl = d.createElement('script'); ctl.src = base + 'assets/' + D.CTL; ctl.onload = () => redraw && redraw(); d.body.append(ctl); };
@@ -84,15 +87,15 @@
     g.animate([Object.assign(box(f.r, f.c), { opacity: 1 }), Object.assign(box(b, '0 0 18px 18px'), { opacity: 1 })], { duration: 560, easing: 'cubic-bezier(.22,1,.3,1)', fill: 'both' });
     g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: 430, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => g.remove();
   };
-  const dock = (k, on) => $$('.dock li').forEach(li => { const a = li.dataset.app, x = APPS.find(y => y.k === a); const nm = T[S.trade] ? label(x) : x.n, bt = $('.dk', li); $('span', li).textContent = nm; if (bt) bt.setAttribute('aria-label', nm); li.classList.toggle('is-on', on ? on.includes(a) : false); li.classList.toggle('is-now', a === k); });
+  const dock = (k, on) => $$('.dock li').forEach(li => { const a = li.dataset.app, x = APPS.find(y => y.k === a); const nm = T[S.trade] ? label(x) : x.n, bt = $('.dk', li); $('span', li).textContent = nm; if (a === 'chase') $('svg', li).outerHTML = nm === 'Rebooking' ? AGAIN : QUOTE; if (bt) bt.setAttribute('aria-label', nm); li.classList.toggle('is-on', on ? on.includes(a) : false); li.classList.toggle('is-now', a === k); });
 
   /* the first time the page opens, the five parts come on one after the other. Coming back to it, they are on already */
   const parade = () => { const all = APPS.map(a => a.k); if (still || os.classList.contains('is-ran')) return dock('', all); ['phone', 'book', 'chase', 'review', 'site'].forEach((k, i, l) => at(() => dock(k, l.slice(0, i + 1)), 900 + i * 520)); at(() => { dock('', all); os.classList.add('is-ran'); }, 4400); };
 
   /* ---------- the apps ---------- */
   const swap = (ph, n) => { const old = $$(':scope > img', ph), i = new Image(); i.alt = ''; i.className = 'y-new'; i.src = im(n); const id = ph.dataset.s = String(Math.random()); i.decode().catch(() => {}).then(() => { if (ph.dataset.s !== id) return; old.length ? old[old.length - 1].after(i) : ph.prepend(i); setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 820); }); };
-  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); const m = el.parentNode; while (el.children.length > 1 && m.scrollHeight > m.clientHeight + 1) el.firstElementChild.remove(); if (each) each(i); }, start + i * gap));
-  const head = () => `<div class="ap-h" style="--yc:${t().c}"><i data-i>${esc(first())}</i><b data-nm>${esc(biz())}</b><u>${t().kind === 'big' ? 'Get a price' : 'Book'}</u></div>`;
+  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); const m = el.parentNode, cs = getComputedStyle(m), room = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), tall = () => [...m.children].reduce((n, x) => n + (x.matches('.tape') ? 0 : x.offsetHeight), 0); while (el.children.length > 1 && tall() > room + 1) el.firstElementChild.remove(); if (each) each(i); }, start + i * gap));
+  const head = () => `<div class="ap-h" style="--yc:${t().c}"><i data-i>${esc(first())}</i><b data-nm>${esc(biz())}</b><u>${t().kind === 'big' || t().alt && how() === 'quote' ? 'Get a price' : 'Book'}</u></div>`;
   const siteUI = (img, line = true) => `<div class="ap-site">${head()}<div class="ap-ph" data-ph><img src="${im(img)}" alt="">${line ? `<p class="ap-hl">${esc(say(t().h))}</p>` : ''}</div></div>`;
   const wave = `<span class="wv" aria-hidden="true">${[7, 4, 9, 5, 8, 3, 6, 9, 4, 7].map(n => `<i style="animation-delay:-${n / 9}s"></i>`).join('')}</span>`;
 
@@ -109,19 +112,21 @@
         $$('[data-o]', ph).forEach((b, i) => b.onclick = () => user(i)); redraw = face; face();
         at(() => press((S.opt + 1) % x.o.length, 1), 1300); at(() => toast('site', ...sc.note.map(say)), 2900);
       }, n + 250);
-      return n + 5200;
+      return n + 7400;
     },
     phone(sc){
-      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>Hear it answer</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
-      at(() => { $('[data-ring]').textContent = 'Answered by your AI assistant'; }, 600);
+      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>${S.trade === 'garage' ? 'Hear a garage’s call' : t().kind === 'visit' ? 'Hear a clinic’s call' : S.trade === 'heat' ? 'Hear a heating call' : 'Hear a heating firm’s call'}</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
+      at(() => { $('[data-ring]').textContent = 'Answered by AI'; }, 600);
       const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 650, 1300, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
       at(() => { $('.wv').classList.add('is-off'); $('[data-ring]').textContent = 'Call finished'; toast('phone', ...sc.note); }, 6000);
-      /* a real recording of the assistant on a call to a made-up firm (assets/voice, the same ones as on /ai/) */
-      const [clip, firm] = S.trade === 'garage' ? ['garage', 'Kerb & Camber'] : S.trade === 'salon' ? ['physio', 'Fern Physio'] : ['boiler', 'Larchfield Heating'], b = $('[data-hear]'), wv = $('.wv');
+      /* a recording of the assistant on a call to a made-up firm (assets/voice, the same ones as on /ai/). It says whose call it is, and theirs steps aside while it plays */
+      const [clip, firm, sort] = S.trade === 'garage' ? ['garage', 'Kerb & Camber', 'a garage'] : t().kind === 'visit' ? ['physio', 'Fern Physio', 'a clinic'] : ['boiler', 'Larchfield Heating', 'a heating firm'], b = $('[data-hear]'), wv = $('.wv'), main = $('.ap-main');
+      const over = () => { voice = null; if (!b.isConnected) return; b.innerHTML = PLAY + '<span>Hear it again</span>'; wv.classList.add('is-off'); main.classList.remove('is-tape'); $('[data-ring]').textContent = 'Answered by AI'; $('[data-who]').textContent = 'Sarah Cole'; };
       b.onclick = () => {
-        hold(); const was = voice; stop(); if (was){ b.innerHTML = PLAY + '<span>Hear it answer</span>'; wv.classList.add('is-off'); return; }
-        voice = new Audio(`${base}assets/voice/${clip}/call.mp3`); wv.classList.remove('is-off'); b.innerHTML = PAUSE + '<span>Stop</span>'; $('[data-ring]').textContent = 'Recorded call, made-up firm'; $('[data-who]').textContent = firm;
-        voice.onended = voice.onerror = () => { voice = null; if (b.isConnected){ b.innerHTML = PLAY + '<span>Hear it again</span>'; wv.classList.add('is-off'); } }; voice.play().catch(() => voice && voice.onerror()); track('path_heard', { clip });
+        hold(); const was = voice; stop(); if (was) return over();
+        voice = new Audio(`${base}assets/voice/${clip}/call.mp3`); wv.classList.remove('is-off'); b.innerHTML = PAUSE + '<span>Stop</span>'; $('[data-ring]').textContent = 'A recorded call'; $('[data-who]').textContent = firm;
+        if (!$('.tape', main)) main.insertAdjacentHTML('beforeend', `<p class="tape"><b>This one is ${sort}.</b>${esc(firm)} is made up. Yours answers as ${esc(biz())} and knows your prices.</p>`); main.classList.add('is-tape');
+        voice.onended = voice.onerror = over; voice.play().catch(over); track('path_heard', { clip });
       };
       return 9600;
     },
@@ -164,7 +169,7 @@
   };
   const theCall = () => {
     const row = (p, h, x) => `<p><i>${ic(p)}</i><b>${h}</b><span>${x}</span></p>`;
-    if (!$('.cl', pane)) show('Your call', `<div class="cl"><img src="${im(dusk())}" alt=""><div class="cl-c">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on. Nothing starts until you say yes.')}</div></div>`);
+    if (!$('.cl', pane)) show('Your call', `<div class="cl"><img src="${im(dusk())}" alt=""><div class="cl-c">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on, and what calls and texts cost to run. Nothing starts until you say yes.')}</div></div>`);
     dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k)));
   };
 
@@ -174,12 +179,14 @@
     name(){
       const o = S.trade === 'other';
       talk(`<h2 tabindex="-1">${o ? 'Tell me about it.' : 'What’s it called?'}</h2><p class="tom-p">I’ll put the name on everything you’re about to see. It stays on your screen. Nothing gets sent.</p>
-        <form novalidate>${o ? `<input class="fl" id="p-kind" maxlength="40" autocomplete="off" aria-label="What you do" placeholder="What you do, like dog grooming" value="${esc(S.kind)}">` : ''}<input class="fl" id="p-biz" maxlength="32" autocomplete="organization" autocapitalize="words" enterkeyhint="go" aria-label="Business name" placeholder="Business name" value="${esc(S.name)}"><p class="er" role="alert" hidden></p>
+        <form novalidate>${o ? `<input class="fl" id="p-kind" maxlength="40" autocomplete="off" aria-label="What you do" placeholder="What you do, like dog grooming" value="${esc(S.kind)}"><div class="how" role="group" aria-label="How people buy from you"><button type="button" data-how="book">They book a time</button><button type="button" data-how="quote">They ask for a price</button></div>` : ''}<input class="fl" id="p-biz" maxlength="32" autocomplete="organization" autocapitalize="words" enterkeyhint="go" aria-label="Business name" placeholder="Business name" value="${esc(S.name)}"><p class="er" role="alert" hidden></p>
         <div class="act">${backBtn}${btn('Carry on')}</div></form>`);
       const was = pane.innerHTML; show(biz(), siteUI(done())); dock('site', ['site']); os.classList.add('is-ran'); grow(was);
       const i = $('#p-biz'), kd = $('#p-kind'), er = $('.er');
-      i.oninput = () => { S.name = i.value; title.textContent = biz(); $('[data-nm]').textContent = biz(); $('[data-i]').textContent = first(); };
-      if (kd) kd.oninput = () => { S.kind = kd.value; $('.ap-hl').textContent = say(t().h); er.hidden = true; kd.removeAttribute('aria-invalid'); };
+      i.oninput = () => { S.name = i.value; title.textContent = biz(); $('[data-nm]').textContent = biz(); $('[data-i]').textContent = first(); $('.ap-hl').textContent = say(t().h); };
+      const hows = () => { $$('[data-how]', tom).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.how === how()))); if ($('.ap-site').dataset.how !== how()){ S.opt = 0; show(biz(), siteUI(done())); $('.ap-site').dataset.how = how(); } };
+      if (o){ $('.ap-site').dataset.how = how(); hows(); $$('[data-how]', tom).forEach(b => b.onclick = () => { S.how = b.dataset.how; keep(); hows(); }); }
+      if (kd) kd.oninput = () => { S.kind = kd.value; hows(); er.hidden = true; kd.removeAttribute('aria-invalid'); };
       if (wide.matches) setTimeout(() => (kd || i).focus({ preventScroll: true }), 60);
       $('form', tom).onsubmit = e => { e.preventDefault(); if (kd && !kd.value.trim()){ er.textContent = 'Tell me what you do first.'; er.hidden = false; kd.after(er); kd.setAttribute('aria-invalid', 'true'); return kd.focus(); } i.blur(); keep(); track('yours_built', { trade: S.trade, named: !!S.name.trim() }); go(S.pre ? 'tour' : 'snag'); };
     },
@@ -209,7 +216,7 @@
     plan(){
       const live = D.LIVE[S.trade], n = root.dataset.real === 'win' ? 'Windows PC' : { ios: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android phone' }[root.dataset.real] || 'computer';
       const v = t().kind === 'visit', sc = t().sc, it = sc.chase.item || choice(), money = s => s.replace('{dep}', gbp(it[2] * (sc.chase.dep || 0))).replace('{price}', gbp(it[2]));
-      talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p"><span class="is-l">Switch off anything you don’t want. What’s left is one flat price. We agree it on a call before anything starts, and it’s all in your name.</span><span class="is-s">Switch off what you don’t want. What’s left is one flat price, agreed on a call before anything starts.</span></p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
+      talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p"><span class="is-l">Switch off anything you don’t want. What’s left is one flat price, agreed on a call before anything starts, and it’s all in your name. Calls and texts cost a little to run. You get that figure too.</span><span class="is-s">Switch off what you don’t want. What’s left is one flat price, plus the running cost of calls and texts. You get both on the call.</span></p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
         <div class="act">${backBtn}${btn('<span>Get my price on a call</span>', 'type="button" data-next')}</div>`);
       /* their business on one wall, each part doing what it just did in the tour. Switched off, it says what lands back on them */
       const IN = {
@@ -259,14 +266,14 @@
     time(){
       const n = Lead.tel(S.tel), from = Lead.source('sk_utm'), nm = S.me.trim().split(/\s+/)[0], on = APPS.filter(a => !S.off.includes(a.k)), sn = D.SNAGS.find(s => s.k === S.snag);
       const lines = ['Trade: ' + trade(), 'Hurting most: ' + (sn ? (t().kind === 'visit' && sn.v || sn.h) : 'not said'), 'Wants: ' + (on.length === APPS.length ? 'all five parts' : on.map(a => a.mail).join(', ') || 'nothing switched on'), S.role ? 'Whose business: ' + { owner: 'theirs', staff: 'they work there' }[S.role] : '', S.when ? 'Wants it running: ' + { asap: 'now', month: 'in a month or two', exploring: 'just looking' }[S.when] : '', 'Website or Instagram: ' + (S.site.trim() || 'none given'), from.want ? 'Liked: ' + from.want : '', 'Came from: ' + from.channel].filter(Boolean), v = t().kind === 'visit';
-      const x = { name: S.me.trim(), biz: S.name.trim(), tel: S.tel, mail: '', site: S.site.trim(), when: S.when, lines, route: 'call', from: 'path', born: born || undefined, src: from, role: S.role, trade: trade(), code: S.trade, snag: S.snag, named: !!S.name, open: sn && (v && sn.openv || sn.open), ask: sn && (v && sn.askv || sn.ask) };
+      const x = { name: S.me.trim(), biz: S.name.trim(), tel: S.tel, mail: '', site: S.site.trim(), when: S.when, lines, route: 'call', from: 'path', born: born || undefined, src: from, role: S.role, trade: trade(), code: S.trade, how: S.trade === 'other' ? S.how : '', snag: S.snag, named: !!S.name, open: sn && (v && sn.openv || sn.open), ask: sn && (v && sn.askv || sn.ask) };
       talk(`<h2 tabindex="-1">Thanks, ${esc(nm)}. Pick a time.</h2><p class="tom-p" data-note role="status">Sending your setup to me…</p><div class="act">${backBtn}</div>`);
       const note = $('[data-note]'), wa = 'https://wa.me/' + String(SITE.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hi Tom, it’s ${x.name} from ${x.biz}. I’d like a price.\n\n${lines.slice(0, 3).join('\n')}`);
       const tell = ok => { if (step !== 'time') return; note.innerHTML = ok ? 'I’ve got your setup and your number. If none of these times suit, I’ll message you on WhatsApp.' : `That didn’t send. <a class="lnk" href="${esc(wa)}" target="_blank" rel="noopener">Send it to me on WhatsApp</a> in one tap.`; };
       if (sent) tell(true); else { track('details_added', { from: 'path', trade: S.trade }); Lead.send(x, ok => { if (ok) sent = '1'; tell(ok); }); }
       show('Calendar', '<div class="cal" data-cal><p>Loading the times…</p></div>'); const cal = $('[data-cal]');
       Lead.calendar(cal, { name: x.name, mail: '', src: from, lines: ['Business: ' + x.biz, 'WhatsApp: ' + n.e164].concat(lines) }, () => { cal.innerHTML = `<div class="no"><h3>The calendar didn’t load here.</h3><p>Message me and I’ll come back with times to choose from.</p><a class="b-go" target="_blank" rel="noopener" href="${esc(wa)}">Message me on WhatsApp</a></div>`; });
-      booked = () => { track('call_booked', { from: 'path', tool: 'calendly' }); flow(1.6); talk(`<h2 tabindex="-1">You’re booked, ${esc(nm)}.</h2><p class="tom-p">Send me this message so I know the number works. The Google Meet link is in your email.</p><div class="act"><a class="b-go" target="_blank" rel="noopener" href="${esc(Lead.confirmHref(x))}">Confirm on WhatsApp</a></div>`); $('h2', tom).focus({ preventScroll: true }); if (!wide.matches) scrollTo({ top: 0, behavior: 'smooth' }); };
+      booked = () => { count.textContent = 'Booked'; track('call_booked', { from: 'path', tool: 'calendly' }); flow(1.6); talk(`<h2 tabindex="-1">You’re booked, ${esc(nm)}.</h2><p class="tom-p">Send me this message so I know the number works. The Google Meet link is in your email.</p><div class="act"><a class="b-go" target="_blank" rel="noopener" href="${esc(Lead.confirmHref(x))}">Confirm on WhatsApp</a></div>`); $('h2', tom).focus({ preventScroll: true }); if (!wide.matches) scrollTo({ top: 0, behavior: 'smooth' }); };
     },
   };
 
@@ -274,12 +281,12 @@
   function render(s, o = {}){
     if (!V[s] || !can(s)) s = T[S.trade] ? 'name' : 'trade';
     stop(); $('[data-toasts]').innerHTML = ''; booked = redraw = flip = null; const was = step; if (was !== s) home(); if (s !== 'trade') controls(); step = s; os.dataset.step = s; os.classList.remove('is-all'); root.classList.toggle('is-path', s !== 'trade');
-    tom.classList.remove('is-held'); count.textContent = N[s] ? `Step ${N[s]} of 5` : s === 'time' ? 'Last step' : s === 'room' ? '' : 'Nearly there'; $$('.dk').forEach(b => b.disabled = !N[s]); if (!born && s !== 'trade') born = Date.now();
+    tom.classList.remove('is-held'); { const C = (social ? ['role'] : []).concat(['when', 'who', 'time']), c = C.indexOf(s); count.textContent = N[s] ? `Step ${N[s]} of 5` : c < 0 ? '' : `Your call, ${c + 1} of ${C.length}`; } $$('.dk').forEach(b => b.disabled = !N[s]); if (!born && s !== 'trade') born = Date.now();
     V[s](o); if (!o.quiet){ flow(.75); if (was !== s || o.top) scrollTo(0, 0); }
     const b = $('[data-back]', tom); if (b) b.onclick = () => { if (s === 'tour' && S.at > 0){ stop(); S.at--; keep(); return render('tour', { quiet: 1, held: true }); } if (s === 'plan'){ S.at = 0; } history.length > 1 && history.state && history.state.p ? history.back() : render('trade'); };
     const h = $('h1,h2', tom); if (h && !o.first && !(wide.matches && (s === 'name' || s === 'who'))) h.focus({ preventScroll: true });
   }
-  const pick = k => { if (S.trade !== k) Object.assign(S, { trade: k, opt: 0, at: 0, off: [], snag: S.pre || '' }); keep(); track('yours_trade', { trade: k }); load([t().seq[0], t().seq[1], done()]); };
+  const pick = k => { if (S.trade !== k) Object.assign(S, { trade: k, opt: 0, at: 0, off: [], snag: S.pre || '', how: '' }); keep(); track('yours_trade', { trade: k }); load([t().seq[0], t().seq[1], done()]); };
 
   /* the first screen's words: someone who has been here this visit carries on; someone from a social app, or comparing on Google, gets a line that suits */
   function hello(){
@@ -303,23 +310,27 @@
     S.pre = S.snag = k; S.at = 0; keep(); dock(k, step === 'name' ? ['site', k] : [k]); track('path_part', { part: k });
     const p = $('[data-hello]'); if (step === 'trade' && p) p.textContent = `${APPS.find(a => a.k === k).n} first, then. What do you do?`;
   }; });
+  const more = on => { os.classList.toggle('is-all', on); if (!wide.matches) scrollTo(0, 0); };
   os.addEventListener('click', e => {
-    if (e.target.closest('[data-all]')){ os.classList.add('is-all'); return; }
+    if (e.target.closest('[data-all]')){ history.pushState({ p: 'trade', all: 1 }, ''); more(true); const f = $('.tl.is-rest'); if (f) f.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-less]')){ history.state && history.state.all ? history.back() : more(false); return; }
     const a = e.target.closest('a[data-trade]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     const p = $('.tl-a', a) || $('img', a); tapped = { src: p.currentSrc || p.src, r: a.getBoundingClientRect(), c: getComputedStyle(a).borderRadius };
     e.preventDefault(); pick(a.dataset.trade); go('name');
   });
-  d.addEventListener('click', e => { if (e.target.closest('[data-up]')){ scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); $('h1,h2', tom).focus({ preventScroll: true }); } });
+  d.addEventListener('click', e => { const dn = e.target.closest('[data-down]'); if (dn){ d.getElementById('what').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); return; }
+    if (e.target.closest('[data-up]')){ scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); $('h1,h2', tom).focus({ preventScroll: true }); } });
   d.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('a,button,input,summary') || e.metaKey) return; const b = step !== 'trade' && $('[data-next]', tom); if (b){ e.preventDefault(); b.click(); } });
-  addEventListener('popstate', e => render((e.state && e.state.p) || 'trade', { top: 1 }));
+  addEventListener('popstate', e => { render((e.state && e.state.p) || 'trade', { top: 1 }); if (e.state && e.state.all) more(true); });
   d.addEventListener('visibilitychange', () => { if (d.hidden && step === 'tour' && !held) hold(); });
   if (Lead) Lead.onBooked(() => { if (step === 'time' && booked) booked(); });
 
   const q = new URLSearchParams(location.search), k = q.get('t'), w = q.get('w'); S.pre = '';
   if (w && APPS.some(a => a.k === w)) S.pre = S.snag = w;
   if (history.state && history.state.p){ hello(); render(history.state.p, { first: 1 }); }
+  else if (location.hash === '#back' && T[S.trade] && S.name.trim()){ history.replaceState(null, '', location.pathname); hello(); go(S.seen ? 'plan' : S.snag ? 'tour' : 'snag'); }
   else if (T[k]){
-    const nm = (q.get('n') || '').trim().slice(0, 32); if (k === 'other' && q.get('k')) S.kind = q.get('k').slice(0, 40);
-    ['t', 'k', 'w', 'n', 'want', 'from'].forEach(n => q.delete(n)); const r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '')); hello(); pick(k); if (nm) S.name = nm; keep(); go(nm && (k !== 'other' || S.kind) ? (S.pre ? 'tour' : 'snag') : 'name');
+    const nm = (q.get('n') || '').trim().slice(0, 32); if (k === 'other' && q.get('k')) S.kind = q.get('k').slice(0, 40); const hw = k === 'other' && /^(book|quote)$/.test(q.get('how')) ? q.get('how') : '';
+    ['how', 't', 'k', 'w', 'n', 'want', 'from'].forEach(n => q.delete(n)); const r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '')); hello(); pick(k); if (hw) S.how = hw; if (nm) S.name = nm; keep(); go(nm && (k !== 'other' || S.kind) ? (S.pre ? 'tour' : 'snag') : 'name');
   } else { if (location.hash === '#yours') history.replaceState(null, '', location.pathname + location.search); hello(); parade(); }
 })();

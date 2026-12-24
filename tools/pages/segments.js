@@ -29,6 +29,8 @@ const SYS_BIZ = { heating: ['Larchfield Heating', 'plumbing and heating firm'], 
   salon: ['Linden Rooms', 'salon'], cleaning: ['Brightwell Cleaning', 'cleaning company'], clinic: ['Fern Physio', 'physio clinic'] };
 const GROUP_SYS = { Trades: 'heating', 'Home and rounds': 'cleaning', Automotive: 'garage', Personal: 'salon', Hospitality: 'salon', Professional: 'clinic', Creative: 'heating' };
 const sysTrade = s => SYS_BIZ[s.kind] ? s.kind : s.kind === 'garden' ? 'cleaning' : (GROUP_SYS[s.group] || 'heating');
+/* trades whose demo is set up for their own kind of business. The rest are told whose it is */
+const OWN = ['plumbers', 'electricians', 'garages', 'mobile-mechanics', 'salons', 'beauty-clinics', 'cleaners', 'physios', 'stove-installers', 'heat-pump-installers'], own = s => OWN.includes(s.slug);
 const sysPart = s => L.builds.find(x => x.n === (s.builds.find(n => n >= 13) || 15));
 const SITE_FALLBACK = { Trades: [11, 12, 6], 'Home and rounds': [11, 12, 10], Automotive: [12, 11, 6], Personal: [10, 7, 8], Hospitality: [4, 3, 1], Professional: [9, 1, 2], Creative: [5, 6, 4] };
 const sitesFor = s => [...new Set([...s.builds.filter(n => n <= 12), ...(SITE_FALLBACK[s.group] || [11, 10, 9])])].slice(0, 3).map(n => L.builds.find(x => x.n === n)).filter(Boolean);
@@ -68,7 +70,7 @@ ${L.header(b, 'services', yours(s))}
     <div class="tp-copy">
       ${P.crumbs(b, cr)}
       <h1 id="h-top">${esc(s.h1)}</h1>
-      <p class="hx-sub">The website, booking and follow-up ${article(s.word)} ${esc(s.word)} needs, built by one person. The system here is live, so try it.</p>
+      <p class="hx-sub">The website, booking and follow-up ${article(s.word)} ${esc(s.word)} needs, built by one person. The system here is live${own(s) ? '' : `, set up for a made-up ${esc(bizKind)}`}, so try it.</p>
       <div class="hx-ctas"><a class="btn btn-live btn-lg" data-set href="${L.seeYours(b, yours(s))}">See one with your name on</a><a class="btn btn-glass btn-lg" href="${tryHref(s.demos[0])}">Try it as ${article(s.word)} ${esc(s.word)}</a></div>
     </div>
     ${lead ? '' : `    <figure class="tp-stage">
@@ -76,7 +78,7 @@ ${L.header(b, 'services', yours(s))}
         <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>${esc(biz)} · ${esc(part.name)}</span></span>
         <div class="tp-scr"><a class="tp-open" href="${live}" data-view="${part.slug}" data-q="t=${t}" aria-label="Open ${esc(part.name)} full screen, live"><img src="${still(b, part, t, 800)}" srcset="${still(b, part, t, 800)} 800w, ${still(b, part, t)} 1600w" sizes="(max-width: 640px) 204vw, (min-width: 1296px) 1200px, 94vw" width="1600" height="1000" alt="${esc(part.name)} in the Skales system, set up for ${esc(biz)}, a made-up ${esc(bizKind)}: ${esc(part.short)}" fetchpriority="high" decoding="async"></a></div>
       </div>
-      <figcaption class="tp-cap"><span class="tp-dot"><i></i>Live</span><span><b>${esc(part.name)}</b>, set up for ${esc(biz)}, a made-up ${esc(bizKind)}.</span><a class="tlink" href="${live}" data-view="${part.slug}" data-q="t=${t}">Full screen <span aria-hidden="true">→</span></a></figcaption>
+      <figcaption class="tp-cap"><span class="tp-dot"><i></i>Live</span><span><b>${esc(part.name)}</b>, set up for ${esc(biz)}, a made-up ${esc(bizKind)}.${own(s) ? '' : ` For ${article(s.word)} ${esc(s.word)}, the services, prices and messages would be yours.`}</span><a class="tlink" href="${live}" data-view="${part.slug}" data-q="t=${t}">Full screen <span aria-hidden="true">→</span></a></figcaption>
     </figure>`}
   </div>
   ${lead ? `${tools(b, vzFor(s), { eager: true })}<p class="fr-note">${vzFor(s).length > 1 ? 'Working examples' : 'A working example'} for made-up firms. Your customer designs the job, sees a guide price and sends it to you. <a class="lnk" href="${b}visualisers/${vzFor(s)[0].slug}/">How it works</a></p>` : ''}
