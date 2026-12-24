@@ -36,7 +36,7 @@
   if (Lead) Lead.source('sk_utm'); /* keeps ?utm_, ?want= and ?from= for the lead before the address is tidied */
   let came = ''; try { came = (sessionStorage.getItem('sk_src') || '') + ' ' + (sessionStorage.getItem('sk_utm') || ''); } catch (e){}
   const social = !!root.dataset.in || /insta|facebook|tiktok|meta|fb\b/i.test(came);
-  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].toLowerCase());
+  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].toLowerCase()).replace(/\{k\}/g, () => { const k = S.kind.trim() || 'Your work'; return k[0].toUpperCase() + k.slice(1); });
 
   /* timers belong to a scene: leaving it stops them all */
   let timers = [], voice = null; const at = (f, ms) => timers.push(setTimeout(f, still ? Math.min(ms, 60) : ms)), stop = () => { timers.forEach(clearTimeout); timers = []; if (voice){ voice.pause(); voice = null; } };
@@ -67,7 +67,7 @@
   const swap = (ph, n) => { const old = $$(':scope > img', ph), i = new Image(); i.alt = ''; i.className = 'y-new'; i.src = im(n); const id = ph.dataset.s = String(Math.random()); i.decode().catch(() => {}).then(() => { if (ph.dataset.s !== id) return; old.length ? old[old.length - 1].after(i) : ph.prepend(i); setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 820); }); };
   const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); el.parentNode.scrollTop = 1e4; if (each) each(i); }, start + i * gap));
   const head = () => `<div class="ap-h" style="--yc:${t().c}"><i data-i>${esc(first())}</i><b data-nm>${esc(biz())}</b><u>${t().kind === 'big' ? 'Get a price' : 'Book'}</u></div>`;
-  const siteUI = (img, line = true) => `<div class="ap-site">${head()}<div class="ap-ph" data-ph><img src="${im(img)}" alt="">${line ? `<p class="ap-hl">${esc(t().h)}</p>` : ''}</div></div>`;
+  const siteUI = (img, line = true) => `<div class="ap-site">${head()}<div class="ap-ph" data-ph><img src="${im(img)}" alt="">${line ? `<p class="ap-hl">${esc(say(t().h))}</p>` : ''}</div></div>`;
   const wave = `<span class="wv" aria-hidden="true">${[7, 4, 9, 5, 8, 3, 6, 9, 4, 7].map(n => `<i style="animation-delay:-${n / 9}s"></i>`).join('')}</span>`;
 
   const APP = {
@@ -84,7 +84,7 @@
       return n + 5200;
     },
     phone(sc){
-      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>Hear it answer</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('')}</div></div></div>`);
+      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>Hear it answer</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
       at(() => { $('[data-ring]').textContent = 'Answered by your AI assistant'; }, 900);
       const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 1100, 1250, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
       at(() => { $('.wv').classList.add('is-off'); $('[data-ring]').textContent = 'Call finished'; toast('phone', ...sc.note); }, 6000);
@@ -100,7 +100,7 @@
     book(sc){
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
       show('Diary', `<div class="ap-cal"><span></span>${days.map(x => `<span class="d">${x}</span>`).join('')}${[8, 9, 10, 11, 12, 13, 14, 15, 16].map((h, i) => `<span class="h" style="grid-area:${i + 2}/1">${h}:00</span><span class="l" style="grid-row:${i + 2}"></span>`).join('')}${sc.week.map(([c, s, l, w]) => `<span class="ev" style="grid-area:${s - 6}/${c + 2}/span ${l}">${esc(w)}</span>`).join('')}</div>`);
-      at(() => $('.ap-cal').insertAdjacentHTML('beforeend', `<span class="ev is-new" style="grid-area:3/5/span 2">Sarah Cole<small>${esc(sc.add)}, 9:00</small></span>`), 900);
+      at(() => $('.ap-cal').insertAdjacentHTML('beforeend', `<span class="ev is-new" style="grid-area:3/5/span 2">Sarah Cole<small>${esc(say(sc.add))}, 9:00</small></span>`), 900);
       at(() => toast('book', ...sc.note), 2600);
       return 7200;
     },
@@ -142,7 +142,7 @@
       show(biz(), siteUI(t().seq[0])); dock('site', ['site']); openFrom('site');
       const i = $('#p-biz'), kd = $('#p-kind'), er = $('.er');
       i.oninput = () => { S.name = i.value; title.textContent = biz(); $('[data-nm]').textContent = biz(); $('[data-i]').textContent = first(); };
-      if (kd) kd.oninput = () => { S.kind = kd.value; er.hidden = true; kd.removeAttribute('aria-invalid'); };
+      if (kd) kd.oninput = () => { S.kind = kd.value; $('.ap-hl').textContent = say(t().h); er.hidden = true; kd.removeAttribute('aria-invalid'); };
       if (wide.matches) setTimeout(() => (kd || i).focus({ preventScroll: true }), 60);
       $('form', tom).onsubmit = e => { e.preventDefault(); if (kd && !kd.value.trim()){ er.textContent = 'Tell me what you do first.'; er.hidden = false; kd.setAttribute('aria-invalid', 'true'); return kd.focus(); } i.blur(); keep(); track('yours_built', { trade: S.trade, named: !!S.name.trim() }); go(S.pre ? 'tour' : 'snag'); };
     },

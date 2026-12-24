@@ -33,7 +33,7 @@ const TRADES = {
     st: { want: 'Sarah wants her hair done.', pick: 'She picks what she wants.', end: 'You did the hair.' } },
   kitchen: { n: 'Kitchens', eg: 'Brackwell Kitchens', more: 1, biz: 'kitchen fitter', href: 'for/kitchen-and-bathroom-fitters/', c: '#2F3A3F', h: 'Your next kitchen, priced before we visit.', seq: ['kitchen'], o: [['Refresh', 0, 4800], ['New kitchen', 0, 12500], ['Full refit', 0, 19800]], job: 'a new kitchen', build: 1,
     st: { want: 'Sarah wants a new kitchen.', pick: 'She prices it herself, on your website.', what: '', pay: 'The deposit lands before you start.', q: 'Any questions on the kitchen? We could start on the 12th.', end: 'You fitted the kitchen.' } },
-  other: { n: 'Something else', eg: 'Brackwell Services', more: 2, biz: 'business', href: 'for/', c: '#26262B', h: 'Pick the job. Pick the day.', seq: ['other'], o: [['Small job', 0, 85], ['Half a day', 0, 180], ['Full day', 0, 320]], job: 'a job',
+  other: { n: 'Something else', eg: 'Brackwell Services', more: 2, biz: 'business', href: 'for/', c: '#26262B', h: '{k}, booked in a minute.', seq: ['other'], o: [['Starter', 0, 45], ['Standard', 0, 85], ['Full', 0, 140]], job: 'a job',
     st: { want: 'Sarah needs a job doing.', pick: 'She sees your price straight away.', end: 'You did the job.' } },
 };
 

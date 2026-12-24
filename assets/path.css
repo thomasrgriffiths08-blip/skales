@@ -5,7 +5,7 @@
    Layout comes from the width of the screen. The look (corners, buttons, type, where a notification lands) comes from the
    machine: html[data-os]. No system's logo, icons, fonts or wallpaper are used, only the shapes people are at home with.
    ============================================================ */
-.os{--f:"Geist",system-ui,sans-serif;--acc:#0071E3;--acc-h:#0A7DF0;--acc-s:rgba(0,113,227,.12);--rw:18px;--rp:26px;--rb:999px;--ri:14px;--rc:16px;--bub:18px;--me:#0A7CFF;
+.os{--f:"Geist",system-ui,sans-serif;--acc:#0071E3;--acc-h:#0064CC;--acc-s:rgba(0,113,227,.12);--rw:18px;--rp:26px;--rb:999px;--ri:14px;--rc:16px;--bub:18px;--me:#006FE0;
   --glass:rgba(252,252,255,.76);--edge:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.85);--drop:0 0 0 .5px rgba(10,12,40,.16),0 28px 80px -18px rgba(12,8,60,.5),0 8px 24px -8px rgba(12,8,60,.22);
   --go:var(--spring);--t:.62s;
   position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:max(600px,100svh);padding:52px 0 14px;overflow:clip;font-family:var(--f);color:#0B0B10}
@@ -35,7 +35,7 @@
 .act .b-go{flex:1}
 .b-go,.b-2,.b-r{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;min-width:0;padding:0 16px;border:0;border-radius:var(--rb);font-weight:600;font-size:1.0313rem;letter-spacing:-.012em;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background-color .2s;-webkit-tap-highlight-color:transparent}
 .b-go{background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px -8px var(--acc)}
-.b-go kbd{font:inherit;font-size:.75rem;font-weight:500;opacity:.8}
+.b-go kbd{font:inherit;font-size:.75rem;font-weight:500}
 .b-2,.b-r{background:rgba(60,60,80,.13);color:#0B0B10}
 .b-r{width:50px;flex:none;padding:0}
 .b-r svg,.b-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -53,7 +53,7 @@
 .tom form>.when:first-child{margin:0 0 6px}
 .tom form{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:14px}
 .er{margin-top:10px;font-size:.9375rem;font-weight:500;color:#A81D14}
-.sm{margin-top:12px;font-size:.8125rem;line-height:1.45;color:rgba(11,11,16,.7)}
+.sm{margin-top:12px;font-size:.8125rem;line-height:1.45;color:rgba(11,11,16,.78)}
 .when{margin-top:16px;border:0;padding:0;min-width:0}
 .when legend{padding:0;font-size:.9063rem;color:rgba(11,11,16,.74)}
 .when div{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
@@ -229,7 +229,7 @@ html[data-os=mac] .os,html[data-os=ios] .os,html[data-os=ipad] .os{--f:-apple-sy
 html[data-os=ios] .os,html[data-os=ipad] .os{--rw:24px;--rp:30px}
 html[data-os=ios] .ctl,html[data-os=android] .ctl,html[data-os=ios] .win-bar b+*,.os[data-step=trade] .no-ctl{display:none}
 
-html[data-os=win] .os{--f:"Segoe UI Variable Text","Segoe UI","Geist",sans-serif;--acc:#0067C0;--acc-h:#1975C5;--acc-s:rgba(0,103,192,.12);--rw:8px;--rp:8px;--rb:4px;--ri:4px;--rc:6px;--bub:8px;--me:#0067C0;--on:#0067C0;
+html[data-os=win] .os{--f:"Segoe UI Variable Text","Segoe UI","Geist",sans-serif;--acc:#0067C0;--acc-h:#00569F;--acc-s:rgba(0,103,192,.12);--rw:8px;--rp:8px;--rb:4px;--ri:4px;--rc:6px;--bub:8px;--me:#0067C0;--on:#0067C0;
   --glass:rgba(243,243,248,.84);--edge:inset 0 0 0 1px rgba(255,255,255,.4);--drop:0 0 0 1px rgba(20,20,40,.17),0 32px 64px -16px rgba(0,0,0,.42),0 2px 21px rgba(0,0,0,.16);--go:cubic-bezier(0,0,0,1);--t:.28s;padding-top:18px}
 html[data-os=win] .tom h1,html[data-os=win] .tom h2{font-family:"Segoe UI Variable Display","Segoe UI","Geist",sans-serif;font-weight:600;letter-spacing:-.024em}
 html[data-os=win] .win-bar{justify-content:flex-start;height:40px;padding:0 150px 0 16px;background:#F3F3F7;box-shadow:none}
@@ -250,7 +250,7 @@ html[data-os=win] .sw2::after{top:5px;left:5px;width:12px;height:12px;background
 html[data-os=win] .sy input:checked~.sw2{box-shadow:none}
 html[data-os=win] .sy input:checked~.sw2::after{background:#fff;transform:translateX(22px)}
 
-html[data-os=android] .os{--f:"Google Sans Text","Google Sans",Roboto,"Geist",sans-serif;--acc:#5B45C9;--acc-h:#6A53DC;--acc-s:rgba(91,69,201,.14);--rw:28px;--rp:28px;--ri:16px;--rc:20px;--bub:20px;--me:#5B45C9;--on:#5B45C9;
+html[data-os=android] .os{--f:"Google Sans Text","Google Sans",Roboto,"Geist",sans-serif;--acc:#5B45C9;--acc-h:#4E39B5;--acc-s:rgba(91,69,201,.14);--rw:28px;--rp:28px;--ri:16px;--rc:20px;--bub:20px;--me:#5B45C9;--on:#5B45C9;
   --glass:rgba(248,244,255,.95);--edge:0 0 #0000;--drop:0 1px 3px rgba(20,10,60,.24),0 14px 34px -14px rgba(20,10,60,.4);--go:cubic-bezier(.2,0,0,1);--t:.4s}
 html[data-os=android] .tom{-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-os=android] .tom h1,html[data-os=android] .tom h2{font-weight:500;letter-spacing:-.022em}
@@ -384,6 +384,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 /* moving on: words change in place, the window opens out of its icon (path.js) */
 .tom-b.is-new>*{animation:w-in .5s var(--ease) both}
 .tom-b.is-new>*:nth-child(2){animation-delay:.05s}.tom-b.is-new>*:nth-child(3){animation-delay:.1s}.tom-b.is-new>*:nth-child(4){animation-delay:.14s}
+.tom-b.is-new>.act,.tom-b.is-new>.sg{animation:none}
 @keyframes w-in{from{opacity:0;transform:translateY(10px)}}
 /* once the path has begun the rest of the page steps aside */
 .is-path .sheet,.is-path .site-foot{display:none}
