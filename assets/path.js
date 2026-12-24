@@ -9,7 +9,9 @@
    Links in: ?t=drive starts at the name; ?t=other&k=Dog grooming fills in the trade; ?w=phone says which part they came for;
    ?n=Smith Drives puts the name on, so a link can be sent to one business and open as theirs.
    Someone from Instagram, Facebook or TikTok gets their own first line and one more question: is it your business?
-   The dock works too: on the first screens an icon says which part they came for, in the tour it jumps to that part. */
+   The dock works too: on the first screens an icon says which part they came for, in the tour it jumps to that part.
+   On a Mac, an iPhone or an iPad the switches and the picker are real Glisse controls (assets/controls.js, made from tools/controls/).
+   They load once a trade is picked; until then, and everywhere else, the plain ones in path.css do the same job. */
 (function(){
   const d = document, root = d.documentElement, src = d.getElementById('path-data'), os = d.getElementById('os'); if (!src || !os) return;
   const D = JSON.parse(src.textContent), T = D.T, APPS = D.APPS, SITE = window.SITE || {}, Lead = window.Lead, base = SITE.base || '';
@@ -40,6 +42,12 @@
   const social = !!root.dataset.in || /insta|facebook|tiktok|meta|fb\b/i.test(came);
   const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].toLowerCase()).replace(/\{k\}/g, () => { const k = S.kind.trim() || 'Your work'; return k[0].toUpperCase() + k.slice(1); });
 
+  /* the real glass controls, for Apple machines */
+  let redraw = null, ctl = null; const controls = () => { if (ctl || !D.CTL || !/^(mac|ios|ipad)$/.test(look)) return; ctl = d.createElement('script'); ctl.src = base + 'assets/' + D.CTL; ctl.onload = () => redraw && redraw(); d.body.append(ctl); };
+  const glass = (el, kind, props) => { if (!window.SkControls) return false; el.classList.add('is-gl'); window.SkControls.draw(el, kind, props); return true; };
+  /* a price counts to its new figure */
+  const roll = (el, to) => { const a = +(el.textContent.replace(/\D/g, '')) || to, t0 = performance.now(), id = el.dataset.r = String(t0); if (still || a === to){ el.textContent = gbp(to); return; } const f = n => { if (el.dataset.r !== id) return; const p = Math.min(1, (n - t0) / 420), e = 1 - Math.pow(1 - p, 3); el.textContent = gbp(a + (to - a) * e); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
   /* timers belong to a scene: leaving it stops them all */
   let timers = [], voice = null; const at = (f, ms) => timers.push(setTimeout(f, still ? Math.min(ms, 60) : ms)), stop = () => { timers.forEach(clearTimeout); timers = []; if (voice){ voice.pause(); voice = null; } };
 
@@ -63,7 +71,23 @@
     if (look === 'win') win.animate([{ opacity: 0, transform: `translate(${x * .12}px,${y * .12}px) scale(.9)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0,0,0,1)' });
     else win.animate([{ opacity: 0, transform: `translate(${x}px,${y}px) scale(.06)`, borderRadius: '60px' }, { opacity: 1, offset: .3 }, { opacity: 1, transform: 'none' }], { duration: look === 'android' ? 420 : 560, easing: look === 'android' ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.16,1.1,.3,1)' });
   };
+  /* the next screen puts the window back where it was */
+  const moved = { x: 0, y: 0 }, home = () => { if (!moved.x && !moved.y) return; moved.x = moved.y = 0; win.style.transition = 'translate .5s cubic-bezier(.2,1.1,.3,1)'; win.style.translate = '0px 0px'; };
+  /* the photo they tapped grows until it is their website */
+  let tapped = null;
+  const grow = was => {
+    const f = tapped, to = $('[data-ph]'); tapped = null; if (still || !f || !to || !win.animate) return openFrom('site');
+    const b = to.getBoundingClientRect(), g = new Image(), px = n => n + 'px'; g.alt = ''; g.src = f.src; g.className = 'gw'; d.body.append(g);
+    if (wide.matches){ const o = d.createElement('div'); o.className = 'ghost'; o.style.top = px(pane.offsetTop); o.innerHTML = was; win.append(o); o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 420, delay: 60, easing: 'ease-out', fill: 'both' }).onfinish = () => o.remove(); }
+    else win.animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], { duration: 560 });
+    const box = (r, c) => ({ left: px(r.left), top: px(r.top), width: px(r.width), height: px(r.height), borderRadius: c });
+    g.animate([Object.assign(box(f.r, f.c), { opacity: 1 }), Object.assign(box(b, '0 0 18px 18px'), { opacity: 1 })], { duration: 560, easing: 'cubic-bezier(.22,1,.3,1)', fill: 'both' });
+    g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: 430, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => g.remove();
+  };
   const dock = (k, on) => $$('.dock li').forEach(li => { const a = li.dataset.app, x = APPS.find(y => y.k === a); const nm = T[S.trade] ? label(x) : x.n, bt = $('.dk', li); $('span', li).textContent = nm; if (bt) bt.setAttribute('aria-label', nm); li.classList.toggle('is-on', on ? on.includes(a) : false); li.classList.toggle('is-now', a === k); });
+
+  /* the first time the page opens, the five parts come on one after the other. Coming back to it, they are on already */
+  const parade = () => { const all = APPS.map(a => a.k); if (still || os.classList.contains('is-ran')) return dock('', all); ['phone', 'book', 'chase', 'review', 'site'].forEach((k, i, l) => at(() => dock(k, l.slice(0, i + 1)), 900 + i * 520)); at(() => { dock('', all); os.classList.add('is-ran'); }, 4400); };
 
   /* ---------- the apps ---------- */
   const swap = (ph, n) => { const old = $$(':scope > img', ph), i = new Image(); i.alt = ''; i.className = 'y-new'; i.src = im(n); const id = ph.dataset.s = String(Math.random()); i.decode().catch(() => {}).then(() => { if (ph.dataset.s !== id) return; old.length ? old[old.length - 1].after(i) : ph.prepend(i); setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 820); }); };
@@ -78,9 +102,11 @@
       if (pics) x.seq.forEach((s, i) => { if (!i) return; at(() => { let g = $('.ap-tag', ph); if (g) g.remove(); if (x.say) ph.insertAdjacentHTML('beforeend', `<span class="ap-tag">${x.say[i]}</span>`); swap(ph, i === x.seq.length - 1 ? done() : s); }, n); n += x.seq.length > 2 ? 950 : 500; });
       at(() => {
         const g = $('.ap-tag', ph); if (g) g.remove();
-        ph.insertAdjacentHTML('beforeend', `<div class="ap-pick"><span class="pr"><small>Sample price</small><b data-pr>${gbp(choice()[2])}</b></span><span class="ap-o">${x.o.map((o, i) => `<button type="button" data-o="${i}" aria-pressed="${i === S.opt}">${o[0]}</button>`).join('')}</span></div>`);
-        const press = (i, sim) => { S.opt = i; keep(); $$('[data-o]', ph).forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.classList.toggle('is-tap', !!sim && j === i); }); if (x.o[i][1]) swap(ph, x.o[i][1]); $('[data-pr]', ph).textContent = gbp(x.o[i][2]); };
-        $$('[data-o]', ph).forEach((b, i) => b.onclick = () => { hold(); stop(); press(i); at(() => toast('site', ...sc.note.map(say)), 900); });
+        ph.insertAdjacentHTML('beforeend', `<div class="ap-pick"><span class="pr"><small>Sample price</small><b data-pr>${gbp(choice()[2])}</b></span><span class="ap-o" data-pick>${x.o.map((o, i) => `<button type="button" data-o="${i}" aria-pressed="${i === S.opt}">${o[0]}</button>`).join('')}</span></div>`);
+        const pk = $('[data-pick]', ph), user = i => { hold(); stop(); press(i); at(() => toast('site', ...sc.note.map(say)), 900); };
+        const face = () => glass(pk, 'SegmentedControl', { 'aria-label': 'What she picks', size: 'lg', value: String(S.opt), items: x.o.map((o, i) => ({ value: String(i), label: o[0] })), onValueChange: v => user(+v) });
+        const press = (i, sim) => { S.opt = i; keep(); $$('[data-o]', ph).forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.classList.toggle('is-tap', !!sim && j === i); }); face(); if (x.o[i][1]) swap(ph, x.o[i][1]); roll($('[data-pr]', ph), x.o[i][2]); };
+        $$('[data-o]', ph).forEach((b, i) => b.onclick = () => user(i)); redraw = face; face();
         at(() => press((S.opt + 1) % x.o.length, 1), 1300); at(() => toast('site', ...sc.note.map(say)), 2900);
       }, n + 250);
       return n + 5200;
@@ -124,7 +150,7 @@
   };
 
   /* ---------- the steps ---------- */
-  let step = 'trade', born = 0, sent = '', held = false, booked = null; const FIRST = { tom: tom.innerHTML, win: pane.innerHTML, title: title.textContent };
+  let step = 'trade', flip = null, born = 0, sent = '', held = false, booked = null; const FIRST = { tom: tom.innerHTML, win: pane.innerHTML, title: title.textContent };
   const N = { trade: 1, name: 2, snag: 3, tour: 4, plan: 5 };
   const go = (s, o) => { history.pushState({ p: s }, '', s === 'trade' ? location.pathname : '#yours'); render(s, o); };
   const hold = () => { held = true; tom.classList.add('is-held'); const b = $('[data-hold]', tom); if (b){ b.innerHTML = PLAY; b.setAttribute('aria-label', 'Play'); } };
@@ -138,19 +164,19 @@
   };
   const theCall = () => {
     const row = (p, h, x) => `<p><i>${ic(p)}</i><b>${h}</b><span>${x}</span></p>`;
-    show('Your call', `<div class="cl">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on. Nothing starts until you say yes.')}</div>`);
+    if (!$('.cl', pane)) show('Your call', `<div class="cl"><img src="${im(dusk())}" alt=""><div class="cl-c">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on. Nothing starts until you say yes.')}</div></div>`);
     dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k)));
   };
 
   const V = {
-    trade(){ talk(FIRST.tom); show(FIRST.title, FIRST.win); dock(); hello(); },
+    trade(){ talk(FIRST.tom); show(FIRST.title, FIRST.win); os.classList.add('is-ran'); parade(); hello(); },
 
     name(){
       const o = S.trade === 'other';
       talk(`<h2 tabindex="-1">${o ? 'Tell me about it.' : 'What’s it called?'}</h2><p class="tom-p">I’ll put the name on everything you’re about to see. It stays on your screen. Nothing gets sent.</p>
         <form novalidate>${o ? `<input class="fl" id="p-kind" maxlength="40" autocomplete="off" aria-label="What you do" placeholder="What you do, like dog grooming" value="${esc(S.kind)}">` : ''}<input class="fl" id="p-biz" maxlength="32" autocomplete="organization" autocapitalize="words" enterkeyhint="go" aria-label="Business name" placeholder="Business name" value="${esc(S.name)}"><p class="er" role="alert" hidden></p>
         <div class="act">${backBtn}${btn('Carry on')}</div></form>`);
-      show(biz(), siteUI(t().seq[0])); dock('site', ['site']); openFrom('site');
+      const was = pane.innerHTML; show(biz(), siteUI(done())); dock('site', ['site']); os.classList.add('is-ran'); grow(was);
       const i = $('#p-biz'), kd = $('#p-kind'), er = $('.er');
       i.oninput = () => { S.name = i.value; title.textContent = biz(); $('[data-nm]').textContent = biz(); $('[data-i]').textContent = first(); };
       if (kd) kd.oninput = () => { S.kind = kd.value; $('.ap-hl').textContent = say(t().h); er.hidden = true; kd.removeAttribute('aria-invalid'); };
@@ -161,7 +187,7 @@
     snag(){
       const v = t().kind === 'visit';
       talk(`<h2 tabindex="-1">What’s costing you the most work?</h2><div class="sn">${D.SNAGS.map(s => `<button type="button" data-s="${s.k}">${s.k === 'all' ? `<span class="sn-all">${LOT}</span>` : appIcon(s.k)}${esc(v && s.v || s.h)}</button>`).join('')}</div>`);
-      if (!$('.ap-site')) show(biz(), siteUI(t().seq[0])); dock('', ['site']);
+      if (!$('.ap-site')) show(biz(), siteUI(done())); dock('', ['site']);
       $$('[data-s]', tom).forEach(b => b.onclick = () => { S.snag = b.dataset.s; S.at = 0; keep(); track('path_snag', { snag: S.snag, trade: S.trade }); go('tour'); });
     },
 
@@ -182,11 +208,26 @@
 
     plan(){
       const live = D.LIVE[S.trade], n = root.dataset.real === 'win' ? 'Windows PC' : { ios: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android phone' }[root.dataset.real] || 'computer';
-      talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p">Switch off anything you don’t want. What’s left is one flat price. We agree it on a call before anything starts, and it’s all in your name.</p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
+      const v = t().kind === 'visit', sc = t().sc, it = sc.chase.item || choice(), money = s => s.replace('{dep}', gbp(it[2] * (sc.chase.dep || 0))).replace('{price}', gbp(it[2]));
+      talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p"><span class="is-l">Switch off anything you don’t want. What’s left is one flat price. We agree it on a call before anything starts, and it’s all in your name.</span><span class="is-s">Switch off what you don’t want. What’s left is one flat price, agreed on a call before anything starts.</span></p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
         <div class="act">${backBtn}${btn('<span>Get my price on a call</span>', 'type="button" data-next')}</div>`);
-      show('Setup for ' + biz(), `<div class="sy">${order().map((a, i) => `<label style="animation-delay:${i * .06}s"><input type="checkbox" data-a="${a.k}"${S.off.includes(a.k) ? '' : ' checked'}>${appIcon(a.k)}<span class="sy-t"><b>${label(a)}</b><span>${t().kind === 'visit' && a.k === 'chase' ? 'Brings people back when they’re due' : a.d}</span></span><span class="sw2"></span></label>`).join('')}</div>`);
-      const light = () => { const none = S.off.length === APPS.length, b = $('[data-next]'); dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k))); b.disabled = none; $('span', b).textContent = none ? 'Switch one on first' : 'Get my price on a call'; }; light();
-      $$('[data-a]').forEach(c => c.onchange = () => { S.off = $$('[data-a]').filter(x => !x.checked).map(x => x.dataset.a); keep(); light(); });
+      /* their business on one wall, each part doing what it just did in the tour. Switched off, it says what lands back on them */
+      const IN = {
+        site: `<img src="${im(dusk())}" alt="">`,
+        phone: `<p class="bb">${esc(say('Hi, you’re through to {n}.'))}</p><p class="bb is-me">${esc(say(sc.phone.say[1].replace('me:', '')))}</p>`,
+        book: `<div class="wg-wk">${sc.book.week.map(([c, h, l]) => `<i style="grid-area:${h - 7}/${c + 1}/span ${l}"></i>`).join('')}<i class="is-n" style="grid-area:2/4/span 2"></i></div><p class="wg-l"><b>Sarah Cole</b>, Thursday at 9:00</p>`,
+        chase: sc.chase.dep ? `<p class="wg-n">${money('{dep}')}</p><p class="st is-ok">${TICK}Deposit paid</p>` : v ? `<p class="wg-n">Saturday, 10:00</p><p class="st is-ok">${TICK}Rebooked</p>` : `<p class="wg-n">${money('{price}')}</p><p class="st is-ok">${TICK}Accepted</p>`,
+        review: `<p class="wg-q">${esc(sc.review.quote)}</p><p class="wg-l">Sarah Cole, sample review</p>`,
+      };
+      show('Setup for ' + biz(), `<div class="wl">${APPS.map((a, i) => `<div class="wg is-${a.k}" data-w="${a.k}" style="animation-delay:${.05 + i * .07}s">${a.k === 'site' ? IN.site : ''}<div class="wg-t">${appIcon(a.k)}<span class="wg-s" data-sw><input type="checkbox" role="switch" data-a="${a.k}" aria-label="${label(a)}" aria-describedby="wd-${a.k}"><span class="sw2"></span></span></div><div class="wg-w"><b>${label(a)}</b><span id="wd-${a.k}" data-d></span></div>${a.k === 'site' ? '' : `<div class="wg-i" aria-hidden="true">${IN[a.k]}</div>`}</div>`).join('')}</div>`);
+      const set = (k, on) => { S.off = APPS.map(a => a.k).filter(x => x === k ? !on : S.off.includes(x)); keep(); paint(); };
+      const paint = () => {
+        APPS.forEach(a => { const off = S.off.includes(a.k), w = $(`[data-w="${a.k}"]`), sw = $('[data-sw]', w); w.classList.toggle('is-off', off); $('[data-d]', w).textContent = off ? v && a.offv || a.off : v && a.dv || a.d;
+          if (!glass(sw, 'Switch', { 'aria-label': label(a), 'aria-describedby': 'wd-' + a.k, checked: !off, onCheckedChange: on => set(a.k, on) })) $('input', sw).checked = !off; });
+        const none = S.off.length === APPS.length, b = $('[data-next]'); dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k))); b.disabled = none; $('span', b).textContent = none ? 'Switch one on first' : 'Get my price on a call';
+      };
+      flip = k => set(k, S.off.includes(k)); redraw = paint; paint();
+      $$('[data-w]').forEach(w => { w.onclick = e => { if (!e.target.closest('[data-sw]')) flip(w.dataset.w); }; const c = $('input', w); if (c) c.onchange = () => set(w.dataset.w, c.checked); });
       $('[data-next]').onclick = () => go(social ? 'role' : 'when');
     },
 
@@ -232,7 +273,7 @@
   const can = s => s === 'trade' || (T[S.trade] && (s === 'name' || (S.trade !== 'other' || S.kind.trim()) && (s !== 'time' || (Lead && Lead.named(S.me) && Lead.named(S.name) && Lead.tel(S.tel).ok))));
   function render(s, o = {}){
     if (!V[s] || !can(s)) s = T[S.trade] ? 'name' : 'trade';
-    stop(); $('[data-toasts]').innerHTML = ''; booked = null; const was = step; step = s; os.dataset.step = s; os.classList.remove('is-all'); root.classList.toggle('is-path', s !== 'trade');
+    stop(); $('[data-toasts]').innerHTML = ''; booked = redraw = flip = null; const was = step; if (was !== s) home(); if (s !== 'trade') controls(); step = s; os.dataset.step = s; os.classList.remove('is-all'); root.classList.toggle('is-path', s !== 'trade');
     tom.classList.remove('is-held'); count.textContent = N[s] ? `Step ${N[s]} of 5` : s === 'time' ? 'Last step' : s === 'room' ? '' : 'Nearly there'; $$('.dk').forEach(b => b.disabled = !N[s]); if (!born && s !== 'trade') born = Date.now();
     V[s](o); if (!o.quiet){ flow(.75); if (was !== s || o.top) scrollTo(0, 0); }
     const b = $('[data-back]', tom); if (b) b.onclick = () => { if (s === 'tour' && S.at > 0){ stop(); S.at--; keep(); return render('tour', { quiet: 1, held: true }); } if (s === 'plan'){ S.at = 0; } history.length > 1 && history.state && history.state.p ? history.back() : render('trade'); };
@@ -250,9 +291,14 @@
   }
 
   /* ---------- wiring ---------- */
+  /* a window moves by its bar, as it does on their own machine */
+  const bar = $('.win-bar'); let grip = null;
+  bar.addEventListener('pointerdown', e => { if (!wide.matches || e.button || e.pointerType === 'touch') return; grip = { x: e.clientX - moved.x, y: e.clientY - moved.y, b: win.getBoundingClientRect() }; grip.b = { l: grip.b.left - moved.x, t: grip.b.top - moved.y, w: grip.b.width }; bar.setPointerCapture(e.pointerId); win.style.transition = 'none'; });
+  bar.addEventListener('pointermove', e => { if (!grip) return; const g = grip; moved.x = Math.max(120 - g.b.l - g.b.w, Math.min(innerWidth - 120 - g.b.l, e.clientX - g.x)); moved.y = Math.max(-g.b.t, Math.min(innerHeight - 110 - g.b.t, e.clientY - g.y)); win.style.translate = `${moved.x}px ${moved.y}px`; });
+  ['pointerup', 'pointercancel'].forEach(n => bar.addEventListener(n, () => { grip = null; }));
   $$('.dock li').forEach(li => { const b = d.createElement('button'), k = li.dataset.app; b.type = 'button'; b.className = 'dk'; b.setAttribute('aria-label', $('span', li).textContent); li.append(b); b.onclick = () => {
     if (step === 'tour'){ S.at = order().findIndex(a => a.k === k); keep(); return render('tour', { quiet: 1, held: held && !still }); }
-    if (step === 'plan') return $(`[data-a="${k}"]`).click();
+    if (step === 'plan') return flip && flip(k);
     if (step === 'snag') return $(`[data-s="${k}"]`, tom).click();
     S.pre = S.snag = k; S.at = 0; keep(); dock(k, step === 'name' ? ['site', k] : [k]); track('path_part', { part: k });
     const p = $('[data-hello]'); if (step === 'trade' && p) p.textContent = `${APPS.find(a => a.k === k).n} first, then. What do you do?`;
@@ -260,6 +306,7 @@
   os.addEventListener('click', e => {
     if (e.target.closest('[data-all]')){ os.classList.add('is-all'); return; }
     const a = e.target.closest('a[data-trade]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const p = $('.tl-a', a) || $('img', a); tapped = { src: p.currentSrc || p.src, r: a.getBoundingClientRect(), c: getComputedStyle(a).borderRadius };
     e.preventDefault(); pick(a.dataset.trade); go('name');
   });
   d.addEventListener('click', e => { if (e.target.closest('[data-up]')){ scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); $('h1,h2', tom).focus({ preventScroll: true }); } });
@@ -274,5 +321,5 @@
   else if (T[k]){
     const nm = (q.get('n') || '').trim().slice(0, 32); if (k === 'other' && q.get('k')) S.kind = q.get('k').slice(0, 40);
     ['t', 'k', 'w', 'n', 'want', 'from'].forEach(n => q.delete(n)); const r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '')); hello(); pick(k); if (nm) S.name = nm; keep(); go(nm && (k !== 'other' || S.kind) ? (S.pre ? 'tour' : 'snag') : 'name');
-  } else { if (location.hash === '#yours') history.replaceState(null, '', location.pathname + location.search); hello(); }
+  } else { if (location.hash === '#yours') history.replaceState(null, '', location.pathname + location.search); hello(); parade(); }
 })();

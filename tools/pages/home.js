@@ -25,7 +25,10 @@ const icon = k => `<i class="app is-${k}"><svg viewBox="0 0 24 24" aria-hidden="
 
 /* ---------- the first screen ---------- */
 const FIRST = ['drive', 'pool', 'garden', 'ext', 'heat', 'air', 'roof'];
-const tile = (b, k, i) => `<a class="tl${FIRST.includes(k) ? '' : ' is-rest'}${k === 'other' ? ' is-other' : ''}" href="${b}${T[k].href}" data-trade="${k}"><img src="${b}assets/yours/t-${k}.webp" width="560" height="380" alt=""${i < 6 ? ' fetchpriority="high"' : ''} decoding="async"><span>${k === 'other' ? 'Something else' : T[k].n}</span></a>`;
+/* these four get finished in front of you: the photo from before is underneath and the new one is laid over it (t-<trade>-0.webp) */
+const DONE = ['drive', 'pool', 'garden', 'ext'];
+const thumb = (b, n, i, cls = '') => `<img${cls} src="${b}assets/yours/t-${n}.webp" width="560" height="380" alt=""${i < 6 ? ' fetchpriority="high"' : ''} decoding="async">`;
+const tile = (b, k, i) => `<a class="tl${FIRST.includes(k) ? '' : ' is-rest'}${k === 'other' ? ' is-other' : ''}${DONE.includes(k) ? ' is-do' : ''}" href="${b}${T[k].href}" data-trade="${k}">${DONE.includes(k) ? thumb(b, k + '-0', i) + thumb(b, k, i, ' class="tl-a"') : thumb(b, k, i)}<span>${k === 'other' ? 'Something else' : T[k].n}</span></a>`;
 const first = b => `<section class="os" id="os" data-step="trade" aria-label="See your business set up">
   <div class="os-wall" aria-hidden="true"><canvas></canvas></div>
   <div class="os-in">
@@ -87,7 +90,7 @@ const slim = Object.fromEntries(SHOW.map(r => [r.key, { seq: T[r.key].seq, o: T[
 
 /* what the guided path needs on the page: / and /ig/ both carry it */
 const live = Object.fromEntries(RECENT.filter(x => ['ferncroft', 'tarnwell-pools', 'wrenlow', 'wrenfield', 'ostro-air'].includes(x.slug)).map(x => [x.slug, x.name]));
-const pathData = () => data({ T: P.forPage(), APPS: P.APPS, SNAGS: P.SNAGS, HELLO: P.HELLO, LIVE: { drive: 'ferncroft', pool: 'tarnwell-pools', garden: 'wrenlow', ext: 'wrenfield', air: 'ostro-air' }, NAMES: live, ROOM: require('./start.js').BUILD_ROOM }, 'path-data');
+const pathData = () => data({ T: P.forPage(), APPS: P.APPS, SNAGS: P.SNAGS, HELLO: P.HELLO, LIVE: { drive: 'ferncroft', pool: 'tarnwell-pools', garden: 'wrenlow', ext: 'wrenfield', air: 'ostro-air' }, NAMES: live, CTL: L.ver('controls.js'), ROOM: require('./start.js').BUILD_ROOM }, 'path-data');
 
 module.exports = { ba, photo, data, icon, T, first, pathData, pages: [{
   url: '/', og: 'home', priority: 1.0, changefreq: 'weekly',

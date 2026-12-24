@@ -74,7 +74,7 @@
 @keyframes sg{to{transform:none}}
 
 /* ---------- the window ---------- */
-.win{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:var(--rw);background:#fff;box-shadow:var(--drop);overflow:hidden;will-change:transform}
+.win{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:var(--rw);background:#fff;box-shadow:var(--drop);overflow:hidden;will-change:transform}
 .win-bar{position:relative;display:flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 84px;background:#F4F4F6;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08);font-size:.875rem}
 .win-bar b{font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl{position:absolute;left:18px;display:flex;gap:8px}
@@ -90,6 +90,16 @@
 .tl::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,20,.78))}
 .tl span{position:absolute;z-index:1;left:12px;right:10px;bottom:10px;font-weight:600;font-size:.9688rem;letter-spacing:-.014em;line-height:1.15}
 .tl.is-tog{display:none}
+/* four of them get finished while you look: once, one after the other, all done inside five seconds */
+.tl-a{animation:fin 1.25s cubic-bezier(.6,0,.2,1) both}
+.tl.is-do::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px 1px rgba(255,255,255,.75);opacity:0;animation:fin-l 1.25s cubic-bezier(.6,0,.2,1) both}
+.tl:nth-child(1) .tl-a,.tl:nth-child(1).is-do::before{animation-delay:.9s}.tl:nth-child(2) .tl-a,.tl:nth-child(2).is-do::before{animation-delay:1.55s}.tl:nth-child(3) .tl-a,.tl:nth-child(3).is-do::before{animation-delay:2.2s}.tl:nth-child(4) .tl-a,.tl:nth-child(4).is-do::before{animation-delay:2.85s}
+.is-ran .tl .tl-a,.is-ran .tl.is-do::before,.ghost .tl .tl-a,.ghost .tl.is-do::before{animation:none}
+@keyframes fin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fin-l{0%{left:0;opacity:0}8%,90%{opacity:1}100%{left:100%;opacity:0}}
+/* the one you press grows into your website */
+.gw{position:fixed;z-index:70;object-fit:cover;pointer-events:none;box-shadow:0 24px 70px -20px rgba(12,8,60,.55)}
+.ghost{position:absolute;z-index:3;inset:46px 0 0;background:#fff;pointer-events:none}
 .tl:active{transform:scale(.97)}
 @media (hover:hover){.tl:hover img{transform:scale(1.07)}}
 
@@ -135,9 +145,13 @@
 .ap-pick .pr small{font-size:.75rem;color:rgba(11,11,16,.7)}
 .ap-pick .pr b{font-size:1.25rem;letter-spacing:-.03em}
 .ap-o{display:flex;gap:6px;margin-left:auto;min-width:0}
-.ap-o button{min-height:44px;padding:0 15px;border:0;border-radius:var(--rb);background:rgba(60,60,80,.13);font-size:.9375rem;font-weight:550;letter-spacing:-.01em;color:inherit;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
-.ap-o button[aria-pressed=true]{background:#14141C;color:#fff}
-.ap-o button.is-tap{animation:tap .5s ease}
+/* the glass one floats on the photo by itself, never inside another pane of glass */
+.ap-o.is-gl{display:block}.ap-o.is-gl>.lg-segmented{--lg-foreground:#0B0B10;--lg-field-glass:rgba(250,250,254,.8);--lg-tab-width:104px;--lg-tab-height:44px}.ap-o.is-gl :is(.lg-tab,.lg-tab-copy){font-size:15px}
+.ap-pick:has(.is-gl){padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.ap-pick:has(.is-gl) .pr{padding:5px 18px 6px;border-radius:24px;background:rgba(252,252,255,.84);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--edge),0 10px 30px -12px rgba(0,0,0,.4)}
+.ap-o:not(.is-gl) button{min-height:44px;padding:0 15px;border:0;border-radius:var(--rb);background:rgba(60,60,80,.13);font-size:.9375rem;font-weight:550;letter-spacing:-.01em;color:inherit;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.ap-o:not(.is-gl) button[aria-pressed=true]{background:#14141C;color:#fff}
+.ap-o:not(.is-gl) button.is-tap{animation:tap .5s ease}
 @keyframes tap{40%{transform:scale(.92);box-shadow:0 0 0 9px rgba(20,20,28,.16)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
 
@@ -189,28 +203,53 @@
 /* reviews */
 .rv{font-size:1.125rem;font-weight:600;letter-spacing:-.022em;line-height:1.25}
 
-/* the whole setup, with switches */
-.sy{position:absolute;inset:0;display:grid;align-content:center;gap:0;padding:clamp(10px,2.4cqw,30px)}
-.sy label{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:15px;padding:clamp(8px,1.9cqh,15px) 6px;border-top:1px solid rgba(20,20,50,.09);cursor:pointer;animation:up .5s var(--go) both}
-.sy label:first-child{border-top:0}
-.sy .app{--z:46px;transition:filter .3s,opacity .3s}
-.sy-t{flex:1;min-width:0;line-height:1.3}
-.sy-t b{font-size:1.0938rem;letter-spacing:-.02em}
-.sy-t span{display:block;font-size:.9375rem;color:rgba(11,11,16,.68)}
-.sy input{position:absolute;opacity:0;width:1px;height:1px}
-.sw2{position:relative;flex:none;width:52px;height:31px;border-radius:16px;background:#D5D6DE;transition:background-color .25s}
+/* the whole setup: their business on one wall, a switch on every part */
+.wl{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:12px;padding:12px;background:#ECEDF2}
+.wg{position:relative;grid-column:span 2;display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px;border-radius:calc(var(--rw) - 2px);background:#fff;overflow:hidden;cursor:pointer;animation:wg .6s var(--go) both;-webkit-tap-highlight-color:transparent}
+.wg.is-site{grid-column:span 4;color:#fff;background:#1a1a22}
+.wg.is-site>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s,opacity .5s}
+.wg.is-site::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,8,20,.8))}
+.wg-t{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.wg .app{--z:44px;transition:filter .3s,opacity .3s}
+.wg-w{position:relative;z-index:1;margin-top:11px;line-height:1.32}
+.is-site .wg-w{margin-top:auto}
+.wg-w b{display:block;font-size:1.0938rem;letter-spacing:-.022em}
+.wg-w span{display:block;margin-top:1px;font-size:.9063rem;color:rgba(11,11,16,.7);text-wrap:pretty}
+.is-site .wg-w b{font-size:1.25rem}.is-site .wg-w span{font-size:1rem;color:#fff}
+.wg-i{display:grid;align-content:end;gap:6px;flex:1;min-height:0;margin-top:10px;overflow:hidden;transition:opacity .3s,filter .3s}
+.wg-i p{margin:0}.wg-i .bb{animation:none;font-size:.875rem;padding:7px 12px;max-width:94%}.wg-i .bb:not(.is-me){justify-self:start}.wg-i .bb.is-me{justify-self:end}
+.wg-wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:2px 4px;height:clamp(44px,13cqh,84px)}.wg-wk i{border-radius:4px;background:#E3E6F4}.wg-wk .is-n{background:#D22A62}
+.wg-l{font-size:.8438rem;line-height:1.3;color:rgba(11,11,16,.7)}.wg-l b{color:#0B0B10}
+.wg-n{font-size:1.875rem;font-weight:680;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.wg-i .st{margin:0;justify-self:start}
+.wg-q{font-size:1.0313rem;font-weight:550;letter-spacing:-.018em;line-height:1.3;text-wrap:pretty}
+.is-site .wg-s .lg-switch{--lg-off:rgba(255,255,255,.42)}.is-site .sw2{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.wg.is-off .wg-i{opacity:.16;filter:grayscale(1)}.wg.is-off .app{filter:grayscale(1);opacity:.5}
+.wg.is-off:not(.is-site){background:#F6F6F9}.wg.is-off.is-site>img{filter:grayscale(1) brightness(.62)}
+/* with the room for it, the name sits beside its icon */
+@media (min-width:900px){
+  .wg:not(.is-site){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;align-items:center}
+  .wg:not(.is-site) :is(.wg-t,.wg-w){display:contents}.wg:not(.is-site) .app{grid-area:1/1}.wg:not(.is-site) .wg-w b{grid-area:1/2}.wg:not(.is-site) .wg-s{grid-area:1/3}.wg:not(.is-site) .wg-w span{grid-area:2/1/auto/-1;margin-top:10px}.wg:not(.is-site) .wg-i{grid-area:3/1/auto/-1;align-self:stretch}
+}
+@media (min-width:900px) and (max-height:760px){.wl{gap:10px;padding:10px}.wg{padding:13px 14px}.wg .app{--z:38px}.wg:not(.is-site) .wg-w span{margin-top:7px;font-size:.875rem}.wg-i{margin-top:7px;gap:5px}.is-phone .bb:first-child{display:none}.wg-n{font-size:1.5rem}.wg-q{font-size:.9375rem}.wg-wk{height:40px}}
+@keyframes wg{from{opacity:0;transform:translateY(34px) scale(.94)}}
+/* the plain switch: Windows and Android have their own, and it stands in for the glass one until that has loaded */
+.wg-s{position:relative;display:block;flex:none;line-height:0}
+.wg-s input{position:absolute;z-index:1;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);margin:0;opacity:0;cursor:pointer}
+.sw2{position:relative;display:block;flex:none;width:52px;height:31px;border-radius:16px;background:#C9CAD3;transition:background-color .25s}
 .sw2::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .35s var(--go)}
-.sy input:checked~.sw2{background:var(--on,#34C759)}
-.sy input:checked~.sw2::after{transform:translateX(21px)}
-.sy input:focus-visible~.sw2{outline:3px solid rgba(0,113,227,.6);outline-offset:2px}
-.sy input:not(:checked)~.app{filter:grayscale(1);opacity:.45}
+.wg input:checked~.sw2{background:var(--on,#34C759)}
+.wg input:checked~.sw2::after{transform:translateX(21px)}
+.wg input:focus-visible~.sw2{outline:3px solid rgba(0,113,227,.6);outline-offset:2px}
 
 /* what the call is */
-.cl{position:absolute;inset:0;display:grid;align-content:center;gap:clamp(14px,3.4cqh,28px);padding:clamp(20px,6cqw,72px)}
+.cl{position:absolute;inset:0;display:grid;align-items:end;padding:clamp(12px,2.4cqw,24px);background:#1a1a22}
+.cl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cl-c{position:relative;display:grid;gap:clamp(10px,2.6cqh,20px);padding:clamp(16px,3cqw,28px);border-radius:22px;background:rgba(252,252,255,.86);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:var(--edge),0 14px 40px -12px rgba(0,0,0,.4);animation:up .6s var(--go) both}
 .cl p{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;line-height:1.45;color:rgba(11,11,16,.74)}
 .cl p i{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc-s);color:var(--acc)}
 .cl p i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.cl b{font-size:1.1875rem;letter-spacing:-.022em;color:#0B0B10}
+.cl b{font-size:1.125rem;letter-spacing:-.022em;color:#0B0B10}
 .cal{position:absolute;inset:0;background:#fff}
 .cal iframe{display:block;width:100%;height:100%;border:0}
 .cal>p{padding:28px;color:rgba(11,11,16,.7)}
@@ -236,14 +275,14 @@ html[data-os=win] .tl{border-radius:4px}
 html[data-os=win] .tom-i{background:linear-gradient(160deg,#2B88D8,#5C3BD0)}
 html[data-os=win] .fl{box-shadow:inset 0 0 0 1px rgba(20,20,50,.14),inset 0 -1.5px 0 rgba(20,20,50,.45)}
 html[data-os=win] .fl:focus{box-shadow:inset 0 0 0 1px rgba(20,20,50,.14),inset 0 -2px 0 var(--acc)}
-html[data-os=win] .gc,html[data-os=win] .ap-pick,html[data-os=win] .pp{border-radius:8px}
+html[data-os=win] :is(.gc,.ap-pick,.pp,.cl-c){border-radius:8px}html[data-os=win] .wg{border-radius:6px}html[data-os=win] .wg-wk i{border-radius:2px}
 html[data-os=win] .bb,html[data-os=win] .ev{border-radius:6px}
 html[data-os=win] .toast{border-radius:8px;background:rgba(243,243,248,.94)}
 html[data-os=win] .app{border-radius:calc(var(--z)*.18)}
 html[data-os=win] .sw2{width:44px;height:22px;background:transparent;box-shadow:inset 0 0 0 1.5px #5D5D66;border-radius:11px}
 html[data-os=win] .sw2::after{top:5px;left:5px;width:12px;height:12px;background:#5D5D66;box-shadow:none}
-html[data-os=win] .sy input:checked~.sw2{box-shadow:none}
-html[data-os=win] .sy input:checked~.sw2::after{background:#fff;transform:translateX(22px)}
+html[data-os=win] .wg input:checked~.sw2{box-shadow:none}
+html[data-os=win] .wg input:checked~.sw2::after{background:#fff;transform:translateX(22px)}
 
 html[data-os=android] .os{--f:"Google Sans Text","Google Sans",Roboto,"Geist",sans-serif;--acc:#5B45C9;--acc-h:#4E39B5;--acc-s:rgba(91,69,201,.14);--rw:28px;--rp:28px;--ri:16px;--rc:20px;--bub:20px;--me:#5B45C9;--on:#5B45C9;
   --glass:rgba(248,244,255,.95);--edge:0 0 #0000;--drop:0 1px 3px rgba(20,10,60,.24),0 14px 34px -14px rgba(20,10,60,.4);--go:cubic-bezier(.2,0,0,1);--t:.4s}
@@ -258,8 +297,8 @@ html[data-os=android] .toast{border-radius:26px;background:#F8F4FF}
 html[data-os=android] .sn button{background:#fff}
 html[data-os=android] .sw2{height:32px;background:#E4DDF1;box-shadow:inset 0 0 0 2px #7A7387}
 html[data-os=android] .sw2::after{top:8px;left:8px;width:16px;height:16px;background:#7A7387;box-shadow:none}
-html[data-os=android] .sy input:checked~.sw2{box-shadow:none}
-html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;height:24px;background:#fff;transform:translateX(20px)}
+html[data-os=android] .wg input:checked~.sw2{box-shadow:none}
+html[data-os=android] .wg input:checked~.sw2::after{top:4px;left:4px;width:24px;height:24px;background:#fff;transform:translateX(20px)}
 
 /* ============================================================
    by width
@@ -278,7 +317,8 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   html[data-os=win] .dock li.is-on::after{transform:translateX(-50%)}
   html[data-os=win] .dock li.is-now{background:rgba(255,255,255,.62)}
   html[data-os=win] .dock li.is-now::after{width:16px;background:var(--acc)}
-  html[data-os=win] .toasts{top:auto;bottom:64px;right:12px}
+  html[data-os=win] .toasts{top:12px;right:12px}
+  html[data-os=win] .ghost{top:40px}
   html[data-os=win] .toast{animation-name:t-win}
 }
 @keyframes t-win{from{opacity:0;transform:translateX(60%)}}
@@ -331,9 +371,8 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .os[data-step=tour] .tom-top,.os[data-step=plan] .tom-top{display:none}
   .os[data-step=tour] .tom-b,.os[data-step=plan] .tom-b{margin-top:0}
   .os[data-step=tour] .win{min-height:270px}
-  .os[data-step=plan] .win{min-height:300px;flex:0 1 auto}
-  .os[data-step=plan] .win-in{container-type:inline-size}
-  .os[data-step=plan] .sy{position:static;padding:4px 14px}
+  .os[data-step=plan] .win{min-height:300px;flex:1}
+  .wl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(74px,1fr) repeat(2,auto);gap:7px;padding:7px}.wg,.wg.is-site{grid-column:auto;padding:10px 11px}.wg.is-site{grid-column:1/-1}.wg-i{display:none}.wg .app{--z:32px}.wg-w{margin-top:7px}.wg-w b,.is-site .wg-w b{font-size:1rem}.wg-w span,.is-site .wg-w span{margin:0;font-size:.8125rem;line-height:1.28}
   .sg{margin-bottom:12px}.tom-on{margin-bottom:5px;font-size:.875rem}
   .sn button{min-height:56px}
 
@@ -342,7 +381,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .ap-pick{flex-direction:column;align-items:stretch;gap:9px;padding:10px 12px 11px}
   .ap-pick .pr{display:flex;align-items:baseline;justify-content:space-between}
   .ap-pick .pr b{font-size:1.125rem}
-  .ap-o{margin:0}.ap-o button{flex:1;padding:0 6px;font-size:.875rem}
+  .ap-o.is-gl{width:100%;container-type:inline-size}.ap-o.is-gl>.lg-segmented{--lg-tab-width:calc(100cqw / 3)}.ap-pick:has(.is-gl) .pr{align-self:flex-start;align-items:baseline;gap:10px}.ap-o{margin:0}.ap-o:not(.is-gl) button{flex:1;padding:0 6px;font-size:.875rem}
   .ap-two{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .ap-side{padding:9px;align-content:center}
   .gc{display:flex;align-items:center;gap:12px;padding:9px 13px;border-radius:15px}
@@ -355,7 +394,6 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .ap-cal{grid-template-columns:30px repeat(5,minmax(0,1fr));grid-template-rows:28px repeat(9,minmax(0,1fr));padding:2px 7px 7px 2px;font-size:.6875rem}
   .ap-cal .h{padding-right:5px;font-size:.625rem}
   .ev{padding:3px 5px;border-radius:7px;margin:1px;font-size:.6875rem}.ev.is-new small{display:none}
-  .sy label{padding:8px 2px;gap:12px}.sy .app{--z:38px}.sy-t b{font-size:1rem}.sy-t span{font-size:.8438rem}
 }
 @keyframes t-top{from{opacity:0;transform:translateY(-120%)}}
 /* a tablet has the room for more photos across */
@@ -365,11 +403,11 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .tl:nth-child(1),.tl:nth-child(2){grid-column:span 2}
   .os[data-step=tour] .win{min-height:460px}.tl.is-other{grid-column:span 2}
   .ap-two{grid-template-rows:minmax(0,46fr) minmax(0,54fr)}.ap-side{padding:18px;align-content:end}.gc{padding:14px 18px}.ap-main{padding:20px 22px}.bb{font-size:1rem;max-width:70%}.tk{gap:9px}.ap-q{align-content:center;justify-items:center}.pp{width:min(460px,100%);padding:18px 22px;font-size:.9375rem}.pp p,.pp p.is-x{display:flex;padding:8px 0}
-  .os[data-step=plan] .os-in{justify-content:center}.os[data-step=plan] .sy{padding:10px 24px}.os[data-step=plan] .sy label{padding:14px 4px}
+  .wl{gap:12px;padding:12px;grid-template-rows:minmax(120px,1fr) repeat(2,minmax(0,1fr))}.wg,.wg.is-site{padding:16px}.wg-i{display:grid}.wg-wk{height:44px}.wg-i .bb:first-child:not(:only-child){margin-top:auto}.wg .app{--z:44px}.wg-w span,.is-site .wg-w span{font-size:.9375rem}
   .os[data-step=snag] .tom,.os:is([data-step=role],[data-step=when],[data-step=who]) .tom{width:min(560px,100%);margin-inline:auto}
 }
 /* a short phone keeps the button on the screen */
-@media (max-width:899px) and (max-height:700px){.os[data-step=tour] .dock{padding:6px 12px}.os[data-step=tour] .dock li span{display:none}.os[data-step=tour] .dock .app{--z:36px}.os .sy label{padding-block:6px}.os[data-step=tour] .win{min-height:240px}.tom{padding:12px 15px 13px}.tom-p{font-size:.9375rem}.dock .app{--z:38px}.dock{padding:6px 10px 5px}.b-go,.b-r,.b-2{min-height:46px}.b-r{width:46px}}
+@media (max-width:899px) and (max-height:700px){.os[data-step=tour] .dock{padding:6px 12px}.os[data-step=tour] .dock li span{display:none}.os[data-step=tour] .dock .app{--z:36px}.os[data-step=tour] .win{min-height:240px}.tom{padding:12px 15px 13px}.tom-p{font-size:.9375rem}.dock .app{--z:38px}.dock{padding:6px 10px 5px}.b-go,.b-r,.b-2{min-height:46px}.b-r{width:46px}}
 /* a phone on its side, or a page zoomed right in: the window and the words sit next to each other */
 @media (min-width:600px) and (max-width:1019px) and (max-height:480px){
   .os:not([data-step=trade]) .dock{display:none}
@@ -379,12 +417,12 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .os .tom{padding:14px 18px;overflow-y:auto;width:auto;margin:0}.os .tom h1,.os .tom h2{font-size:1.375rem}.os .tom-p{font-size:.9375rem;margin-top:6px}.act{padding-top:10px}
   .os:is([data-step=snag],[data-step=role],[data-step=when],[data-step=who]) .os-in{grid-template-columns:minmax(0,1fr)}.os[data-step=snag] .sn{grid-template-columns:1fr 1fr}.os:is([data-step=role],[data-step=when],[data-step=who]) .tom form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.os:is([data-step=role],[data-step=when],[data-step=who]) .tom form>:not(.fl):not(label){grid-column:1/-1}
   .ap-q{align-content:center}.pp .st{margin-top:4px}.pp header{display:none}
-  .os .win-bar{height:32px}.os[data-step=plan] .sy label{padding:7px 4px}.ap-side .hear{margin-top:0}
+  .os .win-bar{height:32px}.wl,.wg{animation:none}.wl{gap:6px;padding:6px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(44px,1fr) repeat(2,auto)}.wg,.wg.is-site{padding:8px 10px;grid-column:auto}.wg.is-site{grid-column:1/-1}.wg-i,.wg-w span,.is-site .wg-w span{display:none}.wg .app{--z:28px}.wg-w{margin-top:4px}.wg-w b,.is-site .wg-w b{font-size:.9375rem}.ap-side .hear{margin-top:0}
 }
 @media (max-width:599px) and (max-height:620px){
-  .os[data-step=plan] .tom h2{font-size:1.25rem}.os[data-step=plan] .tom-p{margin-top:5px;font-size:.875rem;line-height:1.36}.os.os .sy label{padding-block:4px}
+  .os[data-step=plan] .tom h2{font-size:1.25rem}.os[data-step=plan] .tom-p{margin-top:5px;font-size:.875rem;line-height:1.36}.wg,.wg.is-site{padding:8px 10px}.wg-w{margin-top:5px}.wg .app{--z:28px}
   .os:not([data-step=trade]) .dock{display:none}.os[data-step=tour] .win{min-height:0}
-  .sy-t span{display:none}.os .sy label{padding:7px 2px}.os[data-step=plan] .win{min-height:0}
+  .wg:not(.is-site) .wg-w span{display:none}.os[data-step=plan] .win{min-height:0}
   .sn{gap:5px;margin-top:12px}.sn button{min-height:48px}.fl{min-height:48px;margin-top:7px}
 }
 
@@ -422,5 +460,5 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 }
 
 @media (prefers-reduced-motion:reduce){.os *,.os *::before,.os *::after{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important}}
-@media (prefers-reduced-transparency:reduce){.os .tom,.os .dock,.os .toast,.os .gc,.os .ap-pick{background:#FAFAFD;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.os .tom,.os .dock,.os .toast,.os .gc,.os .ap-pick,.os .cl-c{background:#FAFAFD;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.os .tom,.os .dock,.os .toast,.os .gc,.os .ap-pick{background:rgba(250,250,253,.95)}}

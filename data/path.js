@@ -6,14 +6,15 @@
    Everything Sarah says, pays and books is made up, and the page says so. */
 const { TRADES } = require('./yours.js');
 
-/* the suite: five apps in the dock, in the order a customer meets them. The last one brings the next customer to the first,
+/* the suite: d is what each part does, off is what lands back on them when they switch it off (dv, offv: for a business people visit).
+   Five apps in the dock, in the order a customer meets them. The last one brings the next customer to the first,
    so the tour can start at whichever one the visitor said was hurting */
 const APPS = [
-  { k: 'site',   n: 'Website', d: 'Shows the job, shows a price, takes the enquiry', mail: 'website' },
-  { k: 'phone',  n: 'Phone',   d: 'Answers when you can’t, and books them in',       mail: 'AI answering the phone' },
-  { k: 'book',   n: 'Diary',   d: 'Customers pick a time you’re free',               mail: 'online booking and diary' },
-  { k: 'chase',  n: 'Quotes',  d: 'Sent, chased and paid without you asking',        mail: 'quotes sent and chased' },
-  { k: 'review', n: 'Reviews', d: 'Asked for after every job',                       mail: 'reviews asked for' },
+  { k: 'site',   n: 'Website', d: 'Shows the job, shows a price, takes the enquiry', off: 'Your website stays as it is.', mail: 'website' },
+  { k: 'phone',  n: 'Phone',   d: 'Answers when you can’t, and books them in', off: 'Missed calls are yours to ring back.', mail: 'AI answering the phone' },
+  { k: 'book',   n: 'Diary',   d: 'Customers pick a time you’re free', off: 'You sort the times out by text.', mail: 'online booking and diary' },
+  { k: 'chase',  n: 'Quotes',  d: 'Sent, chased and paid without you asking', dv: 'Brings people back when they’re due', off: 'You do the chasing.', offv: 'You remember who’s due.', mail: 'quotes sent and chased' },
+  { k: 'review', n: 'Reviews', d: 'Asked for after every job', off: 'You ask for them yourself.', mail: 'reviews asked for' },
 ];
 
 /* "what is costing you jobs?" v: the wording for a business people come back to (hair, a garage) */
@@ -78,7 +79,7 @@ function scenes(k){
 /* the line under the first headline. It changes with where someone has come from, without telling them so */
 const HELLO = {
   any:    'Website, phone answering, bookings, quotes and reviews. I build the lot for service businesses. Tell me what you do and watch yours run.',
-  social: 'I build websites, phone answering, booking, quotes and reviews for businesses like yours. Tap what you do and watch yours run.',
+  social: 'You miss work because you’re busy doing it. I build the website, phone answering, booking, quotes and reviews that catch it. Tap what you do.',
   search: 'Website, phone answering, bookings, quotes and reviews, built by one person for one flat price. Tell me what you do and see yours.',
 };
 
