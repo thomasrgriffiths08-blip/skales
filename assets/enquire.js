@@ -32,8 +32,8 @@
   var val = function(k){ return String(a[k] || '').trim(); };
   var save = function(){ store.set('eq-c', a); };
   var pounds = function(n){ n = +n; var t = n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n); return '£' + t + (n >= B.max ? '+' : ''); };
-  var okMail = function(m){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m); };
-  var okTel = function(t){ return t.replace(/\D/g, '').length >= 9; };
+  var okMail = function(m){ return Lead.mail(m); };
+  var okTel = function(t){ return Lead.tel(t); };
 
   /* ---------- screens ---------- */
   function ready(){
@@ -120,7 +120,7 @@
   function send(){
     if (sending) return;
     var err = $('err');
-    var bad = val('name').length < 2 ? 'Add your name.' : !okMail(val('mail')) ? 'Add an email address I can reply to.' : !okTel(val('tel')) ? 'Add a mobile or WhatsApp number.' : '';
+    var m = okMail(val('mail')), t = okTel(val('tel')), bad = !Lead.named(val('name')) ? 'Add your name.' : !m.ok ? m.why : !t.ok ? t.why : '';
     if (bad){ err.textContent = bad; err.hidden = false; return; }
     err.hidden = true;
     track('enquiry_sent', { channel: channel, budget: a.budget || B.start, stage: a.stage || '', revenue: a.revenue || '' });

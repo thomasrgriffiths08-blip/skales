@@ -1,14 +1,15 @@
 const L = require('../lib.js');
 const { site, builds, esc, Words } = L;
-const { live } = require('../stage.js');
+const { live, tools } = require('../stage.js');
 const V = require('../voice/embed.js');
+const VZ = require('../../data/visualisers.js');
 const RECENT = require('../../data/apps.js');
 const TRY = require('./try.js').DEMOS.filter(x => x.live);
 
 /* The home, in the order a stranger thinks: what do you do, can I touch it, what does it do for my day, have you done my
    kind of business, what do your websites look like, how does it work, let's talk. The live CRM is the picture. */
 const CRMS = RECENT.filter(x => x.kind === 'crm' && x.shelf !== false);
-const SITES = RECENT.filter(x => x.kind === 'site' && x.home);
+const SITES = RECENT.filter(x => x.kind === 'site' && x.home && !VZ.some(v => v.app === x.slug));
 const pic = (b, x, sizes, w = 1440) => `<img src="${b}assets/apps/${x.slug}-800.webp" srcset="${b}assets/apps/${x.slug}-800.webp 800w, ${b}assets/apps/${x.slug}.webp 1800w" sizes="${sizes}" width="1800" height="1125" alt="${esc(x.name)}: ${esc(x.short)}" loading="lazy" decoding="async">`;
 const card = (b, x, sizes) => `<a class="shot" href="${b}work/${x.slug}/">
       <span class="shot-pic">${pic(b, x, sizes)}</span>
@@ -39,6 +40,12 @@ const day = b => `<section class="fr-sec" id="crm" aria-labelledby="h-day">
   </div>
 </section>`;
 
+const see = b => `<section class="fr-sec" id="visualisers" aria-labelledby="h-see">
+  <div class="wrap"><div class="fr-head"><h2 id="h-see">Let customers design the job.</h2><p class="lead">They lay the drive, shape the pool or plant the garden on your website, and see a guide price. You get the design and their number.</p></div></div>
+  ${tools(b, VZ)}
+  <div class="wrap"><div class="fr-more"><a class="btn btn-glass" href="${b}visualisers/">See how visualisers work</a></div></div>
+</section>`;
+
 const crms = b => `<section class="fr-sec" id="trades" aria-labelledby="h-trades">
   <div class="wrap"><div class="fr-head"><h2 id="h-trades">Built around your trade.</h2><p class="lead">No two are the same. Each of these was made for one kind of business, and each one opens and works.</p></div></div>
   <div class="shelf" tabindex="0" role="group" aria-label="CRMs by trade">${CRMS.map(x => card(b, x, '(min-width: 760px) 620px, 84vw')).join('')}</div>
@@ -46,7 +53,7 @@ const crms = b => `<section class="fr-sec" id="trades" aria-labelledby="h-trades
 
 const sites = b => `<section class="fr-sec" id="work" aria-labelledby="h-work">
   <div class="wrap">
-    <div class="fr-head"><h2 id="h-work">Websites people play with.</h2><p class="lead">Turn the dial, fill the pool, put the extension on the house. Then they ask for a price.</p></div>
+    <div class="fr-head"><h2 id="h-work">Every one looks like nobody else.</h2><p class="lead">No templates and no page builder. Each one is drawn and written for the business it belongs to.</p></div>
     <div class="sites">${SITES.map((x, i) => card(b, x, i ? '(min-width: 900px) 590px, 92vw' : '(min-width: 1260px) 1200px, 92vw')).join('')}</div>
     <div class="fr-more"><a class="btn btn-glass" href="${b}work/">See every example</a></div>
   </div>
@@ -74,11 +81,10 @@ const how = b => `<section class="fr-sec" id="how" aria-labelledby="h-how">
 </section>`;
 
 const book = b => {
-  const cal = site.calendly ? `${site.calendly}${site.calendly.includes('?') ? '&' : '?'}hide_gdpr_banner=1&hide_landing_page_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3` : '';
   return `<section class="fr-sec" id="book" aria-labelledby="h-book">
   <div class="wrap cal2">
     <div>
-      <h2 id="h-book">Pick a time for a free call</h2>
+      <h2 id="h-book">Book a free call</h2>
       <p class="lead">Forty-five minutes on what is losing you jobs and what would fix it. The person on the call is the person who builds it.</p>
       <ul>
         ${site.whatsapp ? `<li><a class="tlink" data-wa="Hi Tom, found you through your site." href="${L.waHref('Hi Tom, found you through your site.')}">Rather message? WhatsApp me <span aria-hidden="true">→</span></a></li>` : ''}
@@ -86,7 +92,7 @@ const book = b => {
         <li><a class="tlink" href="mailto:${esc(site.email)}">Or email ${esc(site.email)}</a></li>
       </ul>
     </div>
-    ${cal ? `<div class="cal" data-cal="${esc(cal)}"><a class="btn btn-live" href="${b}book/">Open the calendar</a><p>Every free slot, booked in a couple of taps.</p></div>` : `<div class="cal"><a class="btn btn-live" href="${b}book/">Book a call</a></div>`}
+    ${L.leadForm(b, 'home')}
   </div>
 </section>`;
 };
@@ -99,12 +105,13 @@ module.exports = { pages: [{
     const description = 'Websites, CRMs, online booking and AI phone answering for UK trades and service businesses, built by one person. Click through a live CRM on the page.';
     const nodes = [
       L.webPage({ path: '/', title, description, extra: { primaryImageOfPage: { '@type': 'ImageObject', url: L.abs('/og/home.png') } } }),
-      { '@type': 'ItemList', name: 'Example CRMs and websites', itemListElement: [...CRMS, ...SITES].map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs(`/work/${x.slug}/`), name: x.name })) },
+      { '@type': 'ItemList', name: 'Example CRMs and websites', itemListElement: [...CRMS, ...RECENT.filter(x => x.kind === 'site')].map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs(x.slug === 'emberwell' ? '/crm/' : `/work/${x.slug}/`), name: x.name })) },
     ];
     const body = `
 ${L.header(b, 'home')}
 <main id="main" class="fr">
 ${hero(b)}
+${see(b)}
 ${day(b)}
 ${crms(b)}
 ${sites(b)}
@@ -113,7 +120,7 @@ ${how(b)}
 ${book(b)}
 </main>
 ${L.footer(b, { mbar: false })}`;
-    return L.page(L.head({ b, path: '/', title, description, og: 'home', css: ['home.css', 'front.css', V.css, 'ai.css'], nodes, palette: L.BRAND }), body,
-      L.scripts(b, ['front.js', V.js]));
+    return L.page(L.head({ b, path: '/', title, description, og: 'home', css: ['home.css', 'front.css', 'examples.css', V.css, 'ai.css'], nodes, palette: L.BRAND }), body,
+      L.scripts(b, ['lead.js', 'front.js', V.js]));
   }
 }]};

@@ -12,7 +12,7 @@ const STEPS = [
 const live = (b, { title = 'Emberwell, a live CRM for a made-up heating and plumbing firm', eager = true, full = false } = {}) => {
   const steps = STEPS.filter(s => full || !s.full);
   const p = (k, w) => `${b}assets/apps/emberwell-${k}${w}.webp`;
-  return `<div class="live" data-live="${b}demos/emberwell/?s=1" data-title="${title}">
+  return `<div class="live" data-live="${b}demos/emberwell/?s=1" data-full="${b}live/emberwell/" data-title="${title}">
   <picture class="live-pic"><source media="(max-width: 640px)" srcset="${b}assets/apps/silk-ph.webp" width="900" height="1408"><img src="${b}assets/apps/silk.webp" srcset="${b}assets/apps/silk-s.webp 1280w, ${b}assets/apps/silk.webp 2400w" sizes="100vw" width="2400" height="1500" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ''}></picture>
   <div class="live-foot">
     <div class="seg gl" role="tablist" aria-label="Try a job" data-blur="10">${steps.map((s, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-h="${s.h}" data-tip="${s.tip}" data-ph="${p('m-' + s.h, '')}">${s.icon}${s.label}</button>`).join('')}</div>
@@ -20,8 +20,24 @@ const live = (b, { title = 'Emberwell, a live CRM for a made-up heating and plum
   </div>
   <div class="live-win">
     <picture><source media="(max-width: 640px)" srcset="${p('m-schedule', '')}" width="780" height="1400"><img src="${p('schedule', '-1240')}" srcset="${p('schedule', '-1240')} 1240w, ${p('schedule', '')} 2480w" sizes="(min-width: 1400px) 1256px, 92vw" width="1240" height="760" alt="The Emberwell CRM: the week’s jobs for four engineers, with what each day is worth"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
-    <button type="button" class="live-go" aria-label="Use the live CRM"><span>${ic('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>')}Click to use it</span></button>
+    <button type="button" class="live-go" aria-label="Use the live CRM"><span>${ic('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>')}Try it yourself</span></button>
   </div>
 </div>`;
 };
-module.exports = { live, STEPS };
+
+/* The visualisers on one stage: each tab is a different build, opened straight at its designer. One entry and there are no tabs */
+const APP = Object.fromEntries(require('../data/apps.js').map(x => [x.slug, x]));
+const play = ic('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>');
+const tools = (b, list, { eager = false, label = 'Pick a visualiser' } = {}) => {
+  const a = list.map(v => ({ ...v, x: APP[v.app] })), f = a[0], pic = v => `${b}assets/apps/${v.pic || v.app}`, hash = v => (v.h ? '#' + v.h : '');
+  return `<div class="live is-plain is-tools" data-live="${b}demos/${f.app}/?s=1" data-full="${b}live/${f.app}/" data-hash="${f.h || ''}" data-title="${f.x.name}, running live" style="--bg:${f.x.bg}">
+  <div class="live-pic"><img src="${pic(f)}-800.webp" alt="" width="800" height="500" decoding="async"${eager ? '' : ' loading="lazy"'}></div>
+  ${a.length > 1 ? `<div class="live-foot is-top"><div class="seg gl" role="tablist" aria-label="${label}" data-blur="10">${a.map((v, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-app="${v.app}" data-hash="${v.h || ''}" data-title="${v.x.name}, running live" data-bg="${v.x.bg}" data-pic="${pic(v)}" data-ph="${b}assets/apps/${v.ph || v.app}-ph.webp" data-alt="${v.x.name}: ${v.x.short}">${v.tab || v.x.tool.what}</button>`).join('')}</div></div>` : ''}
+  <div class="live-win">
+    <picture><source media="(max-width: 640px)" srcset="${b}assets/apps/${f.ph || f.app}-ph.webp" width="780" height="1688"><img src="${pic(f)}-800.webp" srcset="${pic(f)}-800.webp 800w, ${pic(f)}.webp 1800w" sizes="(min-width: 1400px) 1256px, 92vw" width="1800" height="1125" alt="${f.x.name}: ${f.x.short}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
+    <button type="button" class="live-go" aria-label="Use the visualiser"><span>${play}Try it yourself</span></button>
+  </div>
+  <div class="live-foot is-end"><a class="live-full gl" data-full-link href="${b}live/${f.app}/${hash(f)}">Open it full screen</a></div>
+</div>`;
+};
+module.exports = { live, tools, STEPS };

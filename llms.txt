@@ -5,7 +5,7 @@
 Key facts:
 - Builds websites, online booking, AI receptionists, AI employees and automation for UK service businesses (trades and local operators).
 - One person: the person you message is the person who builds it.
-- Five CRMs and seventeen websites run live on the site as working demonstrations; every business in them is fictional.
+- Six CRMs and twenty websites run live on the site as working demonstrations; every business in them is fictional.
 - One system a week is built in public on Instagram.
 - Clients own their domain, code and accounts from day one; nothing is rented back to them monthly.
 - Every build is hand-coded, with no page builder and no theme.
@@ -15,7 +15,8 @@ Key facts:
 ## Pages
 - [Home](https://skales.studio/): what Skales builds, with a live demonstration build on the page.
 - [Live CRM](https://skales.studio/crm/): Emberwell, a full CRM for a made-up heating and plumbing firm that anyone can use on the page with no sign-up: booking and moving jobs, instant quotes, one inbox, invoices that chase themselves.
-- [Examples: five crms and seventeen websites](https://skales.studio/work/): every demonstration CRM, website and AI build, each running live and each with its own page.
+- [Visualisers](https://skales.studio/visualisers/): tools a customer uses on a firm’s own website to design the job and see a guide price, then send it as an enquiry: [driveway visualiser](https://skales.studio/visualisers/driveways/), [swimming pool visualiser](https://skales.studio/visualisers/swimming-pools/), [garden design visualiser](https://skales.studio/visualisers/gardens/), [extension visualiser](https://skales.studio/visualisers/extensions/), [air con room sizer](https://skales.studio/visualisers/air-conditioning/).
+- [Examples: six crms and twenty websites](https://skales.studio/work/): every demonstration CRM, website and AI build, each running live and each with its own page.
 - [Websites](https://skales.studio/work/websites/): the four kinds of website (bold, film-led, plain, straight to the phone) with every example.
 - [The system](https://skales.studio/work/system/): the one app behind the websites, as an overview screen plus six parts (inbox and missed calls, booking, quotes, reviews, reminders, results), shown for six made-up businesses.
 - [Services](https://skales.studio/services/): the eight services, built as one system: [Websites](https://skales.studio/services/websites/), [Booking and CRM](https://skales.studio/services/booking-and-crm/), [AI receptionist](https://skales.studio/services/ai-receptionist/), [AI employees](https://skales.studio/services/ai-employees/), [Follow-up automation](https://skales.studio/services/follow-up-automation/), [Business automation](https://skales.studio/services/business-automation/), [Meta ads](https://skales.studio/services/meta-ads/), [Google ads](https://skales.studio/services/google-ads/).
@@ -36,7 +37,11 @@ Key facts:
 - [Ostro Air office](https://skales.studio/work/ostro-air-crm/): CRM for an invented air conditioning firm: Each engineer’s day drawn as a current of air. When it runs hot, someone has too much on.
 - [Tarnwell office](https://skales.studio/work/tarnwell-pools-crm/): CRM for an invented pool company: Every pool on the books, from the first sketch to this week’s water test.
 - [Tollerbeck](https://skales.studio/work/tollerbeck/): CRM for an invented plumbing firm: Twelve vans moving on a live map while seven AI agents run the day.
+- [Orrinshaw](https://skales.studio/work/orrinshaw/): CRM for an invented building and cleaning firm: Fifteen AI agents run the office. Anything that spends money or goes out in your name waits for a yes.
 - [Brackwell Group](https://skales.studio/work/brackwell/): CRM for an invented property and construction group: AI agents doing the office work, with a person signing off what matters.
+- [Ferncroft Driveways](https://skales.studio/work/ferncroft/): website for an invented driveway company: Pick a finish, drag the edge wider and watch the price of the drive move.
+- [Hartsorrel Gardens](https://skales.studio/work/hartsorrel/): website for an invented landscaping firm: Build a whole garden in 3D, plant by plant, with a guide price as you go.
+- [Wrenfield Extensions](https://skales.studio/work/wrenfield/): website for an invented extensions builder: Fifteen extensions built onto the same house, by day or lit up at dusk.
 - [Ostro Air](https://skales.studio/work/ostro-air/): website for an invented air conditioning firm: Turn the dial and the air in the room changes with it.
 - [Tarnwell Pools](https://skales.studio/work/tarnwell-pools/): website for an invented pool company: Draw your own pool, fill it with water and see a guide price.
 - [Wrenlow Gardens](https://skales.studio/work/wrenlow/): website for an invented garden design firm: Design a new garden on a photo of the old one, then see it at dusk.

@@ -10,7 +10,7 @@
     "key": "work",
     "title": "Every one opens and works.",
     "kicker": "Examples · CRMs, websites and AI",
-    "sub": "30 live examples you can click through, from full CRMs to websites that quote the job.",
+    "sub": "34 live examples you can click through, from full CRMs to websites that quote the job.",
     "image": "assets/apps/ostro-air-crm.webp"
   },
   {
@@ -42,11 +42,39 @@
     "image": "assets/apps/tollerbeck.webp"
   },
   {
+    "key": "work-orrinshaw",
+    "title": "Orrinshaw",
+    "kicker": "CRM · AI office, 15 agents · live demo",
+    "sub": "Fifteen AI agents run the office. Anything that spends money or goes out in your name waits for a yes.",
+    "image": "assets/apps/orrinshaw.webp"
+  },
+  {
     "key": "work-brackwell",
     "title": "Brackwell Group",
     "kicker": "CRM · Property and construction · live demo",
     "sub": "AI agents doing the office work, with a person signing off what matters.",
     "image": "assets/apps/brackwell.webp"
+  },
+  {
+    "key": "work-ferncroft",
+    "title": "Ferncroft Driveways",
+    "kicker": "Website · Driveways and patios · live demo",
+    "sub": "Pick a finish, drag the edge wider and watch the price of the drive move.",
+    "image": "assets/apps/ferncroft.webp"
+  },
+  {
+    "key": "work-hartsorrel",
+    "title": "Hartsorrel Gardens",
+    "kicker": "Website · Landscaping, 3D designer · live demo",
+    "sub": "Build a whole garden in 3D, plant by plant, with a guide price as you go.",
+    "image": "assets/apps/hartsorrel.webp"
+  },
+  {
+    "key": "work-wrenfield",
+    "title": "Wrenfield Extensions",
+    "kicker": "Website · House extensions · live demo",
+    "sub": "Fifteen extensions built onto the same house, by day or lit up at dusk.",
+    "image": "assets/apps/wrenfield.webp"
   },
   {
     "key": "work-ostro-air",
@@ -82,6 +110,55 @@
     "kicker": "Website · Document signing · live demo",
     "sub": "Your cursor is the pen. Sign the page and it stays signed.",
     "image": "assets/apps/paraph.webp"
+  },
+  {
+    "key": "visualisers",
+    "title": "Let them see it finished.",
+    "kicker": "Visualisers for trades",
+    "sub": "Driveways, pools, gardens and extensions your customers design themselves, with a guide price.",
+    "image": "assets/apps/ferncroft.webp"
+  },
+  {
+    "key": "visualisers-driveways",
+    "title": "A driveway visualiser that brings in the quote.",
+    "kicker": "Driveway visualiser",
+    "sub": "Lay it, widen it, price it.",
+    "image": "assets/apps/ferncroft.webp"
+  },
+  {
+    "key": "visualisers-swimming-pools",
+    "title": "Let them shape the pool before they ring you.",
+    "kicker": "Swimming pool visualiser",
+    "sub": "Shape it, fill it, see it at dusk.",
+    "image": "assets/apps/tarnwell-pools-shape.webp"
+  },
+  {
+    "key": "visualisers-gardens",
+    "title": "A garden designer your customers can use.",
+    "kicker": "Garden design visualiser",
+    "sub": "A whole garden in 3D, plant by plant.",
+    "image": "assets/apps/hartsorrel.webp"
+  },
+  {
+    "key": "visualisers-extensions",
+    "title": "Show the extension on the house first.",
+    "kicker": "Extension visualiser",
+    "sub": "Built onto the house in front of them.",
+    "image": "assets/apps/wrenfield.webp"
+  },
+  {
+    "key": "visualisers-air-conditioning",
+    "title": "Let them size the room themselves.",
+    "kicker": "Air con room sizer",
+    "sub": "The room sized, the unit picked.",
+    "image": "assets/apps/ostro-air-size.webp"
+  },
+  {
+    "key": "ig",
+    "title": "All of these work. Have a go.",
+    "kicker": "Skales Studio",
+    "sub": "Websites, visualisers and CRMs for service businesses.",
+    "image": "assets/apps/ferncroft.webp"
   },
   {
     "key": "websites",
@@ -990,7 +1067,7 @@
     "key": "book",
     "title": "Book a call",
     "kicker": "Free · 45 minutes · with Tom",
-    "sub": "Pick a time. No forms, no pitch, no proposal deck."
+    "sub": "Six details, then every free time. No pitch, no proposal deck."
   },
   {
     "key": "notes",
@@ -1031,8 +1108,8 @@
   {
     "key": "start",
     "title": "Tell me what you need.",
-    "kicker": "Skales Studio · a few taps, then book a call",
-    "sub": "Answer a few quick questions, then book a call with Tom or send a request."
+    "kicker": "Skales Studio · about a minute, then pick a time",
+    "sub": "Answer a few quick questions, then book a call with Tom."
   },
   {
     "key": "enquire",

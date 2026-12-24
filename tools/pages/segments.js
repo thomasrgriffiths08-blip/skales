@@ -7,6 +7,10 @@ const { site, esc } = L;
 const SG = require('../../data/segments.js');
 const { SV, parts: P } = require('./services.js');
 
+const VZ = require('../../data/visualisers.js');
+const APP = Object.fromEntries(require('../../data/apps.js').map(x => [x.slug, x]));
+const vzFor = s => VZ.filter(v => v.trades.includes(s.slug)).sort((a, c) => a.trades.indexOf(s.slug) - c.trades.indexOf(s.slug)).slice(0, 2);
+
 const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
 const GROUPS = [...new Set(SG.map(s => s.group))];
 const article = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
@@ -70,7 +74,16 @@ ${L.header(b, 'services')}
     </figure>
   </div>
 </section>
-<section class="hs" id="needs" aria-labelledby="h-needs">
+${vzFor(s).length ? `<section class="hs tp-vz" id="visualiser" aria-labelledby="h-vz">
+  <div class="wrap">
+    <div class="hs-head">
+      <h2 id="h-vz">Let customers see it before they ring.</h2>
+      <p class="lead">A visualiser on your website: they design the job, see a guide price and send it to you. ${vzFor(s).length > 1 ? 'Both of these work' : 'This one works'}, so have a go.</p>
+    </div>
+    <div class="tp-vzs${vzFor(s).length > 1 ? '' : ' is-one'}">${vzFor(s).map(v => `<a href="${b}visualisers/${v.slug}/"><img src="${b}assets/apps/${v.pic}-800.webp" srcset="${b}assets/apps/${v.pic}-800.webp 800w, ${b}assets/apps/${v.pic}.webp 1800w" sizes="(min-width: 900px) ${vzFor(s).length > 1 ? '600px' : '1200px'}, 92vw" width="1800" height="1125" alt="${esc(v.label)}: ${esc(APP[v.app].short)}" loading="lazy" decoding="async"><b>${esc(v.label)}</b><span>${esc(v.card)}</span></a>`).join('')}</div>
+  </div>
+</section>
+` : ''}<section class="hs" id="needs" aria-labelledby="h-needs">
   <div class="wrap">
     <div class="hs-head">
       <p class="kick">What it needs</p>
@@ -127,7 +140,7 @@ ${L.header(b, 'services')}
       <h2 id="h-book">Want this working for your business?</h2>
       <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
     </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?utm_source=site&amp;utm_medium=trades&amp;utm_campaign=${s.slug}">Book in three taps</a></div>
+    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?from=for-${s.slug}">Book in three taps</a></div>
   </div>
 </section>
 </main>
@@ -168,7 +181,7 @@ ${GROUPS.map(g => `    <h2 class="tp-rel-h" id="g-${g.replace(/\W+/g, '-').toLow
       <h2 id="h-book">Not on the list? Book a call anyway.</h2>
       <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
     </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?utm_source=site&amp;utm_medium=trades&amp;utm_campaign=index">Book in three taps</a></div>
+    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?from=for-index">Book in three taps</a></div>
   </div>
 </section>
 </main>

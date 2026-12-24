@@ -217,6 +217,7 @@ const IC = {
 };
 const NAV = [
   { key: 'crm',      label: 'Live CRM',  path: 'crm/' },
+  { key: 'visualisers', label: 'Visualisers', path: 'visualisers/' },
   { key: 'work',     label: 'Examples',  path: 'work/' },
   { key: 'services', label: 'Services',  path: 'services/' },
   { key: 'ai',       label: 'AI',        path: 'ai/' },
@@ -233,11 +234,11 @@ function header(b, active){
   <nav class="hd-nav gl" aria-label="Main">${NAV.map(n => `<a href="${b}${n.path}"${on(n.key)}>${n.label}</a>`).join('')}</nav>
   <a class="hd-book gl" href="${b}book/">Book a call</a>
 </header>
-<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
+<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${k === 'work' && active === 'visualisers' ? ' aria-current="page"' : on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
 }
 function footer(b, o = {}){
   const link = ([t, p]) => `<a href="${/^(https?:|mailto:)/.test(p) ? p : b + p}"${/^https?:/.test(p) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
-  const work = [['All the examples', 'work/'], ['Live CRM', 'crm/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
+  const work = [['All the examples', 'work/'], ['Visualisers', 'visualisers/'], ['Live CRM', 'crm/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
   const services = [['All services', 'services/'], ['Websites', 'services/websites/'], ['Booking and CRM', 'services/booking-and-crm/'], ['AI receptionist', 'services/ai-receptionist/'], ['AI employees', 'services/ai-employees/'], ['Business automation', 'services/business-automation/'], ['Follow-up texts', 'services/follow-up-automation/'], ['Meta ads', 'services/meta-ads/'], ['Google ads', 'services/google-ads/']];
   const studio = [['Every automation', 'automations/'], ['SEO and GEO', 'seo/'], ['By trade', 'for/'], ['Compare', 'compare/'], ['Questions, answered', 'faq/'], ['About', 'why/'], ['Notes', 'notes/'], ['Book a call', 'book/'], ['Free teardown', 'teardown.html']];
   const contact = [[site.email, 'mailto:' + site.email], [site.instagramHandle + ' on Instagram', site.instagram]];
@@ -263,8 +264,34 @@ function footer(b, o = {}){
 /* the ad and analytics tags, only when an ID is set; assets/consent.js holds them back until the visitor accepts */
 const TRACK = { pixel: site.metaPixel || '', ga: site.googleTag || '', ads: site.googleAds || '', labels: site.googleAdsLabels || {} };
 const tracking = !!(TRACK.pixel || TRACK.ga || TRACK.ads);
+/* the short form in front of the calendar on /book/ and the home page (assets/lead.js does the checking and sending).
+   `from` says which page it is on; `trades` lets a draft from the builder ride along. */
+const NEEDS = [['website', 'A new website'], ['redo', 'My website redone'], ['visualiser', 'A visualiser for my website'], ['crm', 'A CRM or booking system'], ['ai', 'My phone answered by AI'], ['admin', 'Quotes and follow-up automated'], ['unsure', 'Not sure yet']];
+function leadForm(b, from, trades){
+  const f = (n, label, attrs, wide) => `<label class="lf-f${wide ? ' is-wide' : ''}"><span>${label}</span><input name="${n}" ${attrs}></label>`;
+  return `<div class="lf" id="book-form" data-leadform="${from}"${trades ? ` data-trades="${esc(JSON.stringify(trades))}"` : ''}>
+    <form novalidate>
+      <h3>First, who am I speaking to?</h3>
+      <div class="lf-g">
+        ${f('name', 'Your name', 'type="text" autocomplete="name" maxlength="80" required')}
+        ${f('biz', 'Business name', 'type="text" autocomplete="organization" maxlength="90" required')}
+        ${f('tel', 'Mobile', 'type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required')}
+        ${f('mail', 'Email', 'type="email" autocomplete="email" inputmode="email" autocapitalize="none" maxlength="120" required')}
+        ${f('site', 'Website, if you have one', 'type="text" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="160"')}
+        <label class="lf-f"><span>What do you need?</span><select name="need" required><option value="">Choose one</option>${NEEDS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
+      </div>
+      <label class="lf-hp" aria-hidden="true">Leave this empty<input type="checkbox" data-hp tabindex="-1" autocomplete="off"></label>
+      <p class="lf-err" data-err hidden role="alert"></p>
+      <button type="submit" class="btn btn-live btn-lg">See the times</button>
+      <p class="lf-note">This sends your details to me, Tom, so I can message you before the call. There is no mailing list. <a class="lnk" href="${b}privacy/">Privacy</a></p>
+    </form>
+    <div class="lf-cal" data-cal-box hidden aria-live="polite"><p class="bk-wait">Loading the calendar&hellip;</p></div>
+    <div class="lf-none" data-cal-none hidden><h3>The calendar did not load here.</h3><p>Send me a message and I will come back with times to choose from.</p>${site.whatsapp ? `<a class="btn btn-live" href="${waHref('Hi Tom, I would like to book a call.')}">Message me on WhatsApp</a>` : `<a class="btn btn-live" href="mailto:${esc(site.email)}?subject=Call%20request">Send an email</a>`}</div>
+    <div class="lf-ok" data-booked hidden role="status"><h3>Booked. One tap to confirm.</h3><p>Send me this message so I know it is you and the number works. The Google Meet link is in your email.</p><a class="btn btn-live" data-confirm target="_blank" rel="noopener" href="${waHref('Hi Tom, I have just booked a call.')}">Confirm on WhatsApp</a></div>
+  </div>`;
+}
 function scripts(b, extra = []){
-  return [`<script>window.SITE=${JSON.stringify({ base: b, name: site.name, origin: site.origin, whatsapp: site.whatsapp, email: site.email, instagram: site.instagram, calendly: site.calendly, leadEndpoint: site.leadEndpoint || '', defaultCh: DEFAULT_CH, track: tracking ? TRACK : undefined, lazy: { 'viewer.css': ver('viewer.css'), 'viewer.js': ver('viewer.js'), 'builds.js': ver('builds.js') } })};</script>`,
+  return [`<script>window.SITE=${JSON.stringify({ base: b, name: site.name, origin: site.origin, whatsapp: site.whatsapp, email: site.email, instagram: site.instagram, calendly: site.calendly, leadEndpoint: site.leadEndpoint || '', formKey: extra.includes('lead.js') ? site.formKey || '' : undefined, defaultCh: DEFAULT_CH, track: tracking ? TRACK : undefined, lazy: { 'viewer.css': ver('viewer.css'), 'viewer.js': ver('viewer.js'), 'builds.js': ver('builds.js') } })};</script>`,
     `<script src="${b}assets/${ver('site.js')}"></script>`, `<script src="${b}assets/${ver('glass.js')}"></script>`, ...(tracking ? ['consent.js'] : []).concat(extra).map(s => `<script src="${b}assets/${ver(s)}"></script>`)].join('\n');
 }
 const legal = b => `<a href="${b}privacy/">Privacy</a><a href="${b}cookies/">Cookies</a><a href="${b}data-deletion/">Data deletion</a>${tracking ? '<button type="button" data-consent-open hidden>Cookie settings</button>' : ''}`;
@@ -280,4 +307,4 @@ const fold = (text, cls = 'lead') => {
   const t = String(text), m = t.match(/^(.{60,}?[.?!])\s+(.{80,})$/s);
   return m ? `<p class="${cls} fold"><span>${esc(m[1])}</span><span class="more-t"> ${esc(m[2])}</span> <button class="more-b" type="button">Read more</button></p>` : `<p class="${cls}">${esc(t)}</p>`;
 };
-module.exports = { BRAND, workLine, forLine, fold, tracking, TRACK, legal, LANES, builtFor, world, DEFAULT_CH, defaultBuild, paletteStyle, contrast, hex, SITE_LANES, TOOL_LANES, laneOf, kindWord, words, Words, waHref, site, builds, esc, pad, abs, head, header, footer, scripts, page, breadcrumb, webPage, ORG_ID, PERSON_ID, SITE_ID, UPDATED, monthYear, iso, tile, wall, device, ctaBand, forgeInvite, phoneSrc, clipSrc, heroPhone, TRADES, tradeKey };
+module.exports = { leadForm, BRAND, workLine, forLine, fold, tracking, TRACK, legal, LANES, builtFor, world, DEFAULT_CH, defaultBuild, paletteStyle, contrast, hex, SITE_LANES, TOOL_LANES, laneOf, kindWord, words, Words, waHref, site, builds, esc, pad, abs, head, header, footer, scripts, page, breadcrumb, webPage, ORG_ID, PERSON_ID, SITE_ID, UPDATED, monthYear, iso, tile, wall, device, ctaBand, forgeInvite, phoneSrc, clipSrc, heroPhone, TRADES, tradeKey };

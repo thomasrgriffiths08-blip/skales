@@ -98,20 +98,14 @@ main{position:relative}
 .bk-list{list-style:none;padding:0;margin:26px 0 0}
 .bk-list li{padding:13px 0;border-top:1px solid var(--line);color:var(--tx-2)}
 .bk-alt{margin-top:22px;font-size:.9375rem;color:var(--tx-2);line-height:1.9}
-.bk-cal{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--pg);box-shadow:0 20px 60px -20px rgba(15,25,50,.14)}
-.bk-cal .calendly{height:720px}
-.bk-cal .calendly iframe{width:100%;height:100%;min-height:0;border:0;border-radius:0}
 .bk-wait{padding:clamp(24px,4vw,40px);color:var(--tx-2)}
-.bk-cal .fallback{padding:clamp(24px,4vw,40px)}
-.bk-cal .fallback .cta-row{margin-top:22px}
 @media (max-width:900px){
   .bk{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}
   .bk-copy{display:contents}
   .bk-copy h1{order:1;font-size:clamp(2.25rem,11vw,3rem)}
-  .bk-cal{order:2;margin-top:16px}
+  .lf{order:2;margin-top:18px}
   .bk-copy .lead{order:3;margin-top:28px}
   .bk-list{order:4}.bk-alt{order:5}
-  .bk-cal .calendly{height:760px}
 }
 
 /* ---------- footer ---------- */
@@ -121,3 +115,24 @@ main{position:relative}
 .f-top a{font-size:.9063rem}
 .f-row,.site-foot.is-dark .f-row{border-top-color:var(--line-2)}
 @media (prefers-reduced-transparency:reduce){.gl,.is-moving .hd .wordmark{background:#fbfbfd;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* the short form in front of the calendar (L.leadForm), on /book/ and the home page */
+.lf{position:relative;scroll-margin-top:96px;padding:clamp(22px,3.2vw,40px);border-radius:var(--r-l,28px);background:var(--pg);box-shadow:0 0 0 1px var(--line),0 24px 70px -24px rgba(15,25,50,.16)}
+.lf.is-cal{padding:0;overflow:hidden}
+.lf h3{margin:0;font-size:clamp(1.375rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.lf-g{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:26px}
+.lf-f{display:block;min-width:0}
+.lf-f>span{display:block;margin-bottom:7px;font-size:.875rem;font-weight:500;color:var(--tx-2)}
+.lf-f input,.lf-f select{display:block;width:100%;height:50px;padding:0 16px;border:1px solid transparent;border-radius:14px;background:var(--alu);color:var(--tx);font:inherit;font-size:1rem;outline:0;transition:background .15s ease,border-color .15s ease}
+.lf-f select{appearance:none;-webkit-appearance:none;padding-right:42px;background:var(--alu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b5b62' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.lf-f input:focus,.lf-f select:focus{background-color:var(--pg);border-color:var(--c);box-shadow:0 0 0 3px rgba(0,113,227,.16)}
+.lf-f [aria-invalid="true"]{border-color:#C0271B}
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf-err{margin:18px 0 0;color:#C0271B;font-size:.9375rem}
+.lf form .btn{margin-top:26px}
+.lf-note{margin:18px 0 0;font-size:.8125rem;line-height:1.5;color:var(--tx-2);max-width:56ch}
+.lf-cal{height:720px}
+.lf-cal iframe{display:block;width:100%;height:100%;min-height:0;border:0}
+.lf-none p,.lf-ok p{margin:10px 0 20px;color:var(--tx-2);max-width:52ch}
+.lf-ok{padding:clamp(22px,3.2vw,34px);border-top:1px solid var(--line);background:var(--alu)}
+@media (max-width:640px){.lf-g{grid-template-columns:minmax(0,1fr);gap:16px}.lf form .btn{width:100%}.lf-cal{height:760px}}

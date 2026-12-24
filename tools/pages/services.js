@@ -14,7 +14,7 @@ const B = n => builds.find(x => x.n === n);
 const svc = s => SV.find(x => x.slug === s);
 const auto = s => AU.find(x => x.slug === s);
 const demo = s => DEMOS.find(x => x.slug === s);
-const utm = (b, medium, slug) => `${b}start/?utm_source=site&utm_medium=${medium}&utm_campaign=${slug}`;
+const utm = (b, medium, slug) => `${b}start/?from=${medium}-${slug}`;
 const crumbs = (b, items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => i === items.length - 1 ? `<span aria-current="page">${esc(it[0])}</span>` : `<a href="${b}${it[1]}">${esc(it[0])}</a><span>/</span>`).join('')}</nav>`;
 const crumbNodes = items => L.breadcrumb(items.map(([name, p]) => ({ name, path: '/' + p })));
 const faqNode = (qs, id) => ({ '@type': 'FAQPage', '@id': L.abs(id) + '#faq', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });

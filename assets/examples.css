@@ -73,6 +73,22 @@
 .has ul{list-style:none;margin:8px 0 0;padding:0}
 .has li{padding:7px 0;color:var(--tx-2)}
 .faq-n{max-width:calc(820px + 2*var(--pad))}
+/* ---------- visualisers: what the customer does, what lands with the firm ---------- */
+.vz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.vz-two>div{padding:clamp(26px,3vw,44px);border-radius:var(--r-l);background:var(--alu)}
+.vz-two h2{margin-bottom:18px;font-size:clamp(1.5rem,2.3vw,2rem);letter-spacing:-.036em}
+.vz-two ul{list-style:none;margin:0;padding:0}
+.vz-two li{padding:13px 0;border-top:1px solid var(--line-2,#dcdce0);font-size:1.0625rem;line-height:1.42;letter-spacing:-.012em}
+.vz-yours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.vz-yours p{font-size:clamp(1.125rem,1.5vw,1.3125rem);line-height:1.5;letter-spacing:-.016em;color:var(--tx-2)}
+.vz-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.vz-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:22px;background:var(--fill);color:var(--c-text);font-weight:550;font-size:.9375rem}
+.vz-links a:hover{background:var(--fill-2)}
+.vz-pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,22px)}
+.vz-pick .shot{grid-column:span 2}.vz-pick .shot:nth-child(-n+2){grid-column:span 3}
+@media (max-width:1000px){.vz-pick .shot,.vz-pick .shot:nth-child(-n+2){grid-column:span 3}.vz-pick .shot:first-child{grid-column:1/-1}}
+@media (max-width:760px){.vz-two,.vz-yours{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.vz-pick .shot,.vz-pick .shot:nth-child(-n+2){grid-column:1/-1}}
 .end{display:grid;justify-items:center;gap:16px;padding:clamp(48px,7vw,104px) 24px;border-radius:clamp(26px,3vw,44px);text-align:center;background:#d6e8fb url(apps/silk-s.webp) center/cover}
 .end h2{max-width:14em}
 .end .lead{max-width:34em;color:#17335a}

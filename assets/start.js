@@ -1,169 +1,140 @@
-/* /start/ — the bio landing page. One question a screen, then book a call on the page or send a request.
-   Every screen is a history entry, so the phone's back button steps back a question; answers live in
-   sessionStorage, so a refresh keeps them. The answers go into the booking as Calendly's first question
-   (a1) or into the request, with the channel they came from. The calendar script starts loading on the
-   first tap, so it is ready by the time they reach it. Both routes ask for name, WhatsApp number and
-   email first: on the booking route they go into Calendly (name, email, and the number at the top of a1),
-   so every booking comes with a number Tom can ring before the call. */
+/* /start/ — one question a screen, then the calendar, a message, or a look round. Every screen is a history entry, so the
+   phone's back button steps back a question; answers live in sessionStorage, so a refresh keeps them. The checks, the email
+   to Tom and the calendar itself are in assets/lead.js. */
 (function(){
-  var d = document, S = window.SITE || {}, QS = window.STARTQS || [], B = window.STARTBUDGET || { min: 500, max: 10000, start: 1500 };
-  var $ = function(id){ return d.getElementById(id); };
-  var form = $('sf'); if (!form) return;
+  var d = document, S = window.SITE || {}, Lead = window.Lead, QS = window.STARTQS || [], B = window.STARTBUDGET, R = window.STARTRULES, W = window.STARTWANT || {};
+  var $ = function(id){ return d.getElementById(id); }, form = $('sf'); if (!form || !Lead) return;
   var secs = {}; [].forEach.call(form.querySelectorAll('.sf-s'), function(s){ secs[s.getAttribute('data-s')] = s; });
-  var back = $('back'), next = $('next'), bar = $('bar'), count = $('count'), prog = $('prog'), range = $('budget'), money = $('money'), other = $('other'), otherBox = $('otherBox'), elseBtn = $('elseBtn'), bands = $('bands');
-  var enc = encodeURIComponent;
+  var back = $('back'), next = $('next'), bar = $('bar'), count = $('count'), prog = $('prog'), range = $('budget'), money = $('money'), other = $('other'), otherBox = $('otherBox'), elseBtn = $('elseBtn'), bands = $('bands'), noSite = $('noSite');
   var store = { get: function(k){ try { return JSON.parse(sessionStorage.getItem(k)); } catch (e){ return null; } }, set: function(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e){} } };
-  function track(name, props){ if (window.skTrack) skTrack(name, props); }   // assets/site.js
-
-  /* where they came from (bio, story, an ad): kept for the booking so Tom sees the channel */
-  var utm = store.get('st-utm') || {};
-  location.search.replace(/[?&](utm_[a-z]+|ref)=([^&#]*)/g, function(_, k, v){ utm[k] = decodeURIComponent(v.replace(/\+/g, ' ')); });
-  store.set('st-utm', utm);
-  var channel = utm.utm_source ? [utm.utm_source, utm.utm_medium, utm.utm_campaign].filter(Boolean).join(' / ') : (utm.ref || 'direct');
-
-  var a = store.get('st-c') || {}, me = store.get('st-me') || {}, cur = 'need', started = false;
-  var reachSub = secs.reach && secs.reach.querySelector('.sf-sub'), reachSubText = reachSub ? reachSub.textContent : '';
-  var booking = function(){ return a.path === 'book'; };
-  var hasMe = function(){ return (me.name || '').length > 1 && String(me.tel || '').replace(/\D/g, '').length >= 9 && /^\S+@\S+\.\S+$/.test(me.mail || ''); };
-  var FLOW = ['need', 'goal', 'when', 'budget', 'how'], TOTAL = FLOW.length + 1;
+  function track(n, p){ if (window.skTrack) skTrack(n, p); }
+  var src = Lead.source('sk_utm'), channel = src.channel, want = W[src.want];
+  var a = store.get('st-a') || {}, cur = 'role', begun = store.get('st-t') || 0;
+  var FLOW = ['role', 'need', 'biz', 'when', 'budget', 'reach'], TOTAL = FLOW.length, END = { booked: 1, sent: 1 };
+  var FIELD = { fBiz: 'biz', fWhat: 'what', fSite: 'site', fName: 'name', fTel: 'tel', fMail: 'mail' };
   var q = function(key){ for (var i = 0; i < QS.length; i++) if (QS[i].key === key) return QS[i]; return null; };
   var label = function(key, v){ var x = q(key); if (x) for (var j = 0; j < x.opts.length; j++) if (x.opts[j].v === v) return x.opts[j].t; return ''; };
-  var list = function(key){ return [].concat(a[key] || []); };
-  var save = function(){ store.set('st-c', a); };
-  var pounds = function(n){ n = +n; var t = n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n); return '£' + t + (n >= B.max ? '+' : ''); };
+  var list = function(key){ return [].concat(a[key] || []); }, val = function(k){ return String(a[k] || '').trim(); }, save = function(){ store.set('st-a', a); };
+  var pounds = function(n){ n = +n; return '£' + (Math.round(n / 100) / 10) + 'k' + (n >= B.max ? '+' : ''); };
+  /* the calendar, or a message first? STARTRULES is Tom's to change (tools/pages/start.js) */
+  var byMessage = function(){ return R.when.indexOf(a.when) > -1 || R.bands.indexOf(a.band) > -1; };
+  if (!want && src.kind && !a.need) a.need = [src.kind === 'crm' ? 'crm' : src.kind === 'tool' ? 'visualiser' : 'website'];
+  if (want){ var w = $('want'); w.textContent = want[1] === 'crm' ? 'You want an office like ' + want[0] + '.' : 'You want something like ' + want[0] + '.'; w.hidden = false; if (!a.need) a.need = [want[1] === 'crm' ? 'crm' : src.kind === 'tool' ? 'visualiser' : 'website']; }
 
   /* ---------- screens ---------- */
-  function ready(){
-    if (cur === 'need') return list('need').length > 0 && (list('need').indexOf('other') < 0 || list('need').length > 1 || (a.other || '').trim().length > 1);
-    if (cur === 'goal') return list('goal').length > 0;
-    return true;
+  function problem(){   // [field id, what to say], or nothing when the screen is done
+    if (cur === 'biz'){
+      if (!Lead.named(val('biz'))) return ['fBiz', 'Add the name of your business.'];
+      if (val('what').length < 4) return ['fWhat', 'Say what the business does and where.'];
+      if (!a.noSite && val('site').length < 4) return ['fSite', 'Add a website or social page, or press Nothing online yet.'];
+    }
+    if (cur === 'reach'){
+      if (!Lead.named(val('name'))) return ['fName', 'Add your name.'];
+      var t = Lead.tel(val('tel')), m = Lead.mail(val('mail'));
+      if (!t.ok) return ['fTel', t.why];
+      if (!t.mobile) return ['fTel', 'Add a mobile, so I can message you about the call.'];
+      if (!m.ok){ if (m.fix){ a.mail = m.fix; $('fMail').value = m.fix; save(); } return ['fMail', m.why]; }
+    }
+    return null;
   }
+  function ready(){ return cur !== 'need' || list('need').length > 0 && (list('need').indexOf('other') < 0 || list('need').length > 1 || val('other').length > 1); }
   function paint(){
     var x = q(cur);
     if (x){ var picked = list(cur); [].forEach.call(secs[cur].querySelectorAll('.sf-o'), function(o){ o.setAttribute('aria-pressed', String(picked.indexOf(o.getAttribute('data-v')) > -1)); }); }
-    if (cur === 'need' && otherBox){ otherBox.hidden = list('need').indexOf('other') < 0; if (other && other.value !== (a.other || '')) other.value = a.other || ''; }
+    [].forEach.call(secs[cur].querySelectorAll('input[id]'), function(f){ var k = FIELD[f.id]; if (k && f.value !== (a[k] || '')) f.value = a[k] || ''; });
+    if (cur === 'need'){ otherBox.hidden = list('need').indexOf('other') < 0; if (other.value !== (a.other || '')) other.value = a.other || ''; }
+    if (cur === 'biz'){ noSite.setAttribute('aria-pressed', String(!!a.noSite)); $('fSite').disabled = !!a.noSite; }
     if (cur === 'budget'){
       range.value = a.budget || B.start; range.style.setProperty('--p', ((range.value - B.min) / (B.max - B.min) * 100) + '%');
       money.textContent = a.band || pounds(range.value); secs.budget.classList.toggle('is-band', !!a.band);
       var open = !!(a.band || a.elseOpen); bands.hidden = !open; elseBtn.setAttribute('aria-expanded', String(open));
-      [].forEach.call(bands.querySelectorAll('[data-band]'), function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-band') === a.band)); });
+      [].forEach.call(bands.querySelectorAll('[data-band]'), function(y){ y.setAttribute('aria-pressed', String(y.getAttribute('data-band') === a.band)); });
     }
-    var showNext = cur === 'need' || cur === 'goal' || cur === 'budget' || cur === 'reach';
-    next.hidden = !showNext; next.disabled = !ready(); next.textContent = cur === 'reach' ? (booking() ? 'Choose a time' : 'Send request') : 'Continue';
-    if (cur === 'reach'){
-      if (reachSub) reachSub.textContent = booking() ? 'So I can message you before the call. Then pick a time that suits you.' : reachSubText;
-      if (!$('fName').value && me.name) $('fName').value = me.name;
-      if (!$('fTel').value && me.tel) $('fTel').value = me.tel;
-      if (!$('fMail').value && me.mail) $('fMail').value = me.mail;
-    }
-    back.hidden = cur === 'need' || cur === 'sent'; bar.hidden = cur === 'sent' || cur === 'book' || (back.hidden && next.hidden);
-    bar.classList.toggle('solo', next.hidden);
+    if (cur === 'reach'){ var msg = byMessage(); $('reachH').textContent = msg ? 'Where do I message you?' : 'Who am I speaking to?'; $('reachSub').textContent = msg ? 'At this stage a message is quicker than a call. I’ll come back to you on WhatsApp.' : 'Then pick a time that suits you.'; }
+    next.hidden = (x && !x.multi) || FLOW.indexOf(cur) < 0; next.disabled = !ready();
+    next.textContent = cur !== 'reach' ? 'Continue' : byMessage() ? 'Send' : 'Choose a time';
+    back.hidden = cur === 'role' || FLOW.indexOf(cur) < 0; bar.hidden = back.hidden && next.hidden; bar.classList.toggle('solo', next.hidden);
     var at = FLOW.indexOf(cur), n = at > -1 ? at + 1 : TOTAL;
-    count.textContent = n + ' / ' + TOTAL; prog.style.width = (n / TOTAL * 100) + '%';
+    count.textContent = cur === 'look' ? '' : at > -1 ? n + ' of ' + TOTAL : cur === 'book' ? 'Last step' : 'Done'; prog.style.width = (cur === 'look' ? 0 : at > -1 ? at / TOTAL * 100 : 100) + '%';
   }
   function show(name, push){
-    if (!secs[name]) name = 'need';
-    cur = name;
+    if (!secs[name]) name = 'role'; cur = name;
     for (var k in secs) secs[k].hidden = k !== name;
+    [].forEach.call(form.querySelectorAll('[data-err]'), function(e){ e.hidden = true; });
     paint();
-    if (push) history.pushState({ s: name }, '', name === 'need' ? location.pathname + location.search : '#' + name);
-    scrollTo(0, 0);
-    var h = secs[name].querySelector('h1,h2'); if (h && push) h.focus({ preventScroll: true });
-    if (name === 'book'){ if (!hasMe()) return show('reach', false); openBook(); }
+    if (push) history.pushState({ s: name }, '', name === 'role' ? location.pathname + location.search : '#' + name);
+    scrollTo(0, 0); var h = secs[name].querySelector('h1,h2'); if (h && push) h.focus({ preventScroll: true });
+    if (name === 'book') openBook();
   }
-  addEventListener('popstate', function(e){ show((e.state && e.state.s) || (location.hash || '').slice(1) || 'need'); });
-  function goBack(){ if (history.state && history.state.s) history.back(); else show(FLOW[Math.max(0, FLOW.indexOf(cur) - 1)] || 'how', true); }
+  addEventListener('popstate', function(e){ show((e.state && e.state.s) || (location.hash || '').slice(1) || 'role'); });
+  function goBack(){ if (history.state && history.state.s) history.back(); else show(FLOW[Math.max(0, FLOW.indexOf(cur) - 1)] || 'role', true); }
   back.addEventListener('click', goBack);
-  next.addEventListener('click', function(){
+  function forward(){
     if (next.disabled) return;
-    if (cur === 'reach') return send();
+    var p = problem(), err = secs[cur].querySelector('[data-err]');
+    if (p){ err.textContent = p[1]; err.hidden = false; $(p[0]).setAttribute('aria-invalid', 'true'); $(p[0]).focus(); return; }
     if (cur === 'budget' && !a.band){ a.budget = +range.value; save(); }
+    if (cur === 'reach') return finish();
     show(FLOW[FLOW.indexOf(cur) + 1], true);
-  });
+  }
+  next.addEventListener('click', forward);
+  form.addEventListener('submit', function(e){ e.preventDefault(); forward(); });
+  form.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); var fs = [].slice.call(secs[cur].querySelectorAll('.sf-f input:not([disabled])')), i = fs.indexOf(e.target); if (i > -1 && i < fs.length - 1 && !fs[i + 1].value) fs[i + 1].focus(); else forward(); } });
 
   form.addEventListener('click', function(e){
     if (e.target.closest('[data-back]')) return goBack();
-    var p = e.target.closest('[data-path]');
-    if (p){ a.path = p.getAttribute('data-path'); save(); track(a.path === 'book' ? 'call_clicked' : 'request_clicked', { channel: channel }); return show(a.path === 'book' ? 'reach' : a.path, true); }
     var o = e.target.closest('.sf-o[data-k]'); if (!o) return;
     var k = o.getAttribute('data-k'), v = o.getAttribute('data-v');
-    if (!started){ started = true; track('check_started', { channel: channel }); warm(); }
+    if (!begun){ begun = Date.now(); store.set('st-t', begun); track('check_started', { channel: channel }); }
     if (o.hasAttribute('data-multi')){
-      var l = list(k), at = l.indexOf(v);
-      if (at > -1) l.splice(at, 1); else l.push(v);
-      a[k] = l; save(); paint();
-      if (v === 'other' && at < 0 && other) other.focus();
-      return;
+      var l = list(k), at = l.indexOf(v); if (at > -1) l.splice(at, 1); else l.push(v);
+      a[k] = l; save(); paint(); if (v === 'other' && at < 0) other.focus(); return;
     }
     a[k] = v; save(); paint();
-    setTimeout(function(){ show(FLOW[FLOW.indexOf(cur) + 1], true); }, 160);
+    if (k === 'role') track('role_picked', { role: v, channel: channel });
+    if (v === 'owner' || v === 'staff') Lead.warm();
+    setTimeout(function(){ show(k === 'role' && (v === 'maker' || v === 'looking') ? 'look' : FLOW[FLOW.indexOf(k) + 1], true); }, 160);
   });
-  if (other) other.addEventListener('input', function(){ a.other = other.value.slice(0, 120); save(); next.disabled = !ready(); });
+  form.addEventListener('input', function(e){
+    var k = FIELD[e.target.id]; if (k){ a[k] = e.target.value; save(); e.target.removeAttribute('aria-invalid'); secs[cur].querySelector('[data-err]').hidden = true; }
+    if (e.target === other){ a.other = other.value.slice(0, 120); save(); next.disabled = !ready(); }
+  });
+  noSite.addEventListener('click', function(){ a.noSite = !a.noSite; if (a.noSite) a.site = ''; save(); secs.biz.querySelector('[data-err]').hidden = true; paint(); });
   range.addEventListener('input', function(){ a.budget = +range.value; a.band = ''; save(); paint(); });
   elseBtn.addEventListener('click', function(){ a.elseOpen = !(a.elseOpen || a.band); if (!a.elseOpen) a.band = ''; save(); paint(); });
   bands.addEventListener('click', function(e){ var x = e.target.closest('[data-band]'); if (!x) return; var v = x.getAttribute('data-band'); a.band = a.band === v ? '' : v; a.elseOpen = true; save(); paint(); });
-  form.addEventListener('submit', function(e){ e.preventDefault(); if (cur === 'reach') send(); });
 
-  /* ---------- the answers, for the booking and for Tom ---------- */
-  function summary(){
+  /* ---------- the answers, once, for Tom's email and for the booking ---------- */
+  function lead(){
     var need = list('need').filter(function(v){ return v !== 'other'; }).map(function(v){ return label('need', v); });
-    if (list('need').indexOf('other') > -1) need.push((a.other || '').trim() || 'Something else');
-    var goal = list('goal').map(function(v){ return label('goal', v); });
-    return [need.length ? 'Needs: ' + need.join(', ') : '', goal.length ? 'Goal: ' + goal.join(', ') : '', a.when ? 'Start: ' + label('when', a.when) : '',
-      a.band ? 'Budget: ' + a.band : a.budget ? 'Budget: about ' + pounds(a.budget) : '', 'Came from: ' + channel].filter(Boolean).join('\n');
+    if (list('need').indexOf('other') > -1) need.push(val('other') || 'Something else');
+    var cost = a.band || pounds(a.budget || B.start), low = 0; B.bands.forEach(function(x){ if (x[0] === a.band) low = x[1]; });
+    return { name: val('name'), tel: val('tel'), mail: val('mail').toLowerCase(), biz: val('biz'), site: a.noSite ? '' : val('site'), role: a.role, when: a.when, pounds: low || a.budget || B.start, money: cost, born: begun || undefined, src: src, from: 'start', route: byMessage() ? 'message' : 'call',
+      lines: ['What it does: ' + val('what'), 'Online: ' + (a.noSite ? 'nothing yet' : val('site')), 'Role: ' + label('role', a.role), 'Needs: ' + need.join(', '), 'Start: ' + label('when', a.when), 'Budget: ' + (a.band ? '' : 'about ') + cost, want ? 'Liked: ' + want[0] : '', 'Came from: ' + channel].filter(Boolean) };
   }
-
-  /* ---------- the call: Calendly or Cal.com inline, else a request ---------- */
-  var calLoaded = false, calBooted = '';
-  function warm(){
-    if (!S.calendly || /cal\.com\//.test(S.calendly) || window.Calendly || calLoaded) return;
-    calLoaded = true;
-    var s = d.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
-    s.onerror = function(){ calLoaded = 'failed'; }; d.head.appendChild(s);
+  function finish(){
+    var x = lead(), call = x.route === 'call'; track('details_added', { channel: channel, route: x.route });
+    if (call){ var bot = false; Lead.send(x, function(ok, why){ bot = why === 'bot'; }); return show(bot ? 'look' : 'book', true); }
+    next.disabled = true; next.textContent = 'Sending…';
+    Lead.send(x, function(ok, why){
+      if (why === 'bot') return show('look', true);
+      /* the page never says Tom has it when he does not: if the inbox did not take it, WhatsApp does the job in one tap */
+      $('sentH').textContent = ok ? 'Thanks, ' + x.name.split(/\s+/)[0] + '. I’ve got it.' : 'One last tap.';
+      $('sentMsg').textContent = ok ? 'I read every one of these myself and I’ll message you on WhatsApp.' : 'Your answers are written out below. Send them on WhatsApp and they are with me.';
+      $('sentWa').hidden = ok; $('sentWaA').href = 'https://wa.me/' + String(S.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi Tom, it’s ' + x.name + ' from ' + x.biz + '.\n\n' + x.lines.join('\n'));
+      show('sent', true);
+    });
   }
   function openBook(){
-    var cal = $('cal'), none = $('calNone'), note = 'WhatsApp: ' + me.tel + '\n' + summary();
-    if (calBooted === note && cal.querySelector('iframe')) return;
-    calBooted = note;
-    function fallback(){ cal.innerHTML = ''; cal.hidden = true; none.hidden = false; }
-    if (!S.calendly) return fallback();
-    none.hidden = true; cal.hidden = false;
-    var join = S.calendly.indexOf('?') > -1 ? '&' : '?';
-    if (/cal\.com\//.test(S.calendly)){ cal.innerHTML = '<iframe title="Book a call" src="' + S.calendly + join + 'embed=true&theme=dark&name=' + enc(me.name) + '&email=' + enc(me.mail) + '&notes=' + enc(note) + '"></iframe>'; return; }
-    var url = S.calendly + join + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3&name=' + enc(me.name) + '&email=' + enc(me.mail) + '&a1=' + enc(note);
-    var boot = function(){ if (!window.Calendly) return fallback(); cal.innerHTML = ''; window.Calendly.initInlineWidget({ url: url, parentElement: cal }); };
-    if (window.Calendly) boot();
-    else { warm(); var waited = 0, iv = setInterval(function(){ waited += 150; if (window.Calendly){ clearInterval(iv); boot(); } else if (calLoaded === 'failed' || waited > 8000){ clearInterval(iv); fallback(); } }, 150); }
+    cur = 'reach'; var p = problem(); if (p || !a.role){ history.replaceState(null, '', location.pathname + location.search); return show(a.role ? 'reach' : 'role'); } cur = 'book';
+    var x = lead(), t = Lead.tel(x.tel); $('confirm').href = Lead.confirmHref(x);
+    Lead.calendar($('cal'), { name: x.name, mail: x.mail, src: src, lines: ['Business: ' + x.biz, 'WhatsApp: ' + t.e164].concat(x.lines) }, function(){ $('cal').hidden = true; $('calNone').hidden = false; });
   }
-  addEventListener('message', function(e){
-    var booked = (/calendly\.com$/.test(e.origin) && e.data && e.data.event === 'calendly.event_scheduled') || (/cal\.com$/.test(e.origin) && e.data && /booking(Successful|_successful)/i.test(JSON.stringify(e.data)));
-    if (!booked) return;
-    track('call_booked', { channel: channel, tool: /cal\.com$/.test(e.origin) ? 'cal.com' : 'calendly' });
-    var done = $('done'); done.textContent = 'Booked. The confirmation is on its way to your email. Speak soon.'; done.hidden = false;
-  });
-
-  /* ---------- the request: their details and answers, written out and handed to their email app ---------- */
-  function send(){
-    var name = $('fName').value.trim(), tel = $('fTel').value.trim(), mail = $('fMail').value.trim(), err = $('err');
-    var bad = name.length < 2 ? 'Add your name.' : tel.replace(/\D/g, '').length < 9 ? 'Add a WhatsApp number I can reach you on.' : !/^\S+@\S+\.\S+$/.test(mail) ? 'Add an email address.' : '';
-    if (bad){ err.textContent = bad; err.hidden = false; return; }
-    err.hidden = true;
-    me = { name: name, tel: tel, mail: mail }; store.set('st-me', me);
-    if (booking()){ track('details_added', { channel: channel }); return show('book', true); }
-    var msg = 'Hi Tom, here is my request.\n\nName: ' + name + '\nWhatsApp: ' + tel + '\nEmail: ' + mail + '\n\n' + summary();
-    var wa = String(S.whatsapp || '').replace(/\D/g, '');
-    var mailHref = 'mailto:' + S.email + '?subject=' + enc('Request from ' + name) + '&body=' + enc(msg);
-    var href = wa ? 'https://wa.me/' + wa + '?text=' + enc(msg) : mailHref;
-    $('sentMail').href = mailHref;
-    $('sentMsg').textContent = wa ? 'WhatsApp has opened with your request written out. Press send and it is with me.' : 'Your email app has opened with your request written out. Press send and it is with me.';
-    track('request_sent', { channel: channel });
-    show('sent', true);
-    location.href = href;
-  }
+  Lead.onBooked(function(){ track('call_booked', { channel: channel, tool: 'calendly' }); show('booked', true); });
 
   /* ---------- first paint ---------- */
   track('start_view', { channel: channel });
-  var first = (location.hash || '').slice(1);
-  if (first && secs[first] && first !== 'sent' && list('need').length){ history.replaceState({ s: first }, '', '#' + first); show(first); }
-  else { if (location.hash) history.replaceState(null, '', location.pathname + location.search); show('need'); }
+  var first = (location.hash || '').slice(1), at = FLOW.indexOf(first);
+  if (first && secs[first] && !END[first] && a.role && (first === 'look' || first === 'book' || at > 0)){ history.replaceState({ s: first }, '', '#' + first); show(first); }
+  else { if (location.hash) history.replaceState(null, '', location.pathname + location.search); show('role'); }
 })();

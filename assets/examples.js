@@ -15,12 +15,12 @@
     if (!box.offsetParent) return;
     var f = frame = d.createElement('iframe'); f.title = x.name + ', running live'; f.src = base + x.demo; win.appendChild(f); fit();
     var show = function(){ if (f === frame) win.classList.add('is-ready'); };
-    f.addEventListener('load', function(){ var n = 0, t = setInterval(function(){ var ok = !/\?s=1$/.test(x.demo); try { ok = ok || f.contentDocument.documentElement.dataset.ready === '1'; } catch (e){} if (ok || ++n > 120){ clearInterval(t); setTimeout(show, 500); } }, 100); });
+    f.addEventListener('load', function(){ var n = 0, t = setInterval(function(){ var ok = !/\?s=1(#|$)/.test(x.demo); try { ok = ok || f.contentDocument.documentElement.dataset.ready === '1'; } catch (e){} if (ok || ++n > 120){ clearInterval(t); setTimeout(show, 500); } }, 100); });
   };
   var pick = function(i, quiet){
     cur = (i + ALL.length) % ALL.length; var x = ALL[cur];
     links.forEach(function(a){ if (a.dataset.ex === x.slug){ a.setAttribute('aria-current', 'true'); if (!quiet){ var l = q('.ex-list'), y = a.offsetTop - l.offsetTop; if (y < l.scrollTop + 30 || y > l.scrollTop + l.clientHeight - 80) l.scrollTo({ top: y - l.clientHeight / 2, behavior: 'smooth' }); } } else a.removeAttribute('aria-current'); });
-    q('[data-ex-name]').textContent = x.name; q('[data-ex-short]').textContent = x.short; q('[data-ex-full]').href = base + x.demo; q('[data-ex-page]').href = base + x.page; q('[data-ex-page]').hidden = /^demos/.test(x.page);
+    q('[data-ex-name]').textContent = x.name; q('[data-ex-short]').textContent = x.short; q('[data-ex-full]').href = base + (x.full || x.demo); q('[data-ex-page]').href = base + x.page; q('[data-ex-page]').hidden = /^demos/.test(x.page);
     still.src = base + (size === 'ph' ? x.ph : x.small); still.alt = x.name;
     if (!quiet){ history.replaceState(null, '', '#' + x.slug); if (window.skTrack) skTrack('example_viewed', { slug: x.slug }); }
     clearTimeout(timer); timer = setTimeout(load, quiet ? 0 : 220);

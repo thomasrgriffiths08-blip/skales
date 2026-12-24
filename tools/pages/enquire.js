@@ -73,7 +73,7 @@ module.exports = { pages: [{
       <h2 tabindex="-1">Where can I reach you?</h2><p class="sf-sub">Last step. I reply to every enquiry myself.</p>
       <label class="sf-f"><span>Your name</span><input type="text" id="fName" autocomplete="name" maxlength="80" placeholder="Your name" required></label>
       <label class="sf-f"><span>Email</span><input type="email" id="fMail" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@yourbusiness.co.uk" required></label>
-      <label class="sf-f"><span>Mobile or WhatsApp</span><input type="tel" id="fTel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="07700 900123" required></label>
+      <label class="sf-f"><span>Mobile or WhatsApp</span><input type="tel" id="fTel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Your mobile" required></label>
       <input type="checkbox" id="fBot" name="botcheck" class="eq-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="sf-err" id="err" hidden role="alert"></p>
     </section>
@@ -98,6 +98,6 @@ module.exports = { pages: [{
 </main>
 <div class="sf-bar" id="bar"><button type="button" class="btn btn-ghost" id="back" hidden>Back</button><button type="button" class="btn btn-live" id="next" disabled>Continue</button></div>
 <script>window.EQQS=${JSON.stringify(QS.map(x => ({ key: x.key, multi: !!x.multi, opts: x.opts.map(o => ({ v: o.v, t: o.t })) })))};window.EQBUDGET=${JSON.stringify(BUDGET)};window.EQKEY=${JSON.stringify(site.formKey || '')};</script>`;
-    return L.page(L.head({ b, path: '/enquire/', title, description, og: 'enquire', nodes, noindex: true, css: ['start.css', 'enquire.css'], dark: false, preconnect: site.calendly ? ['https://assets.calendly.com', 'https://calendly.com'] : [] }), body, L.scripts(b, ['enquire.js']));
+    return L.page(L.head({ b, path: '/enquire/', title, description, og: 'enquire', nodes, noindex: true, css: ['start.css', 'enquire.css'], dark: false, preconnect: site.calendly ? ['https://assets.calendly.com', 'https://calendly.com'] : [] }), body, L.scripts(b, ['lead.js', 'enquire.js']));
   }
 }]};
