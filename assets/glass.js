@@ -2,6 +2,8 @@
    Chrome, Edge and Arc. Everywhere else the frosted glass in glass.css stays. Also: tells the page it is moving. */
 (function(){
   var d = document, root = d.documentElement;
+  /* on a phone the footer lists fold up; without this script they are simply open */
+  if (matchMedia('(max-width: 800px)').matches){ var fold = function(){ d.querySelectorAll('.f-col').forEach(function(c){ c.open = false; }); }; if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', fold); else fold(); }
   var moving = function(){ root.classList.toggle('is-moving', scrollY > (window.skHero || 40)); };
   addEventListener('scroll', moving, { passive: true }); moving();
   if (!/Chrome\/\d+/.test(navigator.userAgent) || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;

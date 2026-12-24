@@ -13,6 +13,8 @@ Static, hand-built, no dependencies. Every page is generated from a few data fil
 | Add or change a full app (CRM or interactive website) | `data/apps.js` holds its name, copy and pictures. Keep its readable source **outside this repo, which is public** | `VAULT_SRC=<folder of sources> NODE_PATH=<esbuild, terser, javascript-obfuscator, sharp> node tools/vault.js <slug>` seals it into `demos/<slug>/` (`vault.js` is kept out of this repo on purpose) · `node tools/build.js` · `node tools/og.js work-<slug>` |
 | Add or change a visualiser page | `data/visualisers.js`: which app it runs, where its designer opens, the copy, the questions and the trades it links to. `tool` on the entry in `data/apps.js` marks an app as a visualiser | `node tools/build.js` · `node tools/og.js visualisers-<slug>` |
 | Change who reaches the calendar | `CALL_RULES` at the top of `tools/pages/start.js`: which start dates and budgets are asked for a message first. Empty both lists and every owner gets the calendar | `node tools/build.js` |
+| Change a trade in the See yours visualiser (its photo, choices, sample prices or the job it runs) | `data/yours.js`, photos in `assets/yours/` | `node tools/build.js` |
+| Change the showroom on `/work/` | `ROOM` and `PHONES` in `data/yours.js` | `node tools/build.js` |
 | Change what a lead email says, or which phone numbers and emails are refused | `assets/lead.js` (used by `/start/`, `/book/`, the home page and `/enquire/`) | `node tools/build.js` |
 | Change the page behind the Instagram link | `tools/pages/ig.js` (`/ig/`) | `node tools/build.js` |
 | Change page copy or layout | `tools/pages/*.js` | `node tools/build.js` |

@@ -1,17 +1,17 @@
 [
   {
     "key": "home",
-    "title": "Get found. Get booked. Get paid.",
+    "title": "What would your new website look like?",
     "kicker": "Skales · websites · CRMs · AI · UK",
-    "sub": "Websites and the CRM behind them for UK service businesses. A real one runs live on the page.",
-    "image": "assets/apps/emberwell-schedule.webp"
+    "sub": "Pick your trade, type your name and watch it build. Websites and booking systems for UK service businesses.",
+    "image": "assets/apps/ferncroft.webp"
   },
   {
     "key": "work",
-    "title": "Every one opens and works.",
-    "kicker": "Examples · CRMs, websites and AI",
-    "sub": "34 live examples you can click through, from full CRMs to websites that quote the job.",
-    "image": "assets/apps/ostro-air-crm.webp"
+    "title": "Work people play with.",
+    "kicker": "Visualisers · CRMs · websites · AI",
+    "sub": "34 live examples you can try, from driveways customers design to full CRMs.",
+    "image": "assets/apps/tarnwell-pools.webp"
   },
   {
     "key": "crm",

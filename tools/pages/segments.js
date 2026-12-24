@@ -2,6 +2,8 @@
    a website for this trade need?" in its first two sentences, then shows the automations that matter
    most to that trade, the demos preset to it (?kind= on /try/), the builds that fit, and its own
    questions. Pages are only added for trades with something real to say; never one per town. */
+/* which trade the visualiser on the home page opens with, when someone presses See yours on a trade page */
+const YOURS = { plumbers: 'heat', electricians: 'elec', roofers: 'roof', builders: 'ext', 'kitchen-and-bathroom-fitters': 'kitchen', landscapers: 'garden', cleaners: 'clean', 'window-cleaners': 'clean', 'carpet-cleaners': 'clean', 'driveway-cleaning': 'clean', garages: 'garage', 'mobile-mechanics': 'garage', salons: 'salon', 'beauty-clinics': 'salon', 'nail-technicians': 'salon', 'makeup-artists': 'salon', 'driveway-installers': 'drive', 'heat-pump-installers': 'heat', 'stove-installers': 'heat', 'loft-conversions': 'ext', 'garden-rooms': 'garden', 'lawn-care': 'garden', 'oven-cleaning': 'clean', 'car-body-repair': 'garage', 'car-valeting': 'garage', 'caravan-servicing': 'garage', 'security-installers': 'elec', 'solar-installers': 'elec', 'tv-aerial-installers': 'elec' };
 const L = require('../lib.js');
 const { site, esc } = L;
 const SG = require('../../data/segments.js');
@@ -144,7 +146,7 @@ ${vzFor(s).length && !lead ? `<section class="hs tp-vz" id="visualiser" aria-lab
       <h2 id="h-book">Want this working for your business?</h2>
       <p class="lead">A free 45-minute call with me, Tom: what is costing you work, what I would build first, and a fixed price.</p>
     </div>
-    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}start/?from=for-${s.slug}">Book in three taps</a></div>
+    <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}?t=${YOURS[s.slug] || 'other&amp;k=' + encodeURIComponent(s.label)}">See yours</a></div>
   </div>
 </section>
 </main>

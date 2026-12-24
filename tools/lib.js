@@ -209,36 +209,31 @@ ${jsonld(nodes)}
 
 /* ---------- header / footer ---------- */
 const IC = {
-  home: '<path d="M4 10.8 12 4l8 6.8V19a1.4 1.4 0 0 1-1.4 1.4h-3.9v-5.6H9.3v5.6H5.4A1.4 1.4 0 0 1 4 19z"/>',
-  crm: '<rect x="3.6" y="5" width="16.8" height="14.6" rx="3.2"/><path d="M3.6 10h16.8M8.2 3.4v3.4M15.8 3.4v3.4M8 14h3.4"/>',
+  home: '<rect x="3.6" y="5" width="16.8" height="14" rx="3.2"/><path d="M3.6 9.4h16.8M9 14.4l2.2 2.1 4-4.2"/>',
   work: '<rect x="4" y="4" width="7" height="7" rx="2.1"/><rect x="13" y="4" width="7" height="7" rx="2.1"/><rect x="4" y="13" width="7" height="7" rx="2.1"/><rect x="13" y="13" width="7" height="7" rx="2.1"/>',
-  services: '<path d="M12 3.6 20 8l-8 4.4L4 8z"/><path d="m4.4 12.2 7.6 4.2 7.6-4.2M4.4 16.2l7.6 4.2 7.6-4.2"/>',
   book: '<path d="M6.6 4h3l1.5 4.2-2 1.3a10.5 10.5 0 0 0 5.4 5.4l1.3-2L20 14.4v3a2.2 2.2 0 0 1-2.4 2.2C10.6 19 5 13.4 4.4 6.4A2.2 2.2 0 0 1 6.6 4z"/>',
 };
+/* three things in the menu: see yours, see the work, talk to me. Everything else is in the footer and on the home page list */
 const NAV = [
-  { key: 'crm',      label: 'Live CRM',  path: 'crm/' },
-  { key: 'visualisers', label: 'Visualisers', path: 'visualisers/' },
-  { key: 'work',     label: 'Examples',  path: 'work/' },
-  { key: 'services', label: 'Services',  path: 'services/' },
-  { key: 'ai',       label: 'AI',        path: 'ai/' },
-  { key: 'why',      label: 'About',     path: 'why/' },
+  { key: 'home', label: 'See yours', path: '' },
+  { key: 'work', label: 'Work',      path: 'work/' },
 ];
-const TABS = [['home', 'Home', ''], ['crm', 'Live CRM', 'crm/'], ['work', 'Examples', 'work/'], ['services', 'Services', 'services/'], ['book', 'Book', 'book/']];
-const isWork = k => ['work', 'websites', 'tools', 'system', 'try'].includes(k);
-/* three floating pieces on a laptop; on a phone the menu is a glass tab bar at the bottom */
+const TABS = [['home', 'See yours', ''], ['work', 'Work', 'work/'], ['book', 'Book', 'book/']];
+const isWork = k => ['work', 'websites', 'tools', 'system', 'try', 'crm', 'visualisers'].includes(k);
+/* three floating pieces on a laptop; on a phone just the name at the top and a glass tab bar at the bottom */
 function header(b, active){
   const on = k => active === k || (k === 'work' && isWork(active)) ? ' aria-current="page"' : '';
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-head hd">
   ${wordmark(b)}
-  <nav class="hd-nav gl" aria-label="Main">${NAV.map(n => `<a href="${b}${n.path}"${on(n.key)}>${n.label}</a>`).join('')}</nav>
+  <nav class="hd-nav gl" aria-label="Main">${NAV.map(n => `<a href="${b}${n.path || (b ? '' : './')}"${on(n.key)}>${n.label}</a>`).join('')}</nav>
   <a class="hd-book gl" href="${b}book/">Book a call</a>
 </header>
-<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${k === 'work' && active === 'visualisers' ? ' aria-current="page"' : on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
+<nav class="tb gl" aria-label="Menu">${TABS.map(([k, t, p]) => `<a href="${b}${p || (b ? '' : './')}"${on(k)}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</a>`).join('')}</nav>`;
 }
 function footer(b, o = {}){
   const link = ([t, p]) => `<a href="${/^(https?:|mailto:)/.test(p) ? p : b + p}"${/^https?:/.test(p) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
-  const work = [['All the examples', 'work/'], ['Visualisers', 'visualisers/'], ['Live CRM', 'crm/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
+  const work = [['All the work', 'work/'], ['Visualisers', 'visualisers/'], ['Live CRM', 'crm/'], ['Websites', 'work/websites/'], ['The system', 'work/system/'], ['AI calls and demos', 'ai/'], ['Try it: live demos', 'try/']];
   const services = [['All services', 'services/'], ['Websites', 'services/websites/'], ['Booking and CRM', 'services/booking-and-crm/'], ['AI receptionist', 'services/ai-receptionist/'], ['AI employees', 'services/ai-employees/'], ['Business automation', 'services/business-automation/'], ['Follow-up texts', 'services/follow-up-automation/'], ['Meta ads', 'services/meta-ads/'], ['Google ads', 'services/google-ads/']];
   const studio = [['Every automation', 'automations/'], ['SEO and GEO', 'seo/'], ['By trade', 'for/'], ['Compare', 'compare/'], ['Questions, answered', 'faq/'], ['About', 'why/'], ['Notes', 'notes/'], ['Book a call', 'book/'], ['Free teardown', 'teardown.html']];
   const contact = [[site.email, 'mailto:' + site.email], [site.instagramHandle + ' on Instagram', site.instagram]];
@@ -248,9 +243,7 @@ function footer(b, o = {}){
     <div class="f-top">
       <div class="f-brand">${wordmark(b)}<p>${esc(site.tagline)}. One person, ${esc(site.areaServed)}. ${esc(workLine())} running live on this site, every business in them invented.</p>
         <div class="f-contact"><h2>Contact</h2>${contact.map(link).join('')}${site.whatsapp ? `<a data-wa="Hi Tom, found you through your site." href="${waHref('Hi Tom, found you through your site.')}">WhatsApp</a>` : ''}</div></div>
-      <div><h2>Examples</h2>${work.map(link).join('')}</div>
-      <div><h2>Services</h2>${services.map(link).join('')}</div>
-      <div><h2>Studio</h2>${studio.map(link).join('')}</div>
+      ${[['Work', work], ['Services', services], ['Studio', studio]].map(([h, l]) => `<details class="f-col" open><summary><h2>${h}</h2></summary>${l.map(link).join('')}</details>`).join('\n      ')}
     </div>
     <div class="f-row">
       <span>&copy; <span data-year></span> ${esc(site.name)} &middot; ${esc(site.areaServed)}</span>

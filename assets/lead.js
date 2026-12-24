@@ -1,4 +1,4 @@
-/* The booking check, shared by /start/, /book/, /enquire/ and the home page (window.Lead).
+/* The booking check, shared by /start/, /book/, /enquire/, the home page form and "See yours" (window.Lead).
    - tel():  is this a number a person could be rung on? UK mobiles and landlines by their real shape, other countries with
              their + code. Made-up ones are refused: 0000, 1234567, and the 07700 900 range kept for films and examples.
    - mail(): shape, throwaway inboxes and the usual typos (gmial.com).
@@ -76,13 +76,13 @@
     try { if (sessionStorage.getItem('sk_lead') === key) return cb(true, 'already'); } catch (e){}
     var g = L.grade(x), hello = 'Hi ' + first + ', Tom from Skales here. Thanks for telling me about ' + (x.biz || 'your business') + '.';
     var msg = [g.label.toUpperCase() + (g.good.length ? ': ' + g.good.join(', ') : ''), g.bad.length ? 'Look out for: ' + g.bad.join(', ') : '', '',
-      'Name: ' + x.name, 'Business: ' + (x.biz || 'not given'), 'Mobile: ' + (t.e164 || x.tel), 'Email: ' + x.mail].concat(x.lines || [], ['',
+      'Name: ' + x.name, 'Business: ' + (x.biz || 'not given'), 'Mobile: ' + (t.e164 || x.tel), 'Email: ' + (x.mail || 'not asked for yet, they add it when they pick a time')].concat(x.lines || [], ['',
       x.route === 'call' ? 'They were shown the calendar next. No Calendly email in the next few minutes means they did not pick a time, so message them.' : 'They were not offered the calendar. They are expecting a message from you.', '',
       t.ok && t.mobile ? 'Message them: https://wa.me/' + t.wa + '?text=' + enc(hello) : 'Ring them: ' + (t.e164 || x.tel)]).filter(function(l, i, a){ return l !== '' || a[i - 1] !== ''; }).join('\n');
     var settled = false, done = function(ok){ if (settled) return; settled = true; if (ok){ try { sessionStorage.setItem('sk_lead', key); } catch (e){} track('lead_sent', { from: x.from, grade: g.label }); } cb(ok); };
     setTimeout(function(){ done(false); }, 12000);
     fetch('https://api.web3forms.com/submit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: S.formKey, subject: g.label + ': ' + (x.biz || x.name) + (x.money ? ', ' + x.money : '') + (x.route === 'call' ? '' : ' (wants a message)'), from_name: 'Skales website', name: x.name, email: x.mail, replyto: x.mail, phone: t.e164 || x.tel, message: msg, botcheck: '' }) })
+      body: JSON.stringify({ access_key: S.formKey, subject: g.label + ': ' + (x.biz || x.name) + (x.money ? ', ' + x.money : '') + (x.route === 'call' ? '' : ' (wants a message)'), from_name: 'Skales website', name: x.name, email: x.mail || undefined, replyto: x.mail || undefined, phone: t.e164 || x.tel, message: msg, botcheck: '' }) })
       .then(function(r){ return r.json(); }).then(function(j){ done(!!(j && j.success)); }).catch(function(){ done(false); });
   };
 
@@ -95,7 +95,7 @@
   L.calendar = function(box, x, onFail){
     var note = (x.lines || []).join('\n'), sig = x.mail + note; if (box.__sig === sig && box.querySelector('iframe')) return; box.__sig = sig;
     if (!S.calendly) return onFail();
-    var u = x.src || {}, url = S.calendly + (S.calendly.indexOf('?') > -1 ? '&' : '?') + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3&name=' + enc(x.name) + '&email=' + enc(x.mail) + '&a1=' + enc(note);
+    var u = x.src || {}, url = S.calendly + (S.calendly.indexOf('?') > -1 ? '&' : '?') + 'hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&text_color=0a0a0a&primary_color=0071e3&name=' + enc(x.name) + (x.mail ? '&email=' + enc(x.mail) : '') + '&a1=' + enc(note);
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function(k){ if (u[k]) url += '&' + k + '=' + enc(u[k]); });
     var boot = function(){ if (!window.Calendly) return onFail(); box.innerHTML = ''; window.Calendly.initInlineWidget({ url: url, parentElement: box }); };
     if (window.Calendly) return boot();
@@ -133,7 +133,7 @@
       L.calendar(cal, { name: x.name, mail: x.mail, lines: ['Business: ' + x.biz, 'WhatsApp: ' + t.e164].concat(lines), src: src }, function(){ cal.hidden = true; fb.hidden = false; box.classList.remove('is-cal'); });
       box.querySelector('[data-confirm]').href = L.confirmHref(x); box.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
-    L.onBooked(function(){ track('call_booked', { from: from, tool: 'calendly' }); ok.hidden = false; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    L.onBooked(function(){ if (!box.classList.contains('is-cal')) return; track('call_booked', { from: from, tool: 'calendly' }); ok.hidden = false; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
     /* a draft from the builder rides along: its reference, trade, name and town */
     function draft(){
       var q = new URLSearchParams(location.search), map = {}, o = { ref: q.get('d') || '', t: q.get('t') || '', n: q.get('n') || '', w: q.get('w') || '' };

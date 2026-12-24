@@ -13,7 +13,7 @@ Key facts:
 - Book a call: https://skales.studio/book/
 
 ## Pages
-- [Home](https://skales.studio/): what Skales builds, with a live demonstration build on the page.
+- [Home](https://skales.studio/): pick a trade, type a business name and see that website built on the page, watch one job run from first enquiry to paid, then ask for a price.
 - [Live CRM](https://skales.studio/crm/): Emberwell, a full CRM for a made-up heating and plumbing firm that anyone can use on the page with no sign-up: booking and moving jobs, instant quotes, one inbox, invoices that chase themselves.
 - [Visualisers](https://skales.studio/visualisers/): tools a customer uses on a firm’s own website to design the job and see a guide price, then send it as an enquiry: [driveway visualiser](https://skales.studio/visualisers/driveways/), [swimming pool visualiser](https://skales.studio/visualisers/swimming-pools/), [garden design visualiser](https://skales.studio/visualisers/gardens/), [extension visualiser](https://skales.studio/visualisers/extensions/), [air con room sizer](https://skales.studio/visualisers/air-conditioning/).
 - [Examples: six crms and twenty websites](https://skales.studio/work/): every demonstration CRM, website and AI build, each running live and each with its own page.

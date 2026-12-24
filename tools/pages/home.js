@@ -1,126 +1,80 @@
 const L = require('../lib.js');
-const { site, builds, esc, Words } = L;
-const { live, tools } = require('../stage.js');
-const V = require('../voice/embed.js');
-const VZ = require('../../data/visualisers.js');
+const { site, esc } = L;
 const RECENT = require('../../data/apps.js');
-const TRY = require('./try.js').DEMOS.filter(x => x.live);
+const Y = require('../../data/yours.js');
 
-/* The home, in the order a stranger thinks: what do you do, can I touch it, what does it do for my day, have you done my
-   kind of business, what do your websites look like, how does it work, let's talk. The live CRM is the picture. */
-const CRMS = RECENT.filter(x => x.kind === 'crm' && x.shelf !== false);
-const SITES = RECENT.filter(x => x.kind === 'site' && x.home && !VZ.some(v => v.app === x.slug));
-const pic = (b, x, sizes, w = 1440) => `<img src="${b}assets/apps/${x.slug}-800.webp" srcset="${b}assets/apps/${x.slug}-800.webp 800w, ${b}assets/apps/${x.slug}.webp 1800w" sizes="${sizes}" width="1800" height="1125" alt="${esc(x.name)}: ${esc(x.short)}" loading="lazy" decoding="async">`;
-const card = (b, x, sizes) => `<a class="shot" href="${b}work/${x.slug}/">
-      <span class="shot-pic">${pic(b, x, sizes)}</span>
-      <span class="shot-cap"><b>${esc(x.name)}</b><span>${esc(x.trade)}</span><i>Open</i></span>
-    </a>`;
+/* The home page asks one question: what would yours look like? A visitor picks a trade, sees a website with their own name on
+   it, and asks for a price. Under it, in order: one job run from start to finish, the work to drag and try, what I build, and
+   a call. No CRM opens itself here: on a phone a live dashboard reads as "I have landed on somebody's app". */
+const T = Y.TRADES, FRONT = ['drive', 'pool', 'garden', 'ext', 'heat', 'air', 'roof', 'other'];
+const photo = (b, n, { alt = '', eager = false, cls = '' } = {}) => `<picture${cls ? ` class="${cls}"` : ''}><source media="(min-width: 900px)" srcset="${b}assets/yours/${n}.webp"><img src="${b}assets/yours/${n}-p.webp" width="1080" height="1080" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async" draggable="false"></picture>`;
+/* a photo to drag from bare ground to finished: shared with the showroom on /work/ */
+const ba = (b, k, eager) => `<div class="ba" data-ba>${photo(b, T[k].seq[0], { alt: `${T[k].n}: before`, eager, cls: 'ba-b' })}<div class="ba-a">${photo(b, T[k].o[0][1], { alt: `${T[k].n}: finished`, eager })}</div><span class="ba-l" role="slider" tabindex="0" aria-label="Drag from before to finished" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></div>`;
 
-const hero = b => `<section aria-labelledby="h-top">
-  <div class="fr-top">
-    <h1 id="h-top"><span>Get found.</span> <span>Get booked.</span> <span>Get paid.</span></h1>
-    <p class="lead">I build the website that brings the work in, and the CRM that runs it. One person, one flat price.</p>
-    <div class="fr-btns"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${b}work/">See the examples</a></div>
-  </div>
-  ${live(b)}
-  <p class="fr-note">This is a working CRM, not a video. The business and everyone in it is made up, so press anything.</p>
+const top = b => `<section class="yh-top wrap" aria-labelledby="h-top">
+  <h1 id="h-top">What would your new website look like?</h1>
+  <p class="lead">I build websites and booking systems for service businesses. Pick your trade.</p>
+  <div class="yh-grid">${FRONT.map((k, i) => `<a class="yt" href="${b}${T[k].href}" data-trade="${k}"${k === 'other' ? ' data-all' : ''}><img src="${b}assets/yours/t-${k}.webp" width="560" height="380" alt=""${i < 4 ? ' fetchpriority="high"' : ''} decoding="async"><span>${T[k].n}</span></a>`).join('')}</div>
 </section>`;
 
-const DAY = [
-  ['home', 'Your whole day on one screen', 'Who is on site, what is booked, what you are owed and what needs you.'],
-  ['inbox', 'Nobody waits for a reply', 'Calls, texts, WhatsApp and web forms land in one inbox and get answered in seconds.'],
-  ['instant', 'Quotes that write themselves', 'Customers answer a few questions, see a price from your price list and book it.'],
-  ['invoices', 'Paid without the chasing', 'Invoices go out when the job is done and follow themselves up until they are paid.'],
+const job = b => `<section class="yh-sec" id="one-job" aria-labelledby="h-job"><div class="wrap">
+  <div class="yh-head"><h2 id="h-job">Then it runs the job for you.</h2><p class="lead">One customer, from her sofa to money in your bank. Tap through it.</p></div>
+  <div class="yj" id="job-stage"><ol>${Y.STORIES.drive.map(x => `<li><b>${esc(x.h)}</b> ${esc(x.p)}</li>`).join('')}</ol></div>
+</div></section>`;
+
+const SHOW = Y.ROOM.filter(r => r.key);
+const show = b => `<section class="yh-sec" id="work" aria-labelledby="h-work"><div class="wrap">
+  <div class="yh-head"><h2 id="h-work">Work people play with.</h2><p class="lead">Drag the photo. On the real one your customer picks the finish, sees a price and sends you the job.</p></div>
+  <div class="yh-show" data-room="home">${ba(b, 'drive')}
+    <div class="yh-bar"><div class="yh-tabs" role="group" aria-label="Pick a build">${SHOW.map((r, i) => `<button type="button" data-k="${r.key}" data-app="${r.app}" aria-pressed="${!i}">${r.h}</button>`).join('')}</div>
+    <div class="yh-acts"><a class="btn btn-glass" data-try href="${b}live/${SHOW[0].app}/">Try the real one</a><a class="btn btn-live" data-trade="drive" href="${b}?t=drive">I want this</a></div></div>
+  </div>
+  <p class="fr-more"><a class="tlink" href="${b}work/">See all the work <span aria-hidden="true">→</span></a></p>
+</div></section>`;
+
+const LIST = [
+  ['services/websites/', 'Websites', 'Drawn and written for your business. No templates, no page builder.'],
+  ['visualisers/', 'Visualisers', 'Your customer designs the job and sees a guide price.'],
+  ['crm/', 'Booking and CRM', 'Jobs, quotes, invoices and messages in one place.'],
+  ['ai/', 'AI on the phone', 'It answers, books the job and knows when to hand over.'],
+  ['automations/', 'Follow-ups', 'Quotes chased, reviews asked for, reminders sent.'],
+  ['seo/', 'Getting found', 'Set up so Google and AI assistants can read it.'],
 ];
-const day = b => `<section class="fr-sec" id="crm" aria-labelledby="h-day">
-  <div class="wrap">
-    <div class="fr-head"><h2 id="h-day">It runs the business while you do the job.</h2></div>
-    <div class="day">${DAY.map(([k, h, t]) => `<a href="${b}crm/#${k}"><h3>${h}</h3><p>${t}</p><img src="${b}assets/apps/emberwell-${k}-1240.webp" width="1240" height="760" alt="${h}, in the Emberwell CRM" loading="lazy" decoding="async"></a>`).join('')}</div>
-    <div class="fr-more"><a class="btn btn-glass" href="${b}crm/">Take the full tour</a>${TRY[0] ? `<a class="tlink" href="${b}try/${TRY[0].slug}/">Or be the customer: ring, miss, book <span aria-hidden="true">→</span></a>` : ''}</div>
-  </div>
-</section>`;
+const what = b => `<section class="yh-sec" id="what" aria-labelledby="h-what"><div class="wrap">
+  <div class="yh-head"><h2 id="h-what">What I build.</h2><p class="lead">I’m ${esc(site.founder.name)}. I build every one myself, for one flat price agreed before anything starts, and it is all in your name from day one.</p></div>
+  <ul class="yh-list">${LIST.map(([p, h, t]) => `<li><a href="${b}${p}"><b>${h}</b><span>${t}</span></a></li>`).join('')}</ul>
+</div></section>`;
 
-const see = b => `<section class="fr-sec" id="visualisers" aria-labelledby="h-see">
-  <div class="wrap"><div class="fr-head"><h2 id="h-see">Let customers design the job.</h2><p class="lead">They lay the drive, shape the pool or plant the garden on your website, and see a guide price. You get the design and their number.</p></div></div>
-  ${tools(b, VZ)}
-  <div class="wrap"><div class="fr-more"><a class="btn btn-glass" href="${b}visualisers/">See how visualisers work</a></div></div>
-</section>`;
+const book = b => `<section class="yh-sec" id="book" aria-labelledby="h-book"><div class="wrap yh-book">
+  <div><h2 id="h-book">Book a free call.</h2><p class="lead" style="margin-top:14px">Forty-five minutes on what is losing you jobs and what would fix it. You talk to the person who builds it.</p>
+    <ul>${site.whatsapp ? `<li><a class="tlink" data-wa="Hi Tom, found you through your site." href="${L.waHref('Hi Tom, found you through your site.')}">Rather message? WhatsApp me <span aria-hidden="true">→</span></a></li>` : ''}</ul></div>
+  ${L.leadForm(b, 'home')}
+</div></section>`;
 
-const crms = b => `<section class="fr-sec" id="trades" aria-labelledby="h-trades">
-  <div class="wrap"><div class="fr-head"><h2 id="h-trades">Built around your trade.</h2><p class="lead">No two are the same. Each of these was made for one kind of business, and each one opens and works.</p></div></div>
-  <div class="shelf" tabindex="0" role="group" aria-label="CRMs by trade">${CRMS.map(x => card(b, x, '(min-width: 760px) 620px, 84vw')).join('')}</div>
-</section>`;
+const data = o => `<script type="application/json" id="yours-data">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-const sites = b => `<section class="fr-sec" id="work" aria-labelledby="h-work">
-  <div class="wrap">
-    <div class="fr-head"><h2 id="h-work">Websites that look like nobody else’s.</h2><p class="lead">No templates and no page builder. Each one is drawn and written for the business it belongs to.</p></div>
-    <div class="sites">${SITES.map((x, i) => card(b, x, i ? '(min-width: 900px) 590px, 92vw' : '(min-width: 1260px) 1200px, 92vw')).join('')}</div>
-    <div class="fr-more"><a class="btn btn-glass" href="${b}work/">See every example</a></div>
-  </div>
-</section>`;
-
-const ai = b => `<section class="fr-sec" id="ai" aria-labelledby="h-ai">
-  <div class="wrap">
-    <div class="fr-head"><h2 id="h-ai">The phone gets answered, even at 23:10.</h2><p class="lead">Press play. An AI assistant picks up, checks the diary and the price list, books the job and knows when to hand over.</p></div>
-    ${V.stage(b)}
-    <div class="fr-more"><a class="btn btn-glass" href="${b}ai/">See all the AI work</a></div>
-  </div>
-</section>`;
-
-const how = b => `<section class="fr-sec" id="how" aria-labelledby="h-how">
-  <div class="wrap">
-    <div class="fr-head"><h2 id="h-how">One call, one price, then it is built.</h2></div>
-    <ol class="how">
-      <li><span class="n">1</span><b>A free call</b><span>45 minutes on what is losing you jobs now and what to fix first.</span></li>
-      <li><span class="n">2</span><b>A flat price and a date</b><span>Agreed before anything starts. If it is not a fit, you will hear that on the call.</span></li>
-      <li><span class="n">3</span><b>Built by hand</b><span>The website and the system behind it, with no page builder and no theme.</span></li>
-      <li><span class="n">4</span><b>Yours from day one</b><span>The domain, the code and every account sit in your name.</span></li>
-    </ol>
-    <div class="fr-more"><a class="tlink" href="${b}why/">Built by ${esc(site.founder.name)}, start to finish <span aria-hidden="true">→</span></a></div>
-  </div>
-</section>`;
-
-const book = b => {
-  return `<section class="fr-sec" id="book" aria-labelledby="h-book">
-  <div class="wrap cal2">
-    <div>
-      <h2 id="h-book">Book a free call</h2>
-      <p class="lead">Forty-five minutes on what is losing you jobs and what would fix it. The person on the call is the person who builds it.</p>
-      <ul>
-        ${site.whatsapp ? `<li><a class="tlink" data-wa="Hi Tom, found you through your site." href="${L.waHref('Hi Tom, found you through your site.')}">Rather message? WhatsApp me <span aria-hidden="true">→</span></a></li>` : ''}
-        <li><a class="tlink" href="${b}teardown.html">Rather not talk? Get a free teardown by message <span aria-hidden="true">→</span></a></li>
-        <li><a class="tlink" href="mailto:${esc(site.email)}">Or email ${esc(site.email)}</a></li>
-      </ul>
-    </div>
-    ${L.leadForm(b, 'home')}
-  </div>
-</section>`;
-};
-
-module.exports = { pages: [{
+module.exports = { ba, photo, data, T, pages: [{
   url: '/', og: 'home', priority: 1.0, changefreq: 'weekly',
-  meta: { key: 'home', title: 'Get\u00a0found. Get\u00a0booked. Get\u00a0paid.', kicker: `${site.name} · websites · CRMs · AI · UK`, sub: 'Websites and the CRM behind them for UK service businesses. A real one runs live on the page.', image: 'assets/apps/emberwell-schedule.webp' },
+  meta: { key: 'home', title: 'What would your new website look like?', kicker: `${site.name} · websites · CRMs · AI · UK`, sub: 'Pick your trade, type your name and watch it build. Websites and booking systems for UK service businesses.', image: 'assets/apps/ferncroft.webp' },
   render(b){
     const title = `Websites & booking systems for UK trades | ${site.legalName}`;
-    const description = 'Websites, CRMs, online booking and AI phone answering for UK trades and service businesses, built by one person. Click through a live CRM on the page.';
+    const description = 'Pick your trade, type your business name and see your new website build itself. Websites, visualisers, CRMs and AI phone answering for UK service businesses.';
     const nodes = [
       L.webPage({ path: '/', title, description, extra: { primaryImageOfPage: { '@type': 'ImageObject', url: L.abs('/og/home.png') } } }),
-      { '@type': 'ItemList', name: 'Example CRMs and websites', itemListElement: [...CRMS, ...RECENT.filter(x => x.kind === 'site')].map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs(x.slug === 'emberwell' ? '/crm/' : `/work/${x.slug}/`), name: x.name })) },
+      { '@type': 'ItemList', name: 'Example CRMs and websites', itemListElement: RECENT.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs(x.slug === 'emberwell' ? '/crm/' : `/work/${x.slug}/`), name: x.name })) },
     ];
     const body = `
 ${L.header(b, 'home')}
 <main id="main" class="fr">
-${hero(b)}
-${see(b)}
-${day(b)}
-${crms(b)}
-${sites(b)}
-${ai(b)}
-${how(b)}
+${top(b)}
+${job(b)}
+${show(b)}
+${what(b)}
 ${book(b)}
+<p class="yh-note wrap">The websites, prices, people and messages in these demos are made up.</p>
 </main>
-${L.footer(b, { mbar: false })}`;
-    return L.page(L.head({ b, path: '/', title, description, og: 'home', css: ['home.css', 'front.css', 'examples.css', V.css, 'ai.css'], nodes, palette: L.BRAND }), body,
-      L.scripts(b, ['lead.js', 'front.js', V.js]));
+${L.footer(b, { mbar: false })}
+${data({ TRADES: Y.TRADES, DOES: Y.DOES, STORIES: Y.STORIES })}`;
+    return L.page(L.head({ b, path: '/', title, description, og: 'home', css: ['front.css', 'yours.css'], nodes, palette: L.BRAND }), body, L.scripts(b, ['lead.js', 'yours.js']));
   }
 }]};

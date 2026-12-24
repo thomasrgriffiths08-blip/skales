@@ -5,7 +5,7 @@ const APPS = require('../../data/apps.js');
 const vz = x => require('../../data/visualisers.js').find(v => v.app === x.slug || v.also === x.slug);
 const bySlug = Object.fromEntries(APPS.map(x => [x.slug, x]));
 
-/* ---------- everything on show, in one list: what the browser on /work/ and the "next" links read ---------- */
+/* ---------- everything on show, in one list: what the showroom on /work/ and the "next" links read ---------- */
 const nice = x => { const n = x.name.split(/\s+[—–-]\s+/)[0]; return n === n.toUpperCase() ? n.charAt(0) + n.slice(1).toLowerCase() : n; };
 const at = x => (x.tool ? '#' + x.tool.h : '');
 const app = x => ({ slug: x.slug, name: x.name, trade: x.trade, short: x.short, demo: `demos/${x.slug}/?s=1${at(x)}`, full: `live/${x.slug}/${at(x)}`, still: `assets/apps/${x.slug}.webp`, small: `assets/apps/${x.slug}-800.webp`, ph: `assets/apps/${x.slug}-ph.webp`, w: 1800, h: 1125, page: x.slug === 'emberwell' ? 'crm/' : `work/${x.slug}/` });
@@ -22,55 +22,47 @@ const GROUPS = [
     ...builds.filter(x => x.lane === 'system').map(old)] },
 ];
 const ALL = GROUPS.flatMap(g => g.items);
-const BLUE = '<svg viewBox="0 0 24 24" aria-hidden="true">';
-const GI = {
-  crms: '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M9 10v9"/>',
-  websites: '<rect x="3.6" y="5" width="16.8" height="14" rx="3"/><path d="M3.6 9.2h16.8M6.6 7.1h.01M9 7.1h.01"/>',
-  parts: '<path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.6 6.6l2.6 2.6M14.8 14.8l2.6 2.6M17.4 6.6l-2.6 2.6M9.2 14.8l-2.6 2.6"/>',
+/* ---------- /work/ : the showroom. One build to a screen with one thing to do on it, then everything else in rows.
+   Nothing here opens itself: a demo starts when someone presses Try it ---------- */
+const Y = require('../../data/yours.js'), H = require('./home.js');
+const chips = r => `<div class="y-chips">${Y.TRADES[r.key].o.map((o, i) => `<button class="y-chip" type="button" data-o="${i}" aria-pressed="${!i}">${o[0]}</button>`).join('')}</div>`;
+const phone = (b, k) => { const x = typeof k === 'number' ? old(N(k)) : app(bySlug[k]); return `<a href="${b}${x.page}" aria-label="${esc(x.name)}: ${esc(x.trade)}"><img src="${b}${x.ph}" width="585" height="1206" alt="${esc(x.name)} on a phone: ${esc(x.short)}" loading="lazy" decoding="async"></a>`; };
+const room = (b, r, i) => {
+  const vis = r.key ? H.ba(b, r.key, !i) : r.kind === 'sites' ? `<div class="rm-phones" tabindex="0" role="group" aria-label="Websites on a phone">${Y.PHONES.map(k => phone(b, k)).join('')}</div>`
+    : `${H.photo(b, r.im)}<div class="y-ov" data-${r.kind === 'office' ? 'office' : 'call'}></div>`;
+  const want = r.key ? `?t=${r.key}` : r.want ? `?w=${r.want}` : '';
+  const more = r.key ? [`live/${r.app}/`, 'Try it'] : r.kind === 'office' ? ['live/emberwell/', 'Open it'] : r.kind === 'phone' ? ['ai/', 'Hear a call'] : ['work/websites/', 'All websites'];
+  return `<section class="rm" data-room="${r.key || r.kind}" aria-labelledby="rm-${i}"><div class="rm-vis">${vis}</div>
+  <div class="rm-bot"><h2 id="rm-${i}">${r.h}</h2><p>${r.p}</p>${r.key ? chips(r) : ''}<div class="rm-acts"><a class="btn btn-glass" href="${b}${more[0]}">${more[1]}</a><a class="btn btn-live" href="${b}${want}">I want this</a></div></div></section>`;
 };
-
-/* ---------- /work/ : a browser for every example. On a phone it is a plain list of pictures ---------- */
 const work = {
   url: '/work/', og: 'work', priority: 0.9, changefreq: 'weekly',
-  meta: { key: 'work', title: 'Every one opens and works.', kicker: 'Examples · CRMs, websites and AI', sub: `${ALL.length} live examples you can click through, from full CRMs to websites that quote the job.`, image: 'assets/apps/ostro-air-crm.webp' },
+  meta: { key: 'work', title: 'Work people play with.', kicker: 'Visualisers · CRMs · websites · AI', sub: `${ALL.length} live examples you can try, from driveways customers design to full CRMs.`, image: 'assets/apps/tarnwell-pools.webp' },
   render(b){
     const title = `CRM and website examples you can use live | ${site.legalName}`;
-    const description = `${ALL.length} live examples: full CRMs, websites that price the job and AI that answers the phone. Pick one from the list and use it on the page. Every business is made up.`.slice(0, 158);
+    const description = `${ALL.length} live examples: driveways and pools customers design themselves, full CRMs, websites and AI that answers the phone. Every business is made up.`.slice(0, 158);
     const nodes = [
       L.webPage({ path: '/work/', title, description, type: 'CollectionPage' }),
-      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Examples', path: '/work/' }]),
+      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]),
       { '@type': 'ItemList', name: 'Live examples by ' + site.name, numberOfItems: ALL.length, itemListElement: ALL.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: L.abs('/' + x.page), name: x.name })) },
     ];
-    const f = ALL[0];
-    const row = x => `<li><a href="${b}${x.page}" data-ex="${x.slug}"${x === f ? ' aria-current="true"' : ''}><img src="${b}${x.small}" width="${x.w}" height="${x.h}" alt="" loading="lazy" decoding="async"><span><b>${esc(x.name)}</b><small>${esc(x.trade)}</small></span></a></li>`;
+    const T = Object.fromEntries(Y.ROOM.filter(r => r.key).map(r => [r.key, { o: Y.TRADES[r.key].o }]));
     const body = `
 ${L.header(b, 'work')}
 <main id="main" class="fr">
-<section class="ex-top wrap"><h1>Every one opens and works.</h1><p class="lead">Pick an example and use it right here. The businesses are made up, so you can press anything.</p></section>
-<section class="ex wrap" data-ex-app data-base="${b}" aria-label="Browse the examples">
-  <nav class="ex-side" aria-label="Examples">
-    <label class="ex-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.6 15.6 4 4"/></svg><input type="search" placeholder="Find your trade" aria-label="Find an example" autocomplete="off"></label>
-    <div class="ex-list">${GROUPS.map(g => `<div class="ex-g"><h2>${g.label}</h2><ul>${g.items.map(row).join('')}</ul></div>`).join('')}<p class="ex-none" hidden>Nothing for that trade yet. <a class="lnk" href="${b}book/">Yours could be next.</a></p></div>
-  </nav>
-  <div class="ex-main">
-    <div class="ex-bar">
-      <div class="ex-name"><h2 data-ex-name>${esc(f.name)}</h2><p data-ex-short>${esc(f.short)}</p></div>
-      <div class="seg" role="tablist" aria-label="Screen size"><button type="button" role="tab" aria-selected="true" data-size="desk">Laptop</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-size="ph">Phone</button></div>
-      <a class="btn btn-glass btn-sm" data-ex-full href="${b}${f.full || f.demo}">Full screen</a>
-    </div>
-    <div class="ex-stage" data-size="desk"><img class="ex-wall" src="${b}assets/apps/silk-s.webp" alt="" width="1280" height="800" decoding="async"><div class="ex-win"><img data-ex-still src="${b}${f.small}" width="${f.w}" height="${f.h}" alt="${esc(f.name)}" fetchpriority="high" decoding="async"></div></div>
-    <div class="ex-foot"><button type="button" class="btn btn-glass btn-sm" data-ex-go="-1">Back</button><button type="button" class="btn btn-glass btn-sm" data-ex-go="1">Next</button><a class="tlink" data-ex-page href="${b}${f.page}">About this one <span aria-hidden="true">→</span></a></div>
-  </div>
-</section>
+<section class="rm-top wrap"><h1>Work people play with.</h1><p class="lead">Drag it, press it, open it. Then have one with your name on. Every business here is made up.</p></section>
+<div class="rm-list wrap">${Y.ROOM.map((r, i) => room(b, r, i)).join('\n')}</div>
+<div class="rm-all">
 ${GROUPS.map(g => `<section class="fr-sec ex-all" id="${g.key}" aria-labelledby="h-${g.key}"><div class="wrap">
   <div class="fr-head"><h2 id="h-${g.key}">${g.head}</h2>${g.more ? `<a class="tlink" href="${b}${g.more[0]}">${g.more[1]} <span aria-hidden="true">→</span></a>` : ''}</div>
   <div class="ex-grid">${g.items.map(x => `<a class="shot" href="${b}${x.page}"><span class="shot-pic"><img src="${b}${x.small}" width="${x.w}" height="${x.h}" alt="${esc(x.name)}: ${esc(x.short)}" loading="lazy" decoding="async"></span><span class="shot-cap"><b>${esc(x.name)}</b><span>${esc(x.trade)}</span><i>Open</i></span></a>`).join('')}</div>
 </div></section>`).join('\n')}
-<section class="fr-sec"><div class="wrap">${end(b, 'Yours would have your name on it.', 'A free 45-minute call: what is costing you work, what I would build first, and a flat price.')}</div></section>
+</div>
+<section class="fr-sec"><div class="wrap">${end(b, 'Now see yours.', 'Pick your trade, type your business name and watch it build.', '', 'See yours')}</div></section>
 </main>
 ${L.footer(b, { mbar: false })}
-<script type="application/json" id="ex-data">${JSON.stringify(ALL).replace(/</g, '\\u003c')}</script>`;
-    return L.page(L.head({ b, path: '/work/', title, description, og: 'work', css: ['front.css', 'examples.css'], nodes, palette: L.BRAND }), body, L.scripts(b, ['front.js', 'examples.js']));
+${H.data({ TRADES: T, JOBS: Y.JOBS, CALL: Y.CALL })}`;
+    return L.page(L.head({ b, path: '/work/', title, description, og: 'work', css: ['front.css', 'examples.css', 'yours.css'], nodes, palette: L.BRAND }), body, L.scripts(b, ['yours.js'])).replace('<html ', '<html class="is-reel" ');
   }
 };
 const end = (b, h, t, to = 'book/', cta = 'Book a call') => `<div class="end"><h2>${h}</h2><p class="lead">${t}</p><div class="fr-btns"><a class="btn btn-live btn-lg" href="${b}${to}">${cta}</a></div></div>`;
@@ -87,7 +79,7 @@ const one = x => ({
     const kw = x.kind === 'crm' ? 'CRM' : 'website';
     const nodes = [
       L.webPage({ path: `/work/${x.slug}/`, title, description, extra: { primaryImageOfPage: { '@type': 'ImageObject', url: L.abs(`/assets/apps/${x.slug}.webp`) } } }),
-      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Examples', path: '/work/' }, { name: x.name, path: `/work/${x.slug}/` }]),
+      L.breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: x.name, path: `/work/${x.slug}/` }]),
       { '@type': x.kind === 'site' ? 'CreativeWork' : 'SoftwareApplication', name: x.name, url: L.abs(`/work/${x.slug}/`), description: x.about, creator: { '@id': L.ORG_ID }, author: { '@id': L.PERSON_ID }, image: L.abs(`/assets/apps/${x.slug}.webp`), isAccessibleForFree: true, inLanguage: 'en-GB', about: `A demonstration ${kw} for a made-up ${x.noun}.`,
         ...(x.kind === 'site' ? { genre: 'Website design', keywords: x.trade } : { applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Demonstration build, free to use on this site' } }) },
     ];
@@ -96,7 +88,7 @@ const one = x => ({
 ${L.header(b, 'work')}
 <main id="main" class="fr">
 <section class="fr-top one-top" aria-labelledby="h-top">
-  <p class="one-k"><a href="${b}work/">Examples</a><span aria-hidden="true">/</span>${esc(x.trade)}</p>
+  <p class="one-k"><a href="${b}work/">Work</a><span aria-hidden="true">/</span>${esc(x.trade)}</p>
   <h1 id="h-top">${esc(x.name)}</h1>
   <p class="lead">${esc(x.short)}</p>
 </section>
