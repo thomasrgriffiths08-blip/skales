@@ -39,7 +39,7 @@
   const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].toLowerCase());
 
   /* timers belong to a scene: leaving it stops them all */
-  let timers = []; const at = (f, ms) => timers.push(setTimeout(f, still ? Math.min(ms, 60) : ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+  let timers = [], voice = null; const at = (f, ms) => timers.push(setTimeout(f, still ? Math.min(ms, 60) : ms)), stop = () => { timers.forEach(clearTimeout); timers = []; if (voice){ voice.pause(); voice = null; } };
 
   /* ---------- wallpaper, clock, notifications ---------- */
   let wall = null; const cv = $('.os-wall canvas'), day = root.dataset.day;
@@ -84,10 +84,17 @@
       return n + 5200;
     },
     phone(sc){
-      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b>Sarah Cole</b></span>${wave}</div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('')}</div></div></div>`);
+      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>Hear it answer</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('')}</div></div></div>`);
       at(() => { $('[data-ring]').textContent = 'Answered by your AI assistant'; }, 900);
       const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 1100, 1250, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
       at(() => { $('.wv').classList.add('is-off'); $('[data-ring]').textContent = 'Call finished'; toast('phone', ...sc.note); }, 6000);
+      /* a real recording of the assistant on a call to a made-up firm (assets/voice, the same ones as on /ai/) */
+      const [clip, firm] = S.trade === 'garage' ? ['garage', 'Kerb & Camber'] : S.trade === 'salon' ? ['physio', 'Fern Physio'] : ['boiler', 'Larchfield Heating'], b = $('[data-hear]'), wv = $('.wv');
+      b.onclick = () => {
+        hold(); const was = voice; stop(); if (was){ b.innerHTML = PLAY + '<span>Hear it answer</span>'; wv.classList.add('is-off'); return; }
+        voice = new Audio(`${base}assets/voice/${clip}/call.mp3`); wv.classList.remove('is-off'); b.innerHTML = PAUSE + '<span>Stop</span>'; $('[data-ring]').textContent = 'Recorded call, made-up firm'; $('[data-who]').textContent = firm;
+        voice.onended = voice.onerror = () => { voice = null; if (b.isConnected){ b.innerHTML = PLAY + '<span>Hear it again</span>'; wv.classList.add('is-off'); } }; voice.play().catch(() => voice && voice.onerror()); track('path_heard', { clip });
+      };
       return 9600;
     },
     book(sc){

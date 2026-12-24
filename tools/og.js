@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright'), sharp = require('sharp');
 const ROOT = path.join(__dirname, '..'), site = require('../data/site.js'), enc = encodeURIComponent;
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.js': 'text/javascript' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 (async () => {
   await new Promise(ok => srv.listen(0, ok));
@@ -12,8 +12,10 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
   const jobs = require('./og-jobs.json').filter(j => !only.length || only.includes(j.key)), b = await chromium.launch();
   const save = async (pg, key) => sharp(await pg.screenshot()).png({ palette: true, quality: 90, effort: 7 }).toFile(path.join(ROOT, 'og', key + '.png'));
   await Promise.all(Array.from({ length: 5 }, async () => {
-    const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
+    const pg = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
     for (let j; (j = jobs.shift());) {
+      /* the front page and /ig/ are shown as they are: the first screen of the path */
+      if (j.key === 'home' || j.key === 'ig') { await pg.goto(`${base}/index.html?os=mac&day=day`, { waitUntil: 'networkidle' }); await pg.addStyleTag({ content: '.hd-time,.hd-book{visibility:hidden}' }); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400); await save(pg, j.key); continue; }
       await pg.goto(`${base}/tools/og.html?wm=${enc(wm)}&t=${enc(j.title)}&k=${enc(j.kicker || '')}&s=${enc(j.sub || '')}${j.phone ? '&p=' + enc(j.phone) : ''}${j.image ? '&i=' + enc(j.image) : ''}`, { waitUntil: 'networkidle' });
       await pg.evaluate(() => document.fonts.ready); await save(pg, j.key);
     }
