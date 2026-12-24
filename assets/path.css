@@ -50,18 +50,9 @@
 .fl::placeholder{color:rgba(11,11,16,.56)}
 .fl:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px var(--acc-s)}
 .fl[aria-invalid=true]{box-shadow:inset 0 0 0 2px #C5271C}
-.tom form>.when:first-child{margin:0 0 6px}
 .tom form{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:14px}
 .er{margin-top:10px;font-size:.9375rem;font-weight:500;color:#A81D14}
 .sm{margin-top:12px;font-size:.8125rem;line-height:1.45;color:rgba(11,11,16,.78)}
-.when{margin-top:16px;border:0;padding:0;min-width:0}
-.when legend{padding:0;font-size:.9063rem;color:rgba(11,11,16,.74)}
-.when div{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.when label{position:relative;-webkit-tap-highlight-color:transparent}
-.when input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.when span{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:var(--rb);background:rgba(60,60,80,.12);font-size:.9375rem;font-weight:500}
-.when input:checked+span{background:#14141C;color:#fff}
-.when input:focus-visible+span{outline:3px solid rgba(0,113,227,.6);outline-offset:2px}
 
 /* what is costing you jobs */
 .sn{display:grid;gap:7px;margin-top:20px}
@@ -70,7 +61,8 @@
 .sn .app{--z:38px}
 .sn-all{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#14141C;color:#fff}
 .sn-all svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.sn button:hover{background:#fff}}
+@media (hover:hover){.sn button:hover{background:#fff}.dock li:has(.dk:enabled):hover .app{filter:brightness(1.1)}}
+.sn.is-q button{padding-left:19px;min-height:58px}.sn .is-was{box-shadow:inset 0 0 0 2px var(--acc)}.act.is-b{margin-top:0}
 
 /* where the tour has got to */
 .sg{display:flex;gap:5px;margin-bottom:20px}
@@ -107,6 +99,8 @@
 .app.is-site{--g:linear-gradient(#5CB2FF,#1461F2)}.app.is-phone{--g:linear-gradient(#A98BFF,#5B2EE5)}.app.is-book{--g:linear-gradient(#FF8A9B,#E5316D)}.app.is-chase{--g:linear-gradient(#4A5078,#171A33)}.app.is-review{--g:linear-gradient(#FF9BE0,#C234C9)}
 .dock{position:relative;z-index:2;display:flex;gap:10px;margin:16px auto 0;padding:9px 12px 7px;list-style:none;border-radius:24px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:var(--edge),0 0 0 .5px rgba(10,12,40,.16),0 14px 40px -14px rgba(12,8,60,.4)}
 .dock li{position:relative;display:grid;justify-items:center;gap:5px;width:62px;font-size:.6875rem;font-weight:550;line-height:1;color:#0B0B10}
+.dk{position:absolute;inset:-5px 0;padding:0;border:0;border-radius:14px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.dk:disabled{cursor:default}
+.dock li:active .app{transform:scale(.84)}
 .dock .app{position:relative;transition:transform .5s var(--go);background:rgba(255,255,255,.3);transform:scale(.9)}
 .dock .app::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--g);box-shadow:inherit;opacity:0;transition:opacity .5s}
 .dock .app svg{position:relative}
@@ -291,11 +285,11 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 @media (min-width:900px) and (max-height:700px){
   .tom{padding:18px 22px}.tom-b{margin-top:14px}.tom h1{font-size:2.25rem}.tom h2{font-size:1.75rem}.tom-p{font-size:1rem;margin-top:10px}
   .sn{gap:5px;margin-top:14px}.sn button{min-height:46px;font-size:.9688rem}.sn .app,.sn-all{--z:32px;width:32px;height:32px}
-  .fl{min-height:48px;margin-top:8px}.when{margin-top:11px}.sm{margin-top:8px}.act{padding-top:12px}.sg{margin-bottom:14px}
+  .fl{min-height:48px;margin-top:8px}.sm{margin-top:8px}.act{padding-top:12px}.sg{margin-bottom:14px}
   .dock .app{--z:44px}.dock{margin-top:12px}
   .os-in{height:calc(100svh - 156px);min-height:400px}
 }
-.is-s{display:none}
+.is-s,.is-sb{display:none}.b-go:disabled{background:rgba(60,60,80,.2);color:rgba(11,11,16,.7);box-shadow:none;cursor:default}
 
 @media (max-width:899px){
   .os{min-height:100svh;padding:max(54px,calc(env(safe-area-inset-top) + 48px)) 0 calc(10px + env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr) auto}
@@ -308,7 +302,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .tom h2{font-size:clamp(1.5rem,6.7vw,2.1rem);line-height:1.08}
   .tom-p{margin-top:8px;font-size:1rem;line-height:1.42}
   .tom-a{display:none}
-  .is-l{display:none}.is-s{display:inline}
+  .is-l{display:none}.is-s{display:inline}.is-sb{display:block}
   .win{flex:1}
   .win-bar{height:38px;padding:0 60px;font-size:.8125rem}
   .act{padding-top:14px}
@@ -329,10 +323,10 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .is-all .tl{display:none}.is-all .tl.is-rest{display:block}.is-all .tl.is-tog{display:none}
 
   /* asking: the panel alone. Showing: their business on top, the panel under the thumb */
-  .os[data-step=snag] .win,.os[data-step=who] .win,.os[data-step=room] .win{display:none}
-  .os[data-step=snag] .os-in,.os[data-step=who] .os-in,.os[data-step=room] .os-in{justify-content:center}
+  .os[data-step=snag] .win,.os:is([data-step=role],[data-step=when],[data-step=who]) .win,.os[data-step=room] .win{display:none}
+  .os[data-step=snag] .os-in,.os:is([data-step=role],[data-step=when],[data-step=who]) .os-in,.os[data-step=room] .os-in{justify-content:center}
   .os[data-step=tour] .win,.os[data-step=plan] .win{order:-1}
-  .os[data-step=plan] .dock,.os[data-step=who] .dock,.os[data-step=time] .dock,.os[data-step=name] .dock{display:none}
+  .os[data-step=plan] .dock,.os:is([data-step=role],[data-step=when],[data-step=who]) .dock,.os[data-step=time] .dock,.os[data-step=name] .dock{display:none}
   .os[data-step=time] .win{min-height:640px}
   .os[data-step=tour] .tom-top,.os[data-step=plan] .tom-top{display:none}
   .os[data-step=tour] .tom-b,.os[data-step=plan] .tom-b{margin-top:0}
@@ -354,7 +348,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .gc{display:flex;align-items:center;gap:12px;padding:9px 13px;border-radius:15px}
   .gc>span{flex:1}.gc>b,.gc span b{font-size:1rem}.gc .wv{display:none}.hear{width:auto;margin:0;padding:0 14px;font-size:.875rem;white-space:nowrap}
   .ap-main{padding:11px 13px}
-  .bb{font-size:.9063rem;padding:7px 12px}.tk{gap:6px}
+  .bb{font-size:.9063rem;padding:7px 12px;max-width:86%}.tk{gap:6px;align-content:start}
   .ap-phone .rw{display:none}
   .ap-q{padding:9px}.pp{padding:11px 14px;border-radius:14px;font-size:.875rem}.pp header{margin-bottom:6px}.pp header i{width:22px;height:22px}.pp p{padding:5px 0}.pp p.is-t{font-size:.9688rem}.pp p.is-x,.pp-i{display:none}.pp .st{margin-top:6px}
   .rv{font-size:.9688rem}
@@ -372,12 +366,10 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .os[data-step=tour] .win{min-height:460px}.tl.is-other{grid-column:span 2}
   .ap-two{grid-template-rows:minmax(0,46fr) minmax(0,54fr)}.ap-side{padding:18px;align-content:end}.gc{padding:14px 18px}.ap-main{padding:20px 22px}.bb{font-size:1rem;max-width:70%}.tk{gap:9px}.ap-q{align-content:center;justify-items:center}.pp{width:min(460px,100%);padding:18px 22px;font-size:.9375rem}.pp p,.pp p.is-x{display:flex;padding:8px 0}
   .os[data-step=plan] .os-in{justify-content:center}.os[data-step=plan] .sy{padding:10px 24px}.os[data-step=plan] .sy label{padding:14px 4px}
-  .os[data-step=snag] .tom,.os[data-step=who] .tom{width:min(560px,100%);margin-inline:auto}
+  .os[data-step=snag] .tom,.os:is([data-step=role],[data-step=when],[data-step=who]) .tom{width:min(560px,100%);margin-inline:auto}
 }
-/* older messages fade out as the chat moves up, as they do in a real one */
-@media (max-width:899px){.ap-main{-webkit-mask-image:linear-gradient(transparent,#000 20px);mask-image:linear-gradient(transparent,#000 20px)}}
 /* a short phone keeps the button on the screen */
-@media (max-width:899px) and (max-height:700px){.os[data-step=tour] .win{min-height:240px}.tom{padding:12px 15px 13px}.tom-p{font-size:.9375rem}.dock .app{--z:38px}.dock{padding:6px 10px 5px}.b-go,.b-r,.b-2{min-height:46px}.b-r{width:46px}}
+@media (max-width:899px) and (max-height:700px){.os[data-step=tour] .dock{padding:6px 12px}.os[data-step=tour] .dock li span{display:none}.os[data-step=tour] .dock .app{--z:36px}.os .sy label{padding-block:6px}.os[data-step=tour] .win{min-height:240px}.tom{padding:12px 15px 13px}.tom-p{font-size:.9375rem}.dock .app{--z:38px}.dock{padding:6px 10px 5px}.b-go,.b-r,.b-2{min-height:46px}.b-r{width:46px}}
 /* a phone on its side, or a page zoomed right in: the window and the words sit next to each other */
 @media (min-width:600px) and (max-width:1019px) and (max-height:480px){
   .os:not([data-step=trade]) .dock{display:none}
@@ -385,14 +377,15 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
   .os:not([data-step=trade]) .os-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;width:auto;height:max(270px,100svh - 62px);min-height:0;margin:0 max(12px,env(safe-area-inset-left))}
   .os:not([data-step=trade]) .win{order:2;min-height:0}.os[data-step=tour] .win{min-height:0}
   .os .tom{padding:14px 18px;overflow-y:auto;width:auto;margin:0}.os .tom h1,.os .tom h2{font-size:1.375rem}.os .tom-p{font-size:.9375rem;margin-top:6px}.act{padding-top:10px}
-  .os:is([data-step=snag],[data-step=who]) .os-in{grid-template-columns:minmax(0,1fr)}.os[data-step=snag] .sn{grid-template-columns:1fr 1fr}.os[data-step=who] .tom form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.os[data-step=who] .tom form>:not(.fl):not(label){grid-column:1/-1}
+  .os:is([data-step=snag],[data-step=role],[data-step=when],[data-step=who]) .os-in{grid-template-columns:minmax(0,1fr)}.os[data-step=snag] .sn{grid-template-columns:1fr 1fr}.os:is([data-step=role],[data-step=when],[data-step=who]) .tom form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.os:is([data-step=role],[data-step=when],[data-step=who]) .tom form>:not(.fl):not(label){grid-column:1/-1}
   .ap-q{align-content:center}.pp .st{margin-top:4px}.pp header{display:none}
   .os .win-bar{height:32px}.os[data-step=plan] .sy label{padding:7px 4px}.ap-side .hear{margin-top:0}
 }
 @media (max-width:599px) and (max-height:620px){
+  .os[data-step=plan] .tom h2{font-size:1.25rem}.os[data-step=plan] .tom-p{margin-top:5px;font-size:.875rem;line-height:1.36}.os.os .sy label{padding-block:4px}
   .os:not([data-step=trade]) .dock{display:none}.os[data-step=tour] .win{min-height:0}
   .sy-t span{display:none}.os .sy label{padding:7px 2px}.os[data-step=plan] .win{min-height:0}
-  .sn{gap:5px;margin-top:12px}.sn button{min-height:48px}.fl{min-height:48px;margin-top:7px}.when{margin-top:10px}.when span{padding:0 11px;font-size:.875rem}
+  .sn{gap:5px;margin-top:12px}.sn button{min-height:48px}.fl{min-height:48px;margin-top:7px}
 }
 
 /* moving on: words change in place, the window opens out of its icon (path.js) */
@@ -403,6 +396,7 @@ html[data-os=android] .sy input:checked~.sw2::after{top:4px;left:4px;width:24px;
 /* once the path has begun the rest of the page steps aside */
 .is-path .sheet,.is-path .site-foot{display:none}
 .is-path .os{min-height:max(600px,100svh)}
+@media (max-width:899px){.is-path .os{min-height:100svh}}
 
 /* ---------- underneath, for reading ---------- */
 .sheet{position:relative}

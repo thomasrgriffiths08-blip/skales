@@ -52,7 +52,7 @@ function scenes(k){
   const any = k === 'other';   // could be anything from dog grooming to tutoring, so the words fit all of them ({k} is what they typed)
   const quoted = big ? null : t.o[2];   // a big job is quoted for whatever Sarah picked; a small one for the dearest thing on the list
   return {
-    site: { on: 'It’s {t}. Sarah’s on her sofa.', h: big ? 'She designs it on your website.' : visit ? 'She finds you and sees your prices.' : 'She finds you and sees what it costs.',
+    site: { on: 'It’s {t}. Sarah’s on her sofa.', again: visit || any || k === 'clean' ? ['Sarah’s sister is', 'Beth Cole'] : ['The neighbour’s', 'Priya Shah'], h: big ? 'She designs it on your website.' : visit ? 'She finds you and sees your prices.' : 'She finds you and sees what it costs.',
       p: big ? `She picks the ${thing} she wants, sees a price and sends it to you. You haven’t lifted a finger.` : 'No ringing round, no waiting for a call back. She picks what she needs and sends it to you.',
       note: ['New enquiry', big ? `Sarah Cole wants the {o} ${thing}` : 'Sarah Cole: {o}'] },
     phone: { on: 'The phone goes. You can’t get to it.', h: 'It gets answered in your name.',
@@ -78,7 +78,7 @@ function scenes(k){
 /* the line under the first headline. It changes with where someone has come from, without telling them so */
 const HELLO = {
   any:    'Website, phone answering, bookings, quotes and reviews. I build the lot for service businesses. Tell me what you do and watch yours run.',
-  social: 'Seen one of my builds? This one has your name on it. Tell me what you do and watch it run.',
+  social: 'I build websites, phone answering, booking, quotes and reviews for businesses like yours. Tap what you do and watch yours run.',
   search: 'Website, phone answering, bookings, quotes and reviews, built by one person for one flat price. Tell me what you do and see yours.',
 };
 

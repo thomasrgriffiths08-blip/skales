@@ -32,7 +32,7 @@ const first = b => `<section class="os" id="os" data-step="trade" aria-label="Se
     <div class="tom" id="tom">
       <div class="tom-top"><span class="tom-i" aria-hidden="true">T</span><span class="tom-n"><b>Tom</b><small>Skales</small></span><span class="tom-s" data-count>Step 1 of 5</span></div>
       <div class="tom-b" data-tom>
-        <h1 id="h-top" tabindex="-1">Let’s set up your business.</h1>
+        <h1 id="h-top" tabindex="-1">See your business run itself.</h1>
         <p class="tom-p" data-hello>${esc(P.HELLO.any)}</p>
         <p class="tom-a"><a class="lnk" href="${b}book/">Rather just talk? Book a call</a></p>
       </div>

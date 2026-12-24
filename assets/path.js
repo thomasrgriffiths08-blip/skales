@@ -1,13 +1,15 @@
 /* The guided path. Five steps, one thing to do on each:
      trade  what do you do        name  what is it called        snag  what is costing you jobs
      tour   the five apps doing one customer's job, starting with the one that is hurting
-     plan > who > time            switch off what you don't want, leave a name and mobile, pick a time
+     plan                         switch off what you don't want
+   then: role (social visitors only) > when > who > time: one tap, one tap, a name and mobile, pick a time
    Words and scenes: data/path.js. Looks: assets/path.css. Wallpaper: assets/wall.js. Checks, email and calendar: assets/lead.js.
    Every step is a history entry, so Back goes back a step and never off the site. What the visitor types stays in this tab
    (sessionStorage) until they press the button that sends it.
    Links in: ?t=drive starts at the name; ?t=other&k=Dog grooming fills in the trade; ?w=phone says which part they came for;
    ?n=Smith Drives puts the name on, so a link can be sent to one business and open as theirs.
-   Someone from Instagram, Facebook or TikTok gets their own first line and one more question: is it your business? */
+   Someone from Instagram, Facebook or TikTok gets their own first line and one more question: is it your business?
+   The dock works too: on the first screens an icon says which part they came for, in the tour it jumps to that part. */
 (function(){
   const d = document, root = d.documentElement, src = d.getElementById('path-data'), os = d.getElementById('os'); if (!src || !os) return;
   const D = JSON.parse(src.textContent), T = D.T, APPS = D.APPS, SITE = window.SITE || {}, Lead = window.Lead, base = SITE.base || '';
@@ -48,7 +50,7 @@
   const wake = () => { if (!weak && !wall && window.Wall){ try { wall = Wall(cv, day, { scale: wide.matches ? .8 : 1 }); } catch (e){} if (!wall) cv.remove(); } };
   if (weak) cv.remove(); else if (window.requestIdleCallback) requestIdleCallback(() => { wake(); if (wall) wall.flow(.5); }, { timeout: 1200 }); else setTimeout(() => { wake(); if (wall) wall.flow(.5); }, 500);
   const flow = s => { wake(); if (wall) wall.flow(s); };
-  const toast = (k, a, b) => { const box = $('[data-toasts]'), el = d.createElement('div'); [...box.children].forEach(x => x.remove()); el.className = 'toast'; el.innerHTML = `${appIcon(k)}<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`; box.append(el); at(() => { el.classList.add('is-gone'); at(() => el.remove(), 320); }, 5200); };
+  const toast = (k, a, b) => { const box = $('[data-toasts]'), el = d.createElement('div'); [...box.children].forEach(x => x.remove()); el.className = 'toast'; el.innerHTML = `${appIcon(k)}<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`; box.append(el); at(() => { el.classList.add('is-gone'); at(() => el.remove(), 320); }, wide.matches ? 5200 : 3400); };
 
   /* ---------- the two sides ---------- */
   const tom = $('[data-tom]'), win = $('#win'), pane = $('[data-win]'), title = $('[data-title]'), count = $('[data-count]');
@@ -61,11 +63,11 @@
     if (look === 'win') win.animate([{ opacity: 0, transform: `translate(${x * .12}px,${y * .12}px) scale(.9)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0,0,0,1)' });
     else win.animate([{ opacity: 0, transform: `translate(${x}px,${y}px) scale(.06)`, borderRadius: '60px' }, { opacity: 1, offset: .3 }, { opacity: 1, transform: 'none' }], { duration: look === 'android' ? 420 : 560, easing: look === 'android' ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.16,1.1,.3,1)' });
   };
-  const dock = (k, on) => $$('.dock li').forEach(li => { const a = li.dataset.app, x = APPS.find(y => y.k === a); $('span', li).textContent = T[S.trade] ? label(x) : x.n; li.classList.toggle('is-on', on ? on.includes(a) : false); li.classList.toggle('is-now', a === k); });
+  const dock = (k, on) => $$('.dock li').forEach(li => { const a = li.dataset.app, x = APPS.find(y => y.k === a); const nm = T[S.trade] ? label(x) : x.n, bt = $('.dk', li); $('span', li).textContent = nm; if (bt) bt.setAttribute('aria-label', nm); li.classList.toggle('is-on', on ? on.includes(a) : false); li.classList.toggle('is-now', a === k); });
 
   /* ---------- the apps ---------- */
   const swap = (ph, n) => { const old = $$(':scope > img', ph), i = new Image(); i.alt = ''; i.className = 'y-new'; i.src = im(n); const id = ph.dataset.s = String(Math.random()); i.decode().catch(() => {}).then(() => { if (ph.dataset.s !== id) return; old.length ? old[old.length - 1].after(i) : ph.prepend(i); setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 820); }); };
-  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); el.parentNode.scrollTop = 1e4; if (each) each(i); }, start + i * gap));
+  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); const m = el.parentNode; while (el.children.length > 1 && m.scrollHeight > m.clientHeight + 1) el.firstElementChild.remove(); if (each) each(i); }, start + i * gap));
   const head = () => `<div class="ap-h" style="--yc:${t().c}"><i data-i>${esc(first())}</i><b data-nm>${esc(biz())}</b><u>${t().kind === 'big' ? 'Get a price' : 'Book'}</u></div>`;
   const siteUI = (img, line = true) => `<div class="ap-site">${head()}<div class="ap-ph" data-ph><img src="${im(img)}" alt="">${line ? `<p class="ap-hl">${esc(say(t().h))}</p>` : ''}</div></div>`;
   const wave = `<span class="wv" aria-hidden="true">${[7, 4, 9, 5, 8, 3, 6, 9, 4, 7].map(n => `<i style="animation-delay:-${n / 9}s"></i>`).join('')}</span>`;
@@ -85,8 +87,8 @@
     },
     phone(sc){
       show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>Hear it answer</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
-      at(() => { $('[data-ring]').textContent = 'Answered by your AI assistant'; }, 900);
-      const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 1100, 1250, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
+      at(() => { $('[data-ring]').textContent = 'Answered by your AI assistant'; }, 600);
+      const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 650, 1300, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
       at(() => { $('.wv').classList.add('is-off'); $('[data-ring]').textContent = 'Call finished'; toast('phone', ...sc.note); }, 6000);
       /* a real recording of the assistant on a call to a made-up firm (assets/voice, the same ones as on /ai/) */
       const [clip, firm] = S.trade === 'garage' ? ['garage', 'Kerb & Camber'] : S.trade === 'salon' ? ['physio', 'Fern Physio'] : ['boiler', 'Larchfield Heating'], b = $('[data-hear]'), wv = $('.wv');
@@ -109,27 +111,36 @@
       const card = sc.card ? `<div class="pp" style="--yc:${t().c}"><header><i>${esc(first())}</i>${esc(biz())}</header><p class="is-t"><span>${sc.card[0]}</span></p><p><span>${sc.card[1]}</span></p><span class="st" data-st>${sc.card[2]}</span></div>`
         : `<div class="pp" style="--yc:${t().c}"><img class="pp-i" src="${im(done())}" alt=""><header><i>${esc(first())}</i>${esc(biz())}</header><p class="is-x"><span>Quote for</span><b>Sarah Cole</b></p><p class="is-t"><span>${esc(it[0])}</span><span>${price}</span></p>${sc.dep ? `<p class="is-x"><span>Deposit to start</span><span>${dep}</span></p>` : ''}<span class="st" data-st>Sent, no reply yet</span></div>`;
       show(sc.card ? 'Customers' : 'Quotes', `<div class="ap-two"><div class="ap-side ap-q">${card}</div><div class="ap-main"><div class="tk" data-tk></div></div></div>`);
-      chat($('[data-tk]'), sc.say, 1100, 1700); const end = 1100 + (sc.say.length - 1) * 1700 + 700;
+      chat($('[data-tk]'), sc.say, 700, 1900); const end = 700 + (sc.say.length - 1) * 1900 + 700;
       at(() => { const s = $('[data-st]'); s.classList.add('is-ok'); s.innerHTML = TICK + (sc.dep ? 'Accepted, deposit paid' : sc.ok); toast('chase', sc.note[0], fill(sc.note[1])); }, end);
       return end + 4400;
     },
     review(sc){
       show('Reviews', `<div class="ap-two"><div class="ap-side"><img src="${im(dusk())}" alt=""></div><div class="ap-main"><div class="tk" data-tk></div></div></div>`);
-      chat($('[data-tk]'), sc.say, 700, 1500);
-      at(() => { $('.ap-side').insertAdjacentHTML('beforeend', `<div class="gc"><span><b class="rv">${esc(sc.quote)}</b><small>Sarah Cole, sample review</small></span></div>`); toast('review', ...sc.note); }, 2900);
+      chat($('[data-tk]'), sc.say, 450, 1600);
+      at(() => { $('.ap-side').insertAdjacentHTML('beforeend', `<div class="gc"><span><b class="rv">${esc(sc.quote)}</b><small>Sarah Cole, sample review</small></span></div>`); toast('review', ...sc.note); }, 2700);
       return 8200;
     },
   };
 
   /* ---------- the steps ---------- */
   let step = 'trade', born = 0, sent = '', held = false, booked = null; const FIRST = { tom: tom.innerHTML, win: pane.innerHTML, title: title.textContent };
-  const N = { trade: 1, name: 2, snag: 3, tour: 4, plan: 5, who: 5, time: 5, room: 5 };
+  const N = { trade: 1, name: 2, snag: 3, tour: 4, plan: 5 };
   const go = (s, o) => { history.pushState({ p: s }, '', s === 'trade' ? location.pathname : '#yours'); render(s, o); };
   const hold = () => { held = true; tom.classList.add('is-held'); const b = $('[data-hold]', tom); if (b){ b.innerHTML = PLAY; b.setAttribute('aria-label', 'Play'); } };
   const btn = (label, attr = '') => `<button class="b-go" ${attr}>${label}${key ? ` <kbd>${key}</kbd>` : ''}</button>`;
   const backBtn = `<button class="b-r" type="button" data-back aria-label="Back">${BACK}</button>`;
 
-  const chips = (n, q, l) => `<fieldset class="when"><legend>${q}</legend><div>${l.map(([v, x]) => `<label><input type="radio" name="${n}" value="${v}"${S[n] === v ? ' checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`;
+  /* one question, a few answers, one tap */
+  const ask = (n, q, l, next) => {
+    talk(`<h2 tabindex="-1">${q}</h2><div class="sn is-q">${l.map(([v, x]) => `<button type="button" data-v="${v}"${S[n] === v ? ' class="is-was"' : ''}>${x}</button>`).join('')}</div><div class="act is-b">${backBtn}</div>`); theCall();
+    $$('[data-v]', tom).forEach(b => b.onclick = () => { S[n] = b.dataset.v; keep(); track('path_' + n, { answer: S[n], trade: S.trade }); go(next(S[n])); });
+  };
+  const theCall = () => {
+    const row = (p, h, x) => `<p><i>${ic(p)}</i><b>${h}</b><span>${x}</span></p>`;
+    show('Your call', `<div class="cl">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on. Nothing starts until you say yes.')}</div>`);
+    dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k)));
+  };
 
   const V = {
     trade(){ talk(FIRST.tom); show(FIRST.title, FIRST.win); dock(); hello(); },
@@ -144,7 +155,7 @@
       i.oninput = () => { S.name = i.value; title.textContent = biz(); $('[data-nm]').textContent = biz(); $('[data-i]').textContent = first(); };
       if (kd) kd.oninput = () => { S.kind = kd.value; $('.ap-hl').textContent = say(t().h); er.hidden = true; kd.removeAttribute('aria-invalid'); };
       if (wide.matches) setTimeout(() => (kd || i).focus({ preventScroll: true }), 60);
-      $('form', tom).onsubmit = e => { e.preventDefault(); if (kd && !kd.value.trim()){ er.textContent = 'Tell me what you do first.'; er.hidden = false; kd.setAttribute('aria-invalid', 'true'); return kd.focus(); } i.blur(); keep(); track('yours_built', { trade: S.trade, named: !!S.name.trim() }); go(S.pre ? 'tour' : 'snag'); };
+      $('form', tom).onsubmit = e => { e.preventDefault(); if (kd && !kd.value.trim()){ er.textContent = 'Tell me what you do first.'; er.hidden = false; kd.after(er); kd.setAttribute('aria-invalid', 'true'); return kd.focus(); } i.blur(); keep(); track('yours_built', { trade: S.trade, named: !!S.name.trim() }); go(S.pre ? 'tour' : 'snag'); };
     },
 
     snag(){
@@ -155,8 +166,9 @@
     },
 
     tour(o = {}){
-      const L = order(), i = Math.min(S.at, L.length - 1), a = L[i], sc = t().sc[a.k], last = i === L.length - 1; held = still || !!o.held;
-      let on = sc.on; if (a.k === 'site' && hour > 7 && hour < 17) on = 'It’s {t}. Sarah’s on her break.'; if (a.k === 'phone') on = hour > 7 && hour < 17 ? 'The phone goes. You’re on a job.' : 'The phone goes. You’ve just sat down.';
+      const L = order(), i = Math.min(S.at, L.length - 1), a = L[i], last = i === L.length - 1, next1 = a.k === 'site' && i > 0; let sc = t().sc[a.k];
+      if (next1) sc = Object.assign({}, sc, { on: 'It’s {t}. ' + sc.again[0] + ' on her sofa.', note: sc.note.map(x => x.replace('Sarah Cole', sc.again[1])) }); held = still || !!o.held;
+      let on = sc.on; if (a.k === 'site' && hour > 7 && hour < 17) on = on.replace('on her sofa', 'on her break'); if (a.k === 'phone') on = hour > 7 && hour < 17 ? 'The phone goes. You’re on a job.' : 'The phone goes. You’ve just sat down.';
       talk(`<div class="sg" aria-hidden="true">${L.map((_, n) => `<i class="${n < i ? 'is-done' : n === i ? 'is-now' : ''}"></i>`).join('')}</div><p class="tom-on">${esc(say(on))}</p><h2 tabindex="-1">${esc(sc.h)}</h2><p class="tom-p">${esc(sc.p)}</p>
         <div class="act">${backBtn}<button class="b-r" type="button" data-hold aria-label="${held ? 'Play' : 'Pause'}">${held ? PLAY : PAUSE}</button>${`<button class="b-go" type="button" data-next>${last ? 'See the whole setup' : 'Next: ' + label(L[i + 1]).toLowerCase()}</button>`}</div>`);
       tom.classList.toggle('is-held', held); dock(a.k, L.slice(0, i + 1).map(x => x.k));
@@ -171,27 +183,25 @@
     plan(){
       const live = D.LIVE[S.trade], n = root.dataset.real === 'win' ? 'Windows PC' : { ios: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android phone' }[root.dataset.real] || 'computer';
       talk(`<h2 tabindex="-1">${esc(biz())}, running itself.</h2><p class="tom-p">Switch off anything you don’t want. What’s left is one flat price. We agree it on a call before anything starts, and it’s all in your name.</p><p class="tom-a is-l">This page fitted itself to your ${n}. Yours would do that for every customer.${live ? ` <a class="lnk" href="${base}live/${live}/">Try a finished one</a>` : ''}</p>
-        <div class="act">${backBtn}${btn('Get my price', 'type="button" data-next')}</div>`);
-      show(biz() + '’s setup', `<div class="sy">${order().map((a, i) => `<label style="animation-delay:${i * .06}s"><input type="checkbox" data-a="${a.k}"${S.off.includes(a.k) ? '' : ' checked'}>${appIcon(a.k)}<span class="sy-t"><b>${label(a)}</b><span>${t().kind === 'visit' && a.k === 'chase' ? 'Brings people back when they’re due' : a.d}</span></span><span class="sw2"></span></label>`).join('')}</div>`);
-      const light = () => dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k))); light();
-      $$('[data-a]').forEach(c => c.onchange = () => { S.off = $$('[data-a]').filter(x => !x.checked).map(x => x.dataset.a); keep(); light(); $('[data-next]').disabled = false; });
-      $('[data-next]').onclick = () => go('who');
+        <div class="act">${backBtn}${btn('<span>Get my price on a call</span>', 'type="button" data-next')}</div>`);
+      show('Setup for ' + biz(), `<div class="sy">${order().map((a, i) => `<label style="animation-delay:${i * .06}s"><input type="checkbox" data-a="${a.k}"${S.off.includes(a.k) ? '' : ' checked'}>${appIcon(a.k)}<span class="sy-t"><b>${label(a)}</b><span>${t().kind === 'visit' && a.k === 'chase' ? 'Brings people back when they’re due' : a.d}</span></span><span class="sw2"></span></label>`).join('')}</div>`);
+      const light = () => { const none = S.off.length === APPS.length, b = $('[data-next]'); dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k))); b.disabled = none; $('span', b).textContent = none ? 'Switch one on first' : 'Get my price on a call'; }; light();
+      $$('[data-a]').forEach(c => c.onchange = () => { S.off = $$('[data-a]').filter(x => !x.checked).map(x => x.dataset.a); keep(); light(); });
+      $('[data-next]').onclick = () => go(social ? 'role' : 'when');
     },
 
+    role(){ ask('role', 'Is it your business?', [['owner', 'It’s mine'], ['staff', 'I work there'], ['maker', 'I make websites for other people']], v => v === 'maker' ? 'room' : 'when'); },
+    when(){ ask('when', 'When do you want it running?', [['asap', 'As soon as I can'], ['month', 'In a month or two'], ['exploring', 'I’m just looking for now']], () => 'who'); },
+
     who(){
-      const ask = !S.name.trim();
-      talk(`<h2 tabindex="-1">Who am I speaking to?</h2><form novalidate>${social ? chips('role', 'Is it your business?', [['owner', 'It’s mine'], ['staff', 'I work there'], ['maker', 'I build these']]) : ''}${ask ? '<input class="fl" id="p-b2" autocomplete="organization" maxlength="60" aria-label="Business name" placeholder="Business name">' : ''}<input class="fl" id="p-me" autocomplete="name" maxlength="80" aria-label="Your name" placeholder="Your name" value="${esc(S.me)}"><input class="fl" id="p-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-label="Mobile" placeholder="Mobile, so I can WhatsApp you" value="${esc(S.tel)}"><input class="fl" id="p-site" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="160" aria-label="Website or Instagram, if you have one" placeholder="Website or Instagram, if any" value="${esc(S.site)}">
-        ${chips('when', 'When do you want it running?', [['asap', 'Now'], ['month', 'A month or two'], ['exploring', 'Just looking']])}
+      const noName = !S.name.trim();
+      talk(`<h2 tabindex="-1">Who am I speaking to?</h2><p class="tom-p is-sb">It’s a free 45 minutes on Google Meet. I’ll show you yours running, and you’ll have one flat price by the end.</p><form novalidate>${noName ? '<input class="fl" id="p-b2" autocomplete="organization" maxlength="60" aria-label="Business name" placeholder="Business name">' : ''}<input class="fl" id="p-me" autocomplete="name" maxlength="80" aria-label="Your name" placeholder="Your name" value="${esc(S.me)}"><input class="fl" id="p-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-label="Mobile" placeholder="Mobile, so I can WhatsApp you" value="${esc(S.tel)}"><input class="fl" id="p-site" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="160" aria-label="Website or Instagram, if you have one" placeholder="Website or Instagram, if any" value="${esc(S.site)}">
         <p class="er" role="alert" hidden></p><div class="act">${backBtn}${btn('See the times')}</div><p class="sm">This goes to me, Tom. I’ll look at your business before we talk. No mailing list. <a class="lnk" href="${base}privacy/">Privacy</a></p></form>`);
-      const row = (p, h, x) => `<p><i>${ic(p)}</i><b>${h}</b><span>${x}</span></p>`;
-      show('Your call', `<div class="cl">${row('<rect x="3.500" y="6.500" width="11.500" height="11" rx="2.600"/><path d="m15 10.800 5.500-3v8.400L15 13.200"/>', 'Forty-five minutes with me', 'On Google Meet, free. I build it, so you’re not talking to a salesman.')}${row('<rect x="3.500" y="4.500" width="17" height="12" rx="2.400"/><path d="M9 20h6"/>', 'We go through ' + esc(biz()), 'How work reaches you now, what gets lost, and it running on my screen.')}${row('<path d="M8.500 19.500h8M16 8.500A3.500 3.500 0 0 0 9.300 10v4.500a4.600 4.600 0 0 1-1.800 5M7.500 13.300h6"/>', 'You leave with a price', 'One flat figure for what you’ve switched on. Nothing starts until you say yes.')}</div>`);
-      dock('', APPS.map(a => a.k).filter(k => !S.off.includes(k)));
-      if (Lead) Lead.warm();
+      theCall(); if (Lead) Lead.warm();
       const f = $('form', tom), er = $('.er'), me = $('#p-me'), tel = $('#p-tel'), st = $('#p-site'), b2 = $('#p-b2');
-      const bad = (el, why) => { er.textContent = why; er.hidden = false; el.setAttribute('aria-invalid', 'true'); el.focus(); };
-      f.oninput = e => { S.me = me.value; S.tel = tel.value; S.site = st.value; S.when = f.elements.when.value; if (social) S.role = f.elements.role.value; er.hidden = true; if (S.role === 'maker' && e.target.name === 'role') return go('room'); e.target.removeAttribute('aria-invalid'); };
+      const bad = (el, why) => { er.textContent = why; er.hidden = false; el.after(er); el.setAttribute('aria-invalid', 'true'); el.focus(); };
+      f.oninput = e => { S.me = me.value; S.tel = tel.value; S.site = st.value; er.hidden = true; e.target.removeAttribute('aria-invalid'); };
       f.onsubmit = e => { e.preventDefault(); const n = Lead.tel(tel.value);
-        if (social && !S.role) return bad(f.elements.role[0], 'Is it your business? Tap one.');
         if (b2 && !Lead.named(b2.value)) return bad(b2, 'Add the name of your business.');
         if (!Lead.named(me.value)) return bad(me, 'Add your name.');
         if (!n.ok) return bad(tel, n.why); if (!n.mobile) return bad(tel, 'Add a mobile, so I can message you.');
@@ -201,8 +211,8 @@
 
     /* here to learn how it is done: no calendar, and no number asked for */
     room(){
-      talk(`<h2 tabindex="-1">Then you’ll want the Build Room.</h2><p class="tom-p">The calls are for businesses that want something built. The Build Room is where I show how these get made. It’s free to join.</p><div class="act">${backBtn}<a class="b-go" href="${esc(D.ROOM)}" target="_blank" rel="noopener">Join the Build Room</a></div>`);
-      dock('', APPS.map(a => a.k)); S.role = '';
+      talk(`<h2 tabindex="-1">Then you’ll want the Build Room.</h2><p class="tom-p">The calls are for businesses that want something built. The Build Room is where I show how these get made. It’s free to join.</p><div class="act">${backBtn}<a class="b-go" href="${esc(D.ROOM)}" target="_blank" rel="noopener">Join the Build Room</a></div><p class="sm">Got a business of your own as well? <button class="lnk" type="button" data-own>Carry on with yours</button></p>`);
+      dock('', APPS.map(a => a.k)); S.role = ''; keep(); $('[data-own]').onclick = () => { S.role = 'owner'; keep(); go('when'); };
     },
 
     time(){
@@ -223,7 +233,7 @@
   function render(s, o = {}){
     if (!V[s] || !can(s)) s = T[S.trade] ? 'name' : 'trade';
     stop(); $('[data-toasts]').innerHTML = ''; booked = null; const was = step; step = s; os.dataset.step = s; os.classList.remove('is-all'); root.classList.toggle('is-path', s !== 'trade');
-    tom.classList.remove('is-held'); count.textContent = `Step ${N[s]} of 5`; if (!born && s !== 'trade') born = Date.now();
+    tom.classList.remove('is-held'); count.textContent = N[s] ? `Step ${N[s]} of 5` : s === 'time' ? 'Last step' : s === 'room' ? '' : 'Nearly there'; $$('.dk').forEach(b => b.disabled = !N[s]); if (!born && s !== 'trade') born = Date.now();
     V[s](o); if (!o.quiet){ flow(.75); if (was !== s || o.top) scrollTo(0, 0); }
     const b = $('[data-back]', tom); if (b) b.onclick = () => { if (s === 'tour' && S.at > 0){ stop(); S.at--; keep(); return render('tour', { quiet: 1, held: true }); } if (s === 'plan'){ S.at = 0; } history.length > 1 && history.state && history.state.p ? history.back() : render('trade'); };
     const h = $('h1,h2', tom); if (h && !o.first && !(wide.matches && (s === 'name' || s === 'who'))) h.focus({ preventScroll: true });
@@ -240,6 +250,13 @@
   }
 
   /* ---------- wiring ---------- */
+  $$('.dock li').forEach(li => { const b = d.createElement('button'), k = li.dataset.app; b.type = 'button'; b.className = 'dk'; b.setAttribute('aria-label', $('span', li).textContent); li.append(b); b.onclick = () => {
+    if (step === 'tour'){ S.at = order().findIndex(a => a.k === k); keep(); return render('tour', { quiet: 1, held: held && !still }); }
+    if (step === 'plan') return $(`[data-a="${k}"]`).click();
+    if (step === 'snag') return $(`[data-s="${k}"]`, tom).click();
+    S.pre = S.snag = k; S.at = 0; keep(); dock(k, step === 'name' ? ['site', k] : [k]); track('path_part', { part: k });
+    const p = $('[data-hello]'); if (step === 'trade' && p) p.textContent = `${APPS.find(a => a.k === k).n} first, then. What do you do?`;
+  }; });
   os.addEventListener('click', e => {
     if (e.target.closest('[data-all]')){ os.classList.add('is-all'); return; }
     const a = e.target.closest('a[data-trade]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;

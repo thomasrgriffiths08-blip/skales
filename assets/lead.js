@@ -18,7 +18,7 @@
   L.tel = function(raw){
     var t = String(raw || '').trim().replace(/\(0\)/g, ''), n = digits(t), plus = /^\s*(\+|00)/.test(t);
     var no = function(why){ return { ok: false, why: why }; };
-    if (n.length < 7) return no('Add your mobile number.');
+    if (n.length < 7) return no(n.length ? 'That number is too short.' : 'Add your mobile number.');
     if (/[a-z]/i.test(t)) return no('That number has letters in it.');
     if (/^00/.test(n)) n = n.slice(2);
     if (!plus && n.charAt(0) === '0') n = '44' + n.slice(1); else if (!plus && /^7\d{9}$/.test(n)) n = '44' + n; else if (!plus && !/^44\d{9,10}$/.test(n)) return no('Start with 0 for a UK number, or + and the country code.');
