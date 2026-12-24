@@ -47,7 +47,7 @@ const BUDGET = { min: 3500, max: 15000, step: 500, start: 5000, bands: [['£750 
 const CALL_RULES = { when: ['exploring'], bands: ['£750 to £1.5k'] };
 const BUILD_ROOM = 'https://www.skool.com/build-room-1412/about';   // Tom's free community, for people who want to learn it
 
-const demo = (b, slug, t, sub, to) => `<a class="sf-demo" href="${b}${to || `work/${slug}/`}"><img src="${b}assets/apps/${slug}-800.webp" width="800" height="500" alt="" loading="lazy"><b>${esc(t)}</b><span>${esc(sub)}</span></a>`;
+const demo = (b, slug, t, sub, to) => `<a class="sf-demo" href="${b}${to || `work/${slug}/`}"><img src="${b}assets/apps/${slug}-800.webp" width="800" height="500" alt="${esc(sub)}" loading="lazy"><b>${esc(t)}</b><span>${esc(sub)}</span></a>`;
 const demos = b => `<div class="sf-demos">${demo(b, 'tarnwell-pools', 'Draw a pool', 'The pool website')}${demo(b, 'emberwell', 'Run the office', 'The live CRM', 'crm/')}</div>`;
 
 module.exports = { QS, BUILD_ROOM, pages: [{

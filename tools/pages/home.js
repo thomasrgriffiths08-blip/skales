@@ -35,7 +35,7 @@ const DAY = [
 const day = b => `<section class="fr-sec" id="crm" aria-labelledby="h-day">
   <div class="wrap">
     <div class="fr-head"><h2 id="h-day">It runs the business while you do the job.</h2></div>
-    <div class="day">${DAY.map(([k, h, t]) => `<a href="${b}crm/#${k}"><h3>${h}</h3><p>${t}</p><img src="${b}assets/apps/emberwell-${k}-1240.webp" width="1240" height="760" alt="" loading="lazy" decoding="async"></a>`).join('')}</div>
+    <div class="day">${DAY.map(([k, h, t]) => `<a href="${b}crm/#${k}"><h3>${h}</h3><p>${t}</p><img src="${b}assets/apps/emberwell-${k}-1240.webp" width="1240" height="760" alt="${h}, in the Emberwell CRM" loading="lazy" decoding="async"></a>`).join('')}</div>
     <div class="fr-more"><a class="btn btn-glass" href="${b}crm/">Take the full tour</a>${TRY[0] ? `<a class="tlink" href="${b}try/${TRY[0].slug}/">Or be the customer: ring, miss, book <span aria-hidden="true">→</span></a>` : ''}</div>
   </div>
 </section>`;
@@ -53,7 +53,7 @@ const crms = b => `<section class="fr-sec" id="trades" aria-labelledby="h-trades
 
 const sites = b => `<section class="fr-sec" id="work" aria-labelledby="h-work">
   <div class="wrap">
-    <div class="fr-head"><h2 id="h-work">Every one looks like nobody else.</h2><p class="lead">No templates and no page builder. Each one is drawn and written for the business it belongs to.</p></div>
+    <div class="fr-head"><h2 id="h-work">Websites that look like nobody else’s.</h2><p class="lead">No templates and no page builder. Each one is drawn and written for the business it belongs to.</p></div>
     <div class="sites">${SITES.map((x, i) => card(b, x, i ? '(min-width: 900px) 590px, 92vw' : '(min-width: 1260px) 1200px, 92vw')).join('')}</div>
     <div class="fr-more"><a class="btn btn-glass" href="${b}work/">See every example</a></div>
   </div>

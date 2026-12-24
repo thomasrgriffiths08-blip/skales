@@ -164,7 +164,7 @@ ${L.header(b, 'crm')}
 </section>
 <section class="fr-sec" aria-labelledby="h-do"><div class="wrap">
   <div class="fr-head"><h2 id="h-do">Six things to try.</h2></div>
-  <div class="do">${DO.map(([k, h, t]) => `<div class="do-c" id="${k}"><h3>${h}</h3><p>${t}</p><button type="button" class="btn btn-glass btn-sm" data-to="${k}">Try it</button><img src="${b}assets/apps/emberwell-${k}-1240.webp" width="1240" height="760" alt="" loading="lazy" decoding="async"></div>`).join('')}</div>
+  <div class="do">${DO.map(([k, h, t]) => `<div class="do-c" id="${k}"><h3>${h}</h3><p>${t}</p><button type="button" class="btn btn-glass btn-sm" data-to="${k}">Try it</button><img src="${b}assets/apps/emberwell-${k}-1240.webp" width="1240" height="760" alt="${h}: the Emberwell CRM screen" loading="lazy" decoding="async"></div>`).join('')}</div>
 </div></section>
 <section class="fr-sec" aria-labelledby="h-has"><div class="wrap">
   <div class="fr-head"><h2 id="h-has">Everything in one place.</h2><p class="lead">Twenty-one screens behind one menu. Yours would have the ones you need and none you do not.</p></div>

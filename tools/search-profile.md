@@ -13,7 +13,7 @@ This is the file every SEO, GEO and page-engine agent trains on. It holds who th
 1. Builds websites, online booking and follow-up automation for UK service businesses (trades and local operators).
 2. Runs Facebook and Instagram (Meta) ads, and Google search ads and Local Services Ads where the trade qualifies.
 3. One person: the person you message is the person who builds it.
-4. Twelve demonstration websites and one system (six parts) run live on the site; every business in them is fictional, and each is labelled.
+4. Twenty demonstration websites, six CRMs and one system (six parts) run live on the site; every business in them is fictional, and each is labelled.
 5. One system a week is built in public on Instagram.
 6. Clients own their domain, code and accounts from day one; nothing is rented back to them monthly. Ad accounts are set up in the client's name.
 7. Every build is hand-coded, with no page builder and no theme.
@@ -22,6 +22,9 @@ This is the file every SEO, GEO and page-engine agent trains on. It holds who th
 10. The process: free teardown, flat quote, built in public, handover.
 11. The live demos on /try/ run in the browser with a fictional business (Larchfield Heating in the films).
 12. Builds AI phone agents and AI receptionists for service businesses, set up on the owner's diary, price list and rules: they say they are an AI, book jobs, send confirmations and hand over to a person when they should (Tom, 9 and 23 Nov 2026). The calls on /ai/ are recorded examples for fictional businesses with AI voices, not a live agent, and the page says so.
+
+13. Builds visualisers that sit on a firm's own website: the customer picks options, sees the job on a photo or in 3D with a guide price, and sends the design in as an enquiry. Working examples: driveways, swimming pools, gardens (photo and 3D), extensions, air conditioning. They can go on an existing website or come with a new one, and can feed a CRM (Tom, 24 Dec 2026; to confirm by merging).
+14. Builds full CRMs around one trade. Six run live on the site for made-up firms; Emberwell at /crm/ is the main one (Tom, 24 Dec 2026; to confirm by merging).
 
 Anything not on this list, and not already on the site, does not get published. A page that needs a missing fact is blocked and the fact goes to Tom as a question.
 
@@ -34,12 +37,19 @@ Anything not on this list, and not already on the site, does not get published. 
 
 ## Do not touch
 - The cold open on the home page and the demo builds in /demos/.
-- /start/ (noindex, built for the Instagram bio and ads).
+- /start/ and /ig/ (noindex, built for the Instagram bio and ads).
 - Tom's Instagram account: never visited, scraped or posted to.
 
 ## Target searches by page
 | Page | Primary search | AI-assistant questions it should answer |
 |---|---|---|
+| /visualisers/ | visualiser for my website, website visualiser for trades | What is a visualiser on a website? Which trades does it suit? Is it better than a contact form? |
+| /visualisers/driveways/ | driveway visualiser for website, paving visualiser for installers | How do I add a driveway visualiser to my website? |
+| /visualisers/swimming-pools/ | pool visualiser, pool configurator for builders | What is a pool visualiser? Does it connect to a CRM? |
+| /visualisers/gardens/ | garden design visualiser for landscapers, 3D garden designer for website | Is a 3D garden designer better than a photo one? |
+| /visualisers/extensions/ | house extension visualiser for builders | Can customers see an extension on a house before they call? |
+| /visualisers/air-conditioning/ | air con sizing tool for installers website | What size air con does a customer need, and can my website work it out? |
+| /crm/ | CRM for trades demo, live CRM demo | Can I try a trade CRM without signing up? |
 | /services/websites/ | website for tradesmen, web design for service businesses | What does a website for a tradesperson need? Is a page builder or a web designer better for a small business? |
 | /services/booking-and-crm/ | online booking system for small business UK, CRM for tradesmen | How do I let customers book online and pay a deposit? What CRM should a plumber use? |
 | /services/follow-up-automation/ | follow-up automation small business | How do I follow up quotes and missed calls automatically? |

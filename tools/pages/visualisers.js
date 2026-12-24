@@ -42,7 +42,7 @@ const hub = {
 ${L.header(b, 'visualisers')}
 <main id="main" class="fr">
 <section aria-labelledby="h-top">
-  <div class="fr-top"><h1 id="h-top"><span>Let them see it</span> <span>finished.</span></h1><p class="lead">A visualiser lets your customer design the job on your website and see a guide price before they ring. You get the design, the size and their number.</p></div>
+  <div class="fr-top is-long"><h1 id="h-top"><span>Let them see it</span> <span>finished.</span></h1><p class="lead">A visualiser lets your customer design the job on your website and see a guide price before they ring. You get the design, the size and their number.</p></div>
   ${tools(b, V, { eager: true })}
   <p class="fr-note">Five working examples for made-up firms. Change anything you like, nothing you press is sent anywhere.</p>
 </section>

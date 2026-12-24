@@ -2,7 +2,7 @@
    window it runs in, the still that shows until it is ready, and the control that takes it to a job to do. */
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const STEPS = [
-  { h: 'schedule', label: 'Book a job', icon: ic('<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.8v4.4M9.8 15h4.4"/>'), tip: 'Click any empty space in the week. Pick the job, and the customer gets a text.' },
+  { h: 'schedule', label: 'Book a job', icon: ic('<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.8v4.4M9.8 15h4.4"/>'), tip: 'Press any empty space in the week. Pick the job, and the customer gets a text.' },
   { h: 'dispatch', label: 'Move a job', icon: ic('<path d="M12 4v16M4 12h16M9.5 6.5 12 4l2.5 2.5M9.5 17.5 12 20l2.5-2.5M6.5 9.5 4 12l2.5 2.5M17.5 9.5 20 12l-2.5 2.5"/>'), tip: 'Scroll to the board and drag an unscheduled job onto an engineer. The day adds itself up again.' },
   { h: 'instant', label: 'Price it', icon: ic('<path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/>'), tip: 'Be the customer. Answer a few questions and get a price in under a minute, then book it.' },
   { h: 'invoices', label: 'Get paid', icon: ic('<rect x="3.5" y="6" width="17" height="12.5" rx="3"/><path d="M3.5 10.5h17M7.5 14.8h3"/>'), tip: 'See who owes you, then press Chasing to watch it follow them up for you.' },

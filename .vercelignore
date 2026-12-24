@@ -1,1 +1,8 @@
 tools/voice/takes.mp3
+# how the site is made is nobody's business: only the finished pages are uploaded
+/tools
+/data
+/README.md
+/PLAN.md
+/CNAME.pending
+/.github

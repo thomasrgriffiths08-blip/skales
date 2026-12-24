@@ -35,7 +35,7 @@ const I = {
 
 /* the player. `b` is the page's base path. Everything a visitor sees before pressing play is in the HTML; the
    transcript and the waveform come from calls.json */
-function stage(b){
+function stage(b, H = 'h3'){
   const c = DATA.calls[0];
   return `<div class="vp" data-vp data-src="${b}assets/voice/calls.json?v=${VER}" data-base="${b}assets/voice/">
   <div class="vp-bar"><span class="vp-app">${I.phone}Call recordings</span><span class="vp-bar-r">Answered by the AI assistant</span></div>
@@ -52,7 +52,7 @@ function stage(b){
       <div class="vp-head">
         <span class="vp-av vp-av-l" data-vp-av style="background:${c.c};color:${c.ink}" aria-hidden="true">${esc(c.initial)}</span>
         <div class="vp-head-m">
-          <h3><span data-vp-caller>${esc(c.caller)}</span> <span class="vp-num" data-vp-from>${esc(c.from)}</span></h3>
+          <${H}><span data-vp-caller>${esc(c.caller)}</span> <span class="vp-num" data-vp-from>${esc(c.from)}</span></${H}>
           <p>Called <b data-vp-biz>${esc(c.biz)}</b> · <span data-vp-place>${esc(c.place)}</span> · <span data-vp-clock>${esc(c.clock)}</span></p>
         </div>
         <span class="vp-out" data-vp-out>${esc(c.outcome)}</span>

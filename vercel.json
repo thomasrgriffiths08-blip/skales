@@ -71,5 +71,287 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/work/northgate-quote-engine/",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/northgate-quote-engine",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/redgate-job-system/",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/redgate-job-system",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/halcyon-dispatch/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/halcyon-dispatch",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/ledgerline/",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/ledgerline",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mortgage-lab/",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mortgage-lab",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/payslip-lab/",
+      "destination": "/work/hale-and-partners/",
+      "permanent": true
+    },
+    {
+      "source": "/work/payslip-lab",
+      "destination": "/work/hale-and-partners/",
+      "permanent": true
+    },
+    {
+      "source": "/work/kerbside-scorecard/",
+      "destination": "/work/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/work/kerbside-scorecard",
+      "destination": "/work/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/work/stopcock/",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/stopcock",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/turnover/",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/turnover",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/fenwick-booking/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/fenwick-booking",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/jobsheet/",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/jobsheet",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/shiftbook/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/shiftbook",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/ringsback/",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/ringsback",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/starboard/",
+      "destination": "/work/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/work/starboard",
+      "destination": "/work/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/work/slate/",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/slate",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/triage/",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/triage",
+      "destination": "/work/inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/work/doorstep/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/doorstep",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/clockcard/",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/clockcard",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/boiler-book/",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/boiler-book",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mot-minder/",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mot-minder",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/chairside/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/chairside",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/turntable/",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/turntable",
+      "destination": "/work/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/work/roofline/",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/roofline",
+      "destination": "/work/quotes/",
+      "permanent": true
+    },
+    {
+      "source": "/work/roundsheet/",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work/roundsheet",
+      "destination": "/work/reminders/",
+      "permanent": true
+    },
+    {
+      "source": "/work.html",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/systems.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/what-i-do/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/what-i-do",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/work/tools/",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/work/tools",
+      "destination": "/work/system/",
+      "permanent": true
+    },
+    {
+      "source": "/notes/sixteen-builds-all-fictional/",
+      "destination": "/notes/builds-for-businesses-that-dont-exist/",
+      "permanent": true
+    },
+    {
+      "source": "/notes/sixteen-builds-all-fictional",
+      "destination": "/notes/builds-for-businesses-that-dont-exist/",
+      "permanent": true
+    }
   ]
 }

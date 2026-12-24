@@ -25,7 +25,7 @@ module.exports = [
     yours: 'Yours would hold your own pool types, linings and coping, and a guide range worked out from how you price a dig, a shell and a plant room. Running costs, build time and the stages of payment can sit beside it, because those are the next questions people ask.',
     trades: ['hot-tub-servicing', 'landscapers', 'builders'],
     faq: [
-      ['What is a pool visualiser?', 'It is a designer on a pool company’s website. People set the shape, size and finish, see it as water in a garden, and get a guide price before they speak to anyone.'],
+      ['What is a pool visualiser?', 'It is a designer on a pool company’s website, sometimes called a pool configurator. People set the shape, size and finish, see it as water in a garden, and get a guide price before they speak to anyone.'],
       ['Does it connect to a CRM?', 'Yes, and you can see it happen. Send a pool from this example and open the office from the bottom of the page: the design is there as a new enquiry with its size and price.'],
       ['Will it put off people who can’t afford a pool?', 'It should, and that helps you. Someone who has seen a guide range and still sends their design is worth a site visit.'],
       ['Can it handle indoor pools, natural pools or hot tubs?', 'Yes. The shapes, finishes and price rules are set up around what you build, so it only ever shows things you would be happy to quote.']] },

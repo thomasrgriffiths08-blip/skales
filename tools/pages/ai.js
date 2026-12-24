@@ -58,7 +58,7 @@ ${L.header(b, 'ai')}
         <p class="ai-cue">Three recorded calls to made-up businesses. Press play on any of them; each takes a minute or two.</p>
       </div>
     </div>
-    ${V.stage(b)}
+    ${V.stage(b, 'h2')}
   </div>
 </section>
 <section class="hs" aria-labelledby="h-setup">

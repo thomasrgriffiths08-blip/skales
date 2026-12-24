@@ -9,6 +9,9 @@ const { SV, parts: P } = require('./services.js');
 
 const VZ = require('../../data/visualisers.js');
 const APP = Object.fromEntries(require('../../data/apps.js').map(x => [x.slug, x]));
+const { tools } = require('../stage.js');
+/* trades whose own work a visualiser shows: theirs opens the page, in place of the system */
+const LEADS = ['driveway-installers', 'landscapers', 'garden-rooms', 'builders', 'loft-conversions'];
 const vzFor = s => VZ.filter(v => v.trades.includes(s.slug)).sort((a, c) => a.trades.indexOf(s.slug) - c.trades.indexOf(s.slug)).slice(0, 2);
 
 const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
@@ -38,7 +41,7 @@ const segPage = s => ({
     const path = `/for/${s.slug}/`, title = `${s.title} | ${site.name}`;
     const cr = [['Home', ''], ['By trade', 'for/'], [s.label, `for/${s.slug}/`]];
     const tryHref = d => `${b}try/${d}/?kind=${s.kind}`;
-    const t = sysTrade(s), [biz, bizKind] = SYS_BIZ[t], part = sysPart(s), sites = sitesFor(s);
+    const lead = LEADS.includes(s.slug), t = sysTrade(s), [biz, bizKind] = SYS_BIZ[t], part = sysPart(s), sites = sitesFor(s);
     const live = `${b}demos/${part.slug}/?t=${t}#s=1`;
     const howQ = [`How do customers choose ${article(s.word)} ${s.word}?`, s.journey];
     const faq = [howQ, ...s.faq];
@@ -65,16 +68,17 @@ ${L.header(b, 'services')}
       <p class="hx-sub">The website, booking and follow-up ${article(s.word)} ${esc(s.word)} needs, built by one person. The system here is live, so try it.</p>
       <div class="hx-ctas"><a class="btn btn-live btn-lg" href="${b}book/">Book a call</a><a class="btn btn-glass btn-lg" href="${tryHref(s.demos[0])}">Try it as ${article(s.word)} ${esc(s.word)}</a></div>
     </div>
-    <figure class="tp-stage">
+    ${lead ? '' : `    <figure class="tp-stage">
       <div class="tp-lap" data-live="${live}" data-title="${esc(part.name)}, set up for ${esc(biz)}">
         <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>${esc(biz)} · ${esc(part.name)}</span></span>
         <div class="tp-scr"><a class="tp-open" href="${live}" data-view="${part.slug}" data-q="t=${t}" aria-label="Open ${esc(part.name)} full screen, live"><img src="${still(b, part, t, 800)}" srcset="${still(b, part, t, 800)} 800w, ${still(b, part, t)} 1600w" sizes="(max-width: 640px) 204vw, (min-width: 1296px) 1200px, 94vw" width="1600" height="1000" alt="${esc(part.name)} in the Skales system, set up for ${esc(biz)}, a made-up ${esc(bizKind)}: ${esc(part.short)}" fetchpriority="high" decoding="async"></a></div>
       </div>
       <figcaption class="tp-cap"><span class="tp-dot"><i></i>Live</span><span><b>${esc(part.name)}</b>, set up for ${esc(biz)}, a made-up ${esc(bizKind)}.</span><a class="tlink" href="${live}" data-view="${part.slug}" data-q="t=${t}">Full screen <span aria-hidden="true">→</span></a></figcaption>
-    </figure>
+    </figure>`}
   </div>
+  ${lead ? `${tools(b, vzFor(s), { eager: true })}<p class="fr-note">${vzFor(s).length > 1 ? 'Working examples' : 'A working example'} for made-up firms. Your customer designs the job, sees a guide price and sends it to you. <a class="lnk" href="${b}visualisers/${vzFor(s)[0].slug}/">How it works</a></p>` : ''}
 </section>
-${vzFor(s).length ? `<section class="hs tp-vz" id="visualiser" aria-labelledby="h-vz">
+${vzFor(s).length && !lead ? `<section class="hs tp-vz" id="visualiser" aria-labelledby="h-vz">
   <div class="wrap">
     <div class="hs-head">
       <h2 id="h-vz">Let customers see it before they ring.</h2>
@@ -145,7 +149,7 @@ ${vzFor(s).length ? `<section class="hs tp-vz" id="visualiser" aria-labelledby="
 </section>
 </main>
 ${L.footer(b, { mbar: false, dark: true })}`;
-    return L.page(L.head({ b, path, title, description: s.description, og: `for-${s.slug}`, css: ['home.css', 'trade.css'], nodes, palette: L.BRAND, dark: false }), body, L.scripts(b, ['trade.js']));
+    return L.page(L.head({ b, path, title, description: s.description, og: `for-${s.slug}`, css: lead ? ['home.css', 'front.css', 'examples.css', 'trade.css'] : ['home.css', 'trade.css'], nodes, palette: L.BRAND, dark: false }), body, L.scripts(b, lead ? ['front.js', 'trade.js'] : ['trade.js']));
   },
 });
 

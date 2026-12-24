@@ -268,10 +268,11 @@ const tracking = !!(TRACK.pixel || TRACK.ga || TRACK.ads);
    `from` says which page it is on; `trades` lets a draft from the builder ride along. */
 const NEEDS = [['website', 'A new website'], ['redo', 'My website redone'], ['visualiser', 'A visualiser for my website'], ['crm', 'A CRM or booking system'], ['ai', 'My phone answered by AI'], ['admin', 'Quotes and follow-up automated'], ['unsure', 'Not sure yet']];
 function leadForm(b, from, trades){
+  const H = from === 'book' ? 'h2' : 'h3';   // on /book/ the form is the first thing under the headline
   const f = (n, label, attrs, wide) => `<label class="lf-f${wide ? ' is-wide' : ''}"><span>${label}</span><input name="${n}" ${attrs}></label>`;
   return `<div class="lf" id="book-form" data-leadform="${from}"${trades ? ` data-trades="${esc(JSON.stringify(trades))}"` : ''}>
     <form novalidate>
-      <h3>First, who am I speaking to?</h3>
+      <${H}>First, who am I speaking to?</${H}>
       <div class="lf-g">
         ${f('name', 'Your name', 'type="text" autocomplete="name" maxlength="80" required')}
         ${f('biz', 'Business name', 'type="text" autocomplete="organization" maxlength="90" required')}
@@ -286,8 +287,8 @@ function leadForm(b, from, trades){
       <p class="lf-note">This sends your details to me, Tom, so I can message you before the call. There is no mailing list. <a class="lnk" href="${b}privacy/">Privacy</a></p>
     </form>
     <div class="lf-cal" data-cal-box hidden aria-live="polite"><p class="bk-wait">Loading the calendar&hellip;</p></div>
-    <div class="lf-none" data-cal-none hidden><h3>The calendar did not load here.</h3><p>Send me a message and I will come back with times to choose from.</p>${site.whatsapp ? `<a class="btn btn-live" href="${waHref('Hi Tom, I would like to book a call.')}">Message me on WhatsApp</a>` : `<a class="btn btn-live" href="mailto:${esc(site.email)}?subject=Call%20request">Send an email</a>`}</div>
-    <div class="lf-ok" data-booked hidden role="status"><h3>Booked. One tap to confirm.</h3><p>Send me this message so I know it is you and the number works. The Google Meet link is in your email.</p><a class="btn btn-live" data-confirm target="_blank" rel="noopener" href="${waHref('Hi Tom, I have just booked a call.')}">Confirm on WhatsApp</a></div>
+    <div class="lf-none" data-cal-none hidden><${H}>The calendar did not load here.</${H}><p>Send me a message and I will come back with times to choose from.</p>${site.whatsapp ? `<a class="btn btn-live" href="${waHref('Hi Tom, I would like to book a call.')}">Message me on WhatsApp</a>` : `<a class="btn btn-live" href="mailto:${esc(site.email)}?subject=Call%20request">Send an email</a>`}</div>
+    <div class="lf-ok" data-booked hidden role="status"><${H}>Booked. One tap to confirm.</${H}><p>Send me this message so I know it is you and the number works. The Google Meet link is in your email.</p><a class="btn btn-live" data-confirm target="_blank" rel="noopener" href="${waHref('Hi Tom, I have just booked a call.')}">Confirm on WhatsApp</a></div>
   </div>`;
 }
 function scripts(b, extra = []){
