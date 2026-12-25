@@ -243,7 +243,7 @@ const crmBoard = `
   <div class="crm-tb"><span class="crm-tl" aria-hidden="true"><i></i><i></i><i></i></span><span class="crm-tt">Skales · <b data-biz></b></span></div>
   <div class="bd-hd"><b>Leads</b><span>Drag a card, or use its button</span></div>
   <div class="bd" id="board">
-    ${[['e', 'Enquiry', '#3B18E0'], ['q', 'Quoted', '#D98A0B'], ['b', 'Booked', '#2F6FDB'], ['d', 'Done', '#22A06B']].map(([k, nm, c]) => `
+    ${[['e', 'Enquiry', '#6B6B70'], ['q', 'Quoted', '#D98A0B'], ['b', 'Booked', '#2F6FDB'], ['d', 'Done', '#22A06B']].map(([k, nm, c]) => `
     <div class="bd-col" data-col="${k}"><h3><i style="background:${c}"></i>${nm}<span data-count="${k}"></span></h3><div class="bd-cards" id="col-${k}"></div></div>`).join('')}
   </div>
   <div class="crm-feed">

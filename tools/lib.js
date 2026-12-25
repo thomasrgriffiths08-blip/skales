@@ -170,14 +170,13 @@ const jsonld = nodes => `<script type="application/ld+json">${JSON.stringify({ '
 /* ---------- head ----------
    BOOT runs before the first paint, so nobody sees the page change its mind. It sets, on <html>:
    data-os   mac, win, ios, ipad or android: the page wears the look of the machine it is on (assets/glass.css, assets/path.css)
-   data-day  dawn, day, dusk or night, by the visitor's own clock: which wallpaper is up
    data-in   set inside Instagram's, Facebook's or TikTok's own browser
-   Nothing is stored or sent. ?os=win and ?day=dusk show another look for the rest of the visit. */
-const BOOT = `(function(d,n){var u=n.userAgent,p=(n.userAgentData&&n.userAgentData.platform)||n.platform||'',h=new Date().getHours(),q=location.search,o='mac',t=h<5||h>21?'night':h<10?'dawn':h<17?'day':'dusk';
+   Nothing is stored or sent. ?os=win shows another look for the rest of the visit. */
+const BOOT = `(function(d,n){var u=n.userAgent,p=(n.userAgentData&&n.userAgentData.platform)||n.platform||'',q=location.search,o='mac';
 if(/iPhone|iPod/.test(u))o='ios';else if(/iPad/.test(u)||(/Mac/.test(p)&&n.maxTouchPoints>1))o='ipad';else if(/Android/.test(u))o='android';else if(/Win/.test(p))o='win';
 var g=function(k,l,v){var m=q.match(new RegExp('[?&]'+k+'=('+l+')(?![a-z])'));try{if(m)sessionStorage.setItem('sk_'+k,m[1]);return sessionStorage.getItem('sk_'+k)||v}catch(e){return m?m[1]:v}};
-d.className+=' js';d.dataset.real=o==='mac'&&!/Mac/.test(p)?'pc':o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);d.dataset.day=g('day','dawn|day|dusk|night',t);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)`;
-function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#FFFFFF', dark = true }){
+d.className+=' js';d.dataset.real=o==='mac'&&!/Mac/.test(p)?'pc':o;d.dataset.os=g('os','mac|win|ios|ipad|android',o);if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(u))d.dataset.in='1'})(document.documentElement,navigator)`;
+function head({ b, path, title, description, og, type = 'website', css = [], nodes = [], noindex = false, article, palette, preconnect = [], theme = '#FFEEAA', dark = true }){
   const canon = abs(path);
   return `<!doctype html>
 <html lang="${site.locale}" style="${paletteStyle(palette || defaultBuild())}">

@@ -1,4 +1,4 @@
-/* The live CRM on its picture: used on the home page and /crm/. The app itself is sealed (tools/vault.js); this is the
+/* The live CRM, on the yellow wallpaper: used on the home page and /crm/. The app itself is sealed (tools/vault.js); this is the
    window it runs in, the still that shows until it is ready, and the control that takes it to a job to do. */
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const STEPS = [
@@ -12,8 +12,7 @@ const STEPS = [
 const live = (b, { title = 'Emberwell, a live CRM for a made-up heating and plumbing firm', eager = true, full = false } = {}) => {
   const steps = STEPS.filter(s => full || !s.full);
   const p = (k, w) => `${b}assets/apps/emberwell-${k}${w}.webp`;
-  return `<div class="live" data-live="${b}demos/emberwell/?s=1" data-full="${b}live/emberwell/" data-title="${title}">
-  <picture class="live-pic"><source media="(max-width: 640px)" srcset="${b}assets/apps/silk-ph.webp" width="900" height="1408"><img src="${b}assets/apps/silk.webp" srcset="${b}assets/apps/silk-s.webp 1280w, ${b}assets/apps/silk.webp 2400w" sizes="100vw" width="2400" height="1500" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ''}></picture>
+  return `<div class="live is-desk" data-live="${b}demos/emberwell/?s=1" data-full="${b}live/emberwell/" data-title="${title}">
   <div class="live-foot">
     <div class="seg gl" role="tablist" aria-label="Try a job" data-blur="10">${steps.map((s, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-h="${s.h}" data-tip="${s.tip}" data-ph="${p('m-' + s.h, '')}">${s.icon}${s.label}</button>`).join('')}</div>
     <p class="live-tip" aria-live="polite">${STEPS[0].tip}</p>

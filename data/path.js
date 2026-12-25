@@ -28,6 +28,8 @@ const SNAGS = [
   { k: 'all',    h: 'All of that', ask: 'You said it’s all of it. Which one would you fix first?', open: 'Ask which one hurts most this month and start there.' },
 ];
 
+/* where they are when the phone goes; everyone else is on a job */
+const BUSY = { salon: 'You’re with a client.', garage: 'You’re under a car.', roof: 'You’re on a roof.' };
 const KIND = k => TRADES[k].build ? 'big' : TRADES[k].visit ? 'visit' : 'job';
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -57,13 +59,13 @@ function scenes(k, how){
     site: { on: 'It’s {t}. Sarah’s on her sofa.', again: visit || any || k === 'clean' ? ['Sarah’s sister is', 'Beth Cole'] : ['The neighbour’s', 'Priya Shah'], h: big ? 'She designs it on your website.' : visit ? 'She finds you and sees your prices.' : 'She finds you and sees what it costs.',
       p: big ? `She picks the ${thing} she wants, sees a price and sends it to you. You haven’t lifted a finger.` : 'No ringing round, no waiting for a call back. She picks what she needs and sends it to you.',
       note: ['New enquiry', big ? `Sarah Cole wants the {o} ${thing}` : 'Sarah Cole: {o}'] },
-    phone: { on: 'The phone goes. You can’t get to it.', h: 'It gets answered in your name.',
+    phone: { on: 'The phone goes. You can’t get to it.', busy: BUSY[w] || (visit ? 'You’re with a customer.' : ''), h: 'It gets answered in your name.',
       p: 'An AI assistant picks up, says that’s what it is, finds out what she needs and gets her booked. You get the notes.',
       say: [`Hi, you’re through to {n}. I’m the AI assistant. How can I help?`, 'me:' + ASK[w], big ? 'Someone can come and take a look. Is Thursday at 9 any good?' : visit || any ? 'I’ve got Thursday at 9 free. Shall I put you in?' : 'I can get someone to you on Thursday at 9. Any good?', 'me:Thursday’s perfect.'],
-      rows: [['Name', 'Sarah Cole'], ['Needs', NOTED[w]], ['Booked', 'Thursday, 9:00']], note: ['Call answered', 'Sarah Cole is booked for Thursday, 9:00'] },
+      rows: [['Name', 'Sarah Cole'], ['Needs', NOTED[w]], ['Booked', '{day}, {at}']], note: ['Call answered', 'Sarah Cole is booked for {day}, {at}'] },
     book: { on: 'Straight after', h: 'It’s in your diary.',
       p: 'She only saw times you were free. She gets a text now and a reminder the day before, so she’s there when you turn up.'.replace('so she’s there when you turn up', visit ? 'so she turns up' : any ? 'so nobody forgets' : 'so she’s in when you get there'),
-      week: WEEK[kind], add: big ? 'Measure up' : NOTED[w], note: ['Reminder set', 'Sarah will get a text on Wednesday'] },
+      week: WEEK[kind], add: big ? 'Measure up' : NOTED[w], note: ['Reminder set', 'Sarah will get a text on {eve}'] },
     chase: visit
       ? { on: k === 'garage' ? 'Next year' : 'Six weeks later', h: 'It brings her back.', p: 'You never have to remember who’s due. It does, and it asks them for you.',
           card: ['Sarah Cole', k === 'garage' ? 'MOT due on the 14th' : 'Last in six weeks ago', 'Due back'], ok: 'Rebooked',
@@ -71,7 +73,7 @@ function scenes(k, how){
       : { on: 'Three days after the quote', h: 'She goes quiet. It nudges her.', p: big ? 'You didn’t have to remember, or feel awkward asking. She says yes and the deposit is in your bank.' : 'You didn’t have to remember, or feel awkward asking. She says yes, and it’s back in the diary.',
           item: quoted, dep: big ? .2 : 0, ok: 'Accepted',
           say: ['Hi Sarah, any questions on the quote? We could start on the 12th. {n}', 'me:Sorry, manic week. Yes, let’s go ahead'], note: big ? ['Deposit paid', '{dep} from Sarah Cole'] : ['Quote accepted', 'Sarah Cole said yes to {price}'] },
-    review: { on: 'The day you finish', h: 'It asks while she’s still pleased.', p: `That’s how ${visit || any || k === 'clean' ? 'her sister finds you' : 'next door finds you'}, and it starts all over again.`,
+    review: { on: visit ? 'That evening' : 'The day you finish', h: 'It asks while she’s still pleased.', p: `That’s how ${visit || any || k === 'clean' ? 'her sister finds you' : 'next door finds you'}, and it starts all over again.`,
       say: ['Thanks for having us, Sarah. Would you leave {n} a quick review?'.replace('having us', any ? 'choosing us' : visit ? 'coming in' : 'having us'), 'me:Just done it.', visit || any || k === 'clean' ? 'me:I’ve told my sister about you too' : 'me:Next door want one now'],
       quote: big ? `Turned up when they said, and the ${thing} looks brilliant.` : any ? 'Easy to book, quick to answer and a brilliant job.' : visit ? (k === 'garage' ? 'In and out in a morning, and no surprises on the bill.' : 'Best it’s ever looked. I’ve already booked the next one.') : k === 'clean' ? 'The house has never looked like this. Booked again already.' : 'Turned up when they said, sorted it and left it tidy.', note: ['New review', 'From Sarah Cole'] },
   };

@@ -114,9 +114,9 @@
 /* the hero: the copy, and the three things a page becomes (a search result, its schema, an AI answer) */
 .sx-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 .sx-vis{position:relative;display:grid;gap:14px;justify-items:stretch}
-.sx-vis .sx-serp{box-shadow:0 30px 60px -30px rgba(20,30,60,.4)}
-.sx-v2{margin-left:clamp(20px,4vw,56px);font-size:.8125rem;box-shadow:0 30px 60px -30px rgba(20,30,60,.4)}
-.sx-v3{margin-left:clamp(40px,8vw,112px);background:#FFF;box-shadow:0 30px 60px -30px rgba(20,30,60,.4)}
+.sx-vis .sx-serp{box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
+.sx-v2{margin-left:clamp(20px,4vw,56px);font-size:.8125rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
+.sx-v3{margin-left:clamp(40px,8vw,112px);background:#FFF;box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
 .sx-check code{justify-self:start;font:500 .75rem/1 var(--mono);color:var(--c-text);background:rgba(0,136,255,.08);padding:6px 8px;border-radius:5px;margin-bottom:6px}
 @media (max-width:1000px){
   .sx-hero-in{grid-template-columns:minmax(0,1fr)}

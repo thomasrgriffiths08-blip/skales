@@ -63,14 +63,14 @@ img.y-in{animation:y-fade .5s}
 .y-hl{position:absolute;inset:auto 0 0;padding:80px 18px 18px;color:#fff;background:linear-gradient(transparent,rgba(8,14,20,.68));font-weight:660;font-size:1.75rem;letter-spacing:-.036em;line-height:1.08;text-wrap:balance}
 .y-ov{position:absolute;inset:auto 12px 12px}
 .y-tag{position:absolute;z-index:2;top:12px;left:12px;padding:6px 13px 7px;border-radius:16px;background:rgba(255,255,255,.94);font-weight:600;font-size:.9375rem;line-height:1.2;animation:y-pop .3s}
-.y-pr{position:absolute;right:12px;bottom:12px;display:grid;padding:7px 15px 8px;border-radius:18px;background:#fff;box-shadow:0 10px 28px -8px rgba(10,20,40,.5);text-align:right;animation:y-pop .36s}
+.y-pr{position:absolute;right:12px;bottom:12px;display:grid;padding:7px 15px 8px;border-radius:18px;background:#fff;box-shadow:0 10px 28px -8px rgba(0,0,0,.375);text-align:right;animation:y-pop .36s}
 .y-pr small{font-size:.75rem;line-height:1.3;color:var(--tx-2)}
 .y-pr b,.y-big{font-weight:660;font-size:1.5rem;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .y-strip{display:flex;gap:8px;flex:none;padding:10px 12px;background:var(--pg);box-shadow:0 1px 0 var(--line)}
 .y-strip button,.y-sw button{flex:1;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:14px;background:var(--fill);font-weight:570;font-size:.9375rem;letter-spacing:-.012em;color:var(--tx);cursor:pointer;transition:background-color .2s,color .2s}
 .y-strip button[aria-pressed=true],.y-sw button[aria-pressed=true]{background:var(--tx);color:#fff}
 .y-sw{display:flex;gap:8px;margin-top:11px}
-.y-card{padding:13px 15px;border-radius:20px;background:rgba(255,255,255,.95);box-shadow:0 14px 38px -12px rgba(10,20,40,.42);font-size:.9688rem;line-height:1.4;animation:y-pop .36s var(--ease)}
+.y-card{padding:13px 15px;border-radius:20px;background:rgba(255,255,255,.95);box-shadow:0 14px 38px -12px rgba(0,0,0,.315);font-size:.9688rem;line-height:1.4;animation:y-pop .36s var(--ease)}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.y-card{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}}
 .y-card small{display:block;font-size:.8438rem;color:#515158}
 .y-r{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -96,7 +96,7 @@ img.y-in{animation:y-fade .5s}
 .y-in-f::placeholder{color:#75757c}
 .y-in-f:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 4px rgba(0,113,227,.16)}
 .y-in-f[aria-invalid=true]{border-color:#C0271B}
-.y-vis.is-mini{margin:12px 18px 0;border-radius:26px 26px 0 0;box-shadow:0 0 0 1px var(--line),0 -14px 50px -22px rgba(10,20,40,.4)}
+.y-vis.is-mini{margin:12px 18px 0;border-radius:26px 26px 0 0;box-shadow:0 0 0 1px var(--line),0 -14px 50px -22px rgba(0,0,0,.3)}
 /* price */
 .is-price .y-vis{flex:0 0 24cqh}
 @media (max-width:899px){.is-price .y-head{display:none}}
@@ -149,7 +149,7 @@ img.y-in{animation:y-fade .5s}
   .ys-bar{padding:0 20px}
   .ys-stage .y-scr{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:4px 28px 28px clamp(28px,4.4vw,72px);overflow:hidden}
   .ys-stage .y-pan,.yj .y-pan{grid-column:1;grid-row:1;align-self:center;padding:0;background:none}
-  .ys-stage .y-vis,.yj .y-vis,.ys-stage .y-vis.is-mini{grid-column:2;grid-row:1;height:auto;margin:0;border-radius:30px;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(10,20,40,.4)}
+  .ys-stage .y-vis,.yj .y-vis,.ys-stage .y-vis.is-mini{grid-column:2;grid-row:1;height:auto;margin:0;border-radius:30px;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(0,0,0,.3)}
   .y-scr h2,.is-site .y-pan h2,.is-price h2{font-size:clamp(2.2rem,3.4vw,3.2rem)}
   .y-scr form,.y-chips,.y-list{margin-top:26px}
   .is-site .y-chips{flex-wrap:wrap;overflow:visible;margin:24px 0 28px;padding:0}
@@ -170,7 +170,7 @@ img.y-in{animation:y-fade .5s}
   .is-cal [data-cal]{height:100%}
   /* the story: the finish buttons sit on the photo */
   .is-story .y-seg{top:18px;left:20px;right:20px}.is-story .y-tag{top:36px}
-  .is-story .y-strip{grid-column:2;grid-row:1;align-self:end;justify-self:start;margin:0 0 24px 24px;padding:8px;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 14px 38px -12px rgba(10,20,40,.4);z-index:2}
+  .is-story .y-strip{grid-column:2;grid-row:1;align-self:end;justify-self:start;margin:0 0 24px 24px;padding:8px;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 14px 38px -12px rgba(0,0,0,.3);z-index:2}
   .is-story .y-strip button{flex:none;padding:0 20px}
   .is-story .y-pan .y-p{font-size:1.125rem;margin-top:10px}
   .is-story .y-pan{min-height:min(400px,70cqh)}
@@ -182,7 +182,7 @@ img.y-in{animation:y-fade .5s}
 }
 
 /* ---------- the story on the page ---------- */
-.yj{height:min(720px,calc(100svh - 118px));min-height:540px;border-radius:30px;box-shadow:0 0 0 1px var(--line),0 40px 90px -46px rgba(10,20,40,.4)}
+.yj{height:min(720px,calc(100svh - 118px));min-height:540px;border-radius:30px;box-shadow:0 0 0 1px var(--line),0 40px 90px -46px rgba(0,0,0,.3)}
 .yj .y-scr{animation:none}
 .yj ol{margin:0;padding:24px 24px 24px 44px;display:grid;gap:14px;height:100%;overflow:auto}
 @media (min-width:900px){
@@ -254,9 +254,9 @@ img.y-in{animation:y-fade .5s}
 .rm-acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 .rm-acts .btn{height:52px}
 /* phones in a row */
-.rm-phones{position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:22px 26px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;background:linear-gradient(160deg,#bfe0ff,#e9d9ff 60%,#ffd9e4)}
+.rm-phones{position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:22px 26px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;background:#E3E3E6}
 .rm-phones::-webkit-scrollbar{display:none}
-.rm-phones a{flex:none;height:100%;aspect-ratio:585/1206;scroll-snap-align:center;border-radius:clamp(22px,3vw,34px);overflow:hidden;background:#111;box-shadow:0 0 0 6px #0c0c0f,0 26px 50px -18px rgba(20,20,60,.55)}
+.rm-phones a{flex:none;height:100%;aspect-ratio:585/1206;scroll-snap-align:center;border-radius:clamp(22px,3vw,34px);overflow:hidden;background:#111;box-shadow:0 0 0 6px #0c0c0f,0 26px 50px -18px rgba(0,0,0,.413)}
 .rm-phones img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .rm-all{padding-top:clamp(56px,7vw,104px)}
 .rm-all .fr-head{margin-bottom:22px}

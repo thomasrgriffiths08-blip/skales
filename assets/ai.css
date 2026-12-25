@@ -17,7 +17,7 @@
 
 .ai-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 .ai-card{display:grid;gap:12px;align-content:start}
-.ai-card .sys-shot{margin-bottom:10px;box-shadow:0 40px 90px -40px rgba(20,30,50,.22)}
+.ai-card .sys-shot{margin-bottom:10px;box-shadow:0 40px 90px -40px rgba(0,0,0,.165)}
 .ai-card .sys-shot picture{display:block}
 .ai-card .sys-shot img{aspect-ratio:1440/852;object-position:top left}
 .ai-card h3{font-size:1.5rem;letter-spacing:-.03em;line-height:1.15}

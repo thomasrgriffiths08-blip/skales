@@ -29,7 +29,7 @@ const TRADES = {
     st: { want: 'Sarah has guests on Saturday.', pick: 'She sees your price straight away.', end: 'You did the clean.' } },
   garage: { n: 'Garage', eg: 'Kerb & Camber', more: 1, biz: 'garage', href: 'for/garages/', c: '#26262B', h: 'Book your car in without the phone call.', seq: ['garage'], o: [['MOT', 0, 45], ['Service', 0, 165], ['Brakes', 0, 190]], job: 'an MOT', visit: 1,
     st: { want: 'Sarah’s MOT runs out on Friday.', pick: 'She sees your price straight away.', end: 'You fixed the car.' } },
-  salon: { n: 'Hair and beauty', eg: 'Brackwell Hair', more: 1, biz: 'salon', href: 'for/salons/', c: '#4A2A3F', h: 'Your chair is waiting. Pick a time.', seq: ['salon'], o: [['Cut', 0, 42], ['Colour', 0, 95], ['Both', 0, 125]], job: 'a cut and colour', visit: 1,
+  salon: { n: 'Hair and beauty', eg: 'Brackwell Hair', more: 1, biz: 'salon', href: 'for/salons/', c: '#2B2523', h: 'Your chair is waiting. Pick a time.', seq: ['salon'], o: [['Cut', 0, 42], ['Colour', 0, 95], ['Both', 0, 125]], job: 'a cut and colour', visit: 1,
     st: { want: 'Sarah wants her hair done.', pick: 'She picks what she wants.', end: 'You did the hair.' } },
   kitchen: { n: 'Kitchens', eg: 'Brackwell Kitchens', more: 1, biz: 'kitchen fitter', href: 'for/kitchen-and-bathroom-fitters/', c: '#2F3A3F', h: 'Your next kitchen, priced before we visit.', seq: ['kitchen'], o: [['Refresh', 0, 4800], ['New kitchen', 0, 12500], ['Full refit', 0, 19800]], job: 'a new kitchen', build: 1,
     st: { want: 'Sarah wants a new kitchen.', pick: 'She prices it herself, on your website.', what: '', pay: 'The deposit lands before you start.', q: 'Any questions on the kitchen? We could start on the 12th.', end: 'You fitted the kitchen.' } },

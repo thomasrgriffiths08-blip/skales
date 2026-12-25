@@ -6,20 +6,20 @@
 body{width:1200px;height:630px;background:#FFF;color:#0A0A0A;overflow:hidden;position:relative;font-family:"Geist",-apple-system,sans-serif}
 .pad{position:relative;z-index:2;padding:56px 0 56px 64px;height:100%;width:760px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:20px}
-.wm{font-weight:700;font-size:34px;letter-spacing:-.045em}.wm i{font-style:normal;color:#0088FF}
+.wm{font-weight:700;font-size:34px;letter-spacing:-.045em}.wm i{font-style:normal;color:#0071E3}
 .kick{font-size:19px;font-weight:500;color:#63636A;letter-spacing:-.012em}
 h1{font-weight:650;font-size:84px;line-height:.98;letter-spacing:-.052em;overflow-wrap:anywhere;text-wrap:balance}
 .sub{color:#5B5B62;font-size:25px;max-width:26em;line-height:1.36;font-weight:450;letter-spacing:-.014em}
-.wall{position:absolute;right:24px;top:24px;bottom:24px;width:328px;border-radius:44px;background:#6E8CFF url(/assets/wall/day.webp) 70% 50%/auto 100%;overflow:hidden}
-/* a phone standing on the wallpaper */
-.phone{position:absolute;left:34px;top:64px;width:260px;height:562px;padding:7px;background:#0B0B0D;border-radius:46px;box-shadow:0 40px 80px -24px rgba(3,24,74,.7)}
+.wall{position:absolute;right:24px;top:24px;bottom:24px;width:328px;border-radius:44px;background:#FFEEAA url(/assets/wall/wall.webp) 50% 50%/cover;overflow:hidden}
+/* a photo, or a phone standing on the wallpaper */
+.phone{position:absolute;left:34px;top:64px;width:260px;height:562px;padding:7px;background:#0B0B0D;border-radius:46px;box-shadow:0 40px 80px -24px rgba(0,0,0,.45)}
 .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:39px;background:#fff}
 /* or a laptop window under the words */
 body.has-win .pad{width:100%;padding-right:64px;justify-content:flex-start;gap:26px}
 body.has-win .sub{display:none}
 body.has-win h1{font-size:72px;max-width:15em}
-body.has-win .wall{left:24px;right:24px;width:auto;top:290px;background-size:cover;background-position:50% 30%}
-.win{position:absolute;left:70px;right:70px;top:44px;height:680px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px -24px rgba(3,24,74,.7)}
+body.has-win .wall{left:24px;right:24px;width:auto;top:290px;}
+.win{position:absolute;left:70px;right:70px;top:44px;height:680px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 40px 80px -24px rgba(0,0,0,.45)}
 .win img{display:block;width:100%}
 </style></head><body>
 <div class="pad">
@@ -35,5 +35,5 @@ $('kick').textContent=(q.get('k')||'').replace(/\s*·\s*/g,' · ');
 var t=q.get('t')||''; $('t').textContent=t; $('s').textContent=q.get('s')||'';
 var p=q.get('p'), i=q.get('i');
 if(i){document.body.classList.add('has-win');$('w').innerHTML='<div class="win"><img src="/'+i+'" alt=""></div>'}
-else{ if(p)$('w').innerHTML='<div class="phone"><img src="/'+p+'" alt=""></div>'; $('t').style.fontSize=t.length>70?'52px':t.length>44?'62px':t.length>26?'74px':'84px'; }
+else{ if(q.get('b'))$('w').style.backgroundImage='url(/'+q.get('b')+')'; if(p)$('w').innerHTML='<div class="phone"><img src="/'+p+'" alt=""></div>'; $('t').style.fontSize=t.length>70?'52px':t.length>44?'62px':t.length>26?'74px':'84px'; }
 </script></body></html>

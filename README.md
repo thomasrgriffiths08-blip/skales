@@ -15,14 +15,14 @@ Static, hand-built, no dependencies. Every page is generated from a few data fil
 | Change who reaches the calendar | `CALL_RULES` at the top of `tools/pages/start.js`: which start dates and budgets are asked for a message first. Empty both lists and every owner gets the calendar | `node tools/build.js` |
 | Change the guided path on the front page and `/ig/`: the questions, the five parts, what each scene says, the first line by where someone came from, and how to open the call | `data/path.js` | `node tools/build.js` |
 | Change a trade's photos, choices or sample prices in the path | `data/yours.js`, photos in `assets/yours/` | `node tools/build.js` |
-| Change how the path looks or moves, or the Mac, Windows, iPhone and Android looks | `assets/path.css` and `assets/path.js`; the wallpaper is `assets/wall.js` with stills in `assets/wall/` | `node tools/build.js` |
+| Change how the path looks or moves, or the Mac, Windows, iPhone and Android looks | `assets/path.css` and `assets/path.js` | `node tools/build.js` |
 | Send one business a link that opens as theirs | `https://skales.studio/?t=drive&n=Smith Drives&w=phone` (`t` is a trade in `data/yours.js`, `n` their name, `w` the part to start on: site, phone, book, chase or review) | nothing to build |
 | See another machine's look or time of day | add `?os=win`, `mac`, `ios`, `ipad` or `android`, and `?day=dawn`, `day`, `dusk` or `night` | nothing to build |
 | Change the showroom on `/work/` | `ROOM` and `PHONES` in `data/yours.js` | `node tools/build.js` |
 | Change what a lead email says, or which phone numbers and emails are refused | `assets/lead.js` (used by the path, `/book/`, `/start/` and `/enquire/`). The background brief under each lead is `L.brief` in the same file | `node tools/build.js` |
 | Change the page behind the Instagram link | `tools/pages/ig.js` (`/ig/`) | `node tools/build.js` |
 | Change page copy or layout | `tools/pages/*.js` | `node tools/build.js` |
-| Change the look | Colours and sizes are the tokens at the top of `assets/site.css`; the glass, menu bar, wallpaper and buttons are `assets/glass.css` (loaded last on every page) | `node tools/build.js` (it stamps the file versions) |
+| Change the look | Colours and sizes are the tokens at the top of `assets/site.css`; the grey desk behind every page, the menu bar and the buttons are `assets/glass.css` (loaded last on every page). The rule: photos are the only colour, plus one blue for the thing to press. No purple | `node tools/build.js` (it stamps the file versions) |
 | Change the glass switches and pickers | `tools/controls/controls.jsx`, then rebuild `assets/controls.js` with the command at the top of that file. Built on Glisse (MIT); keep `assets/controls-licence.txt` beside it | `node tools/build.js` |
 
 Then `git add -A && git commit -m "…" && git push`. Vercel deploys skales.studio from the `claude/see-it-work` branch.

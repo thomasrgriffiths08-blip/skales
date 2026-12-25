@@ -244,7 +244,7 @@ body.tm-on .mbar{display:none!important}
 .crm-feed li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F2F2F2;font-size:12.5px;line-height:1.4;color:#3D3D3D;animation:tg-in .3s var(--ease) both}
 .crm-feed li:last-child{border:0}
 .crm-feed li.is-re{animation:fi-re 1.4s var(--ease) both}
-@keyframes fi-re{0%{background:#F4F1FF}100%{background:transparent}}
+@keyframes fi-re{0%{background:#EEF4FE}100%{background:transparent}}
 @media (max-width:999px){.crm-tl{display:none}.crm-tt{left:14px;right:14px;text-align:left}}
 .crm-feed li .fi-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
 .crm-feed li .fi-i .ic{width:13px;height:13px}

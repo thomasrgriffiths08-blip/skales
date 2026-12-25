@@ -8,6 +8,8 @@
    (sessionStorage) until they press the button that sends it.
    Links in: ?t=drive starts at the name; ?t=other&k=Dog grooming fills in the trade; ?w=phone says which part they came for;
    ?n=Smith Drives puts the name on, so a link can be sent to one business and open as theirs.
+   In the tour every part waits for a press the visitor makes as their own customer: pick a finish, answer the phone's question,
+   drag the booking, accept the quote, tap the stars. What they pick follows them (S.slot). Leave it alone and it plays itself.
    Someone from Instagram, Facebook or TikTok gets their own first line and one more question: is it your business?
    The dock works too: on the first screens an icon says which part they came for, in the tour it jumps to that part.
    On a Mac, an iPhone or an iPad the switches and the picker are real Glisse controls (assets/controls.js, made from tools/controls/).
@@ -27,7 +29,7 @@
   const load = l => l.filter(Boolean).forEach(n => { new Image().src = im(n); });
 
   /* ---------- what they have told it ---------- */
-  const S = { trade: '', kind: '', name: '', snag: '', opt: 0, off: [], how: '', at: 0, me: '', tel: '', site: '', when: '', role: '', seen: 0 };
+  const S = { trade: '', kind: '', name: '', snag: '', opt: 0, off: [], how: '', at: 0, me: '', tel: '', site: '', when: '', role: '', seen: 0, slot: null, later: 0 };
   try { Object.assign(S, JSON.parse(sessionStorage.getItem('sk_path')) || {}); } catch (e){}
   const keep = () => { try { sessionStorage.setItem('sk_path', JSON.stringify(S)); let m = {}; try { m = JSON.parse(sessionStorage.getItem('sk_me')) || {}; } catch (e){} sessionStorage.setItem('sk_me', JSON.stringify(Object.assign(m, S.name && { biz: S.name }, S.me && { name: S.me }, S.tel && { tel: S.tel }, S.site && { site: S.site }))); } catch (e){} };
   /* something else: does it take bookings, or quote for the job? Guessed from what they type, and theirs to change */
@@ -43,7 +45,13 @@
   if (Lead) Lead.source('sk_utm'); /* keeps ?utm_, ?want= and ?from= for the lead before the address is tidied */
   let came = ''; try { came = (sessionStorage.getItem('sk_src') || '') + ' ' + (sessionStorage.getItem('sk_utm') || ''); } catch (e){}
   const social = !!root.dataset.in || /insta|facebook|tiktok|meta|fb\b/i.test(came);
-  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{o}', choice()[0].replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()));
+  const say = s => s.replace(/\{n\}/g, biz()).replace('{t}', now()).replace('{day}', DAY[slot()[0]]).replace('{at}', slot()[1] + ':00').replace('{eve}', slot()[0] ? DAY[slot()[0] - 1] : 'Sunday').replace('{o}', choice()[0].replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()));
+
+  /* where Sarah is in the diary: Thursday at nine until the visitor moves her. Two hours, and never on top of another job */
+  const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], slot = () => S.slot || [3, 9];
+  const free = (c, h) => c >= 0 && c < 5 && h >= 8 && h <= 15 && !t().sc.book.week.some(([a, b, l]) => a === c && h < b + l && b < h + 2);
+  const near = (c, h) => { let best = slot(), far = 99; for (let i = 0; i < 5; i++) for (let j = 8; j <= 15; j++) if (free(i, j)){ const k = Math.abs(i - c) * 3 + Math.abs(j - h); if (k < far){ far = k; best = [i, j]; } } return best; };
+  const other = () => { for (const c of [4, 2, 1, 0]) for (const h of [9, 10, 11, 14, 15, 13, 8]) if (free(c, h)) return [c, h]; return [3, 14]; };
 
   /* the real glass controls, for Apple machines */
   let redraw = null, ctl = null; const controls = () => { if (ctl || !D.CTL || !/^(mac|ios|ipad)$/.test(look)) return; ctl = d.createElement('script'); ctl.src = base + 'assets/' + D.CTL; ctl.onload = () => redraw && redraw(); d.body.append(ctl); };
@@ -54,13 +62,13 @@
   /* timers belong to a scene: leaving it stops them all */
   let timers = [], voice = null; const at = (f, ms) => timers.push(setTimeout(f, still ? Math.min(ms, 60) : ms)), stop = () => { timers.forEach(clearTimeout); timers = []; if (voice){ voice.pause(); voice = null; } };
 
-  /* ---------- wallpaper, clock, notifications ---------- */
-  let wall = null; const cv = $('.os-wall canvas'), day = root.dataset.day;
-  $('.os-wall').style.backgroundImage = `url(${base}assets/wall/${day}${wide.matches ? '' : '-p'}.webp)`;
-  const weak = still || (navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
-  const wake = () => { if (!weak && !wall && window.Wall){ try { wall = Wall(cv, day, { scale: wide.matches ? .8 : 1 }); } catch (e){} if (!wall) cv.remove(); } };
-  if (weak) cv.remove(); else if (window.requestIdleCallback) requestIdleCallback(() => { wake(); if (wall) wall.flow(.5); }, { timeout: 1200 }); else setTimeout(() => { wake(); if (wall) wall.flow(.5); }, 500);
+  /* ---------- wallpaper: still until a step changes, then it turns once and settles ---------- */
+  let wall = null; const cv = $('.os-wall canvas'), weak = still || (navigator.deviceMemory || 8) < 3 || (navigator.connection || {}).saveData;
+  const wake = () => { if (!weak && !wall && window.Wall){ try { wall = Wall(cv, { scale: wide.matches ? .8 : 1 }); } catch (e){} if (!wall) cv.remove(); } };
+  if (weak) cv.remove(); else (window.requestIdleCallback || (f => setTimeout(f, 700)))(() => wake(), { timeout: 1200 });
   const flow = s => { wake(); if (wall) wall.flow(s); };
+
+  /* ---------- notifications ---------- */
   const toast = (k, a, b) => { const box = $('[data-toasts]'), el = d.createElement('div'); [...box.children].forEach(x => x.remove()); el.className = 'toast'; el.innerHTML = `${appIcon(k)}<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`; box.append(el); at(() => { el.classList.add('is-gone'); at(() => el.remove(), 320); }, wide.matches ? 5200 : 3400); };
 
   /* ---------- the two sides ---------- */
@@ -94,7 +102,17 @@
 
   /* ---------- the apps ---------- */
   const swap = (ph, n) => { const old = $$(':scope > img', ph), i = new Image(); i.alt = ''; i.className = 'y-new'; i.src = im(n); const id = ph.dataset.s = String(Math.random()); i.decode().catch(() => {}).then(() => { if (ph.dataset.s !== id) return; old.length ? old[old.length - 1].after(i) : ph.prepend(i); setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 820); }); };
-  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); const m = el.parentNode, cs = getComputedStyle(m), room = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), tall = () => [...m.children].reduce((n, x) => n + (x.matches('.tape') ? 0 : x.offsetHeight), 0); while (el.children.length > 1 && tall() > room + 1) el.firstElementChild.remove(); if (each) each(i); }, start + i * gap));
+  const fit = el => { const m = el.parentNode, cs = getComputedStyle(m), room = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), tall = () => [...m.children].reduce((n, x) => n + (x.matches('.tape') ? 0 : x.offsetHeight), 0); while (el.children.length > 1 && tall() > room + 1) el.firstElementChild.remove(); };
+  const chat = (el, lines, start, gap, each) => lines.forEach((s, i) => at(() => { el.insertAdjacentHTML('beforeend', `<p class="bb${s.startsWith('me:') ? ' is-me' : ''}">${esc(say(s.replace(/^me:/, '')))}</p>`); fit(el); if (each) each(i); }, start + i * gap));
+  /* their turn. A press is theirs and stops the clock; no press, and the first answer is given for them */
+  const turn = (el, cue, opts, go) => {
+    el.innerHTML = `<p class="cue">${cue}</p>` + opts.map((o, i) => `<button type="button" data-a="${i}">${esc(o)}</button>`).join(''); const tk = $('[data-tk]'); if (tk) fit(tk);
+    const end = (i, mine) => { el.innerHTML = ''; go(i, mine); };
+    $$('[data-a]', el).forEach((b, i) => b.onclick = () => { hold(); stop(); track('path_played', { part: S.trade }); end(i, 1); });
+    at(() => { if (held) return; const b = $('[data-a]', el); b.classList.add('is-tap'); at(() => end(0), 380); }, 2900);
+  };
+  /* they have done this part: the way on lifts once */
+  const nudge = () => { const b = $('[data-next]', tom); if (b && held){ b.classList.remove('is-nudge'); void b.offsetWidth; b.classList.add('is-nudge'); } };
   const head = () => `<div class="ap-h" style="--yc:${t().c}"><i data-i>${esc(first())}</i><b data-nm>${esc(biz())}</b><u>${t().kind === 'big' || t().alt && how() === 'quote' ? 'Get a price' : 'Book'}</u></div>`;
   const siteUI = (img, line = true) => `<div class="ap-site">${head()}<div class="ap-ph" data-ph><img src="${im(img)}" alt="">${line ? `<p class="ap-hl">${esc(say(t().h))}</p>` : ''}</div></div>`;
   const wave = `<span class="wv" aria-hidden="true">${[7, 4, 9, 5, 8, 3, 6, 9, 4, 7].map(n => `<i style="animation-delay:-${n / 9}s"></i>`).join('')}</span>`;
@@ -115,42 +133,84 @@
       return n + 7400;
     },
     phone(sc){
-      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>${S.trade === 'garage' ? 'Hear a garage’s call' : t().kind === 'visit' ? 'Hear a clinic’s call' : S.trade === 'heat' ? 'Hear a heating call' : 'Hear a heating firm’s call'}</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
-      at(() => { $('[data-ring]').textContent = 'Answered by AI'; }, 600);
-      const rows = $$('.rw p'); chat($('[data-tk]'), sc.say, 650, 1300, i => { if (i === 1) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (i === 3) rows[2].classList.add('is-in'); });
-      at(() => { $('.wv').classList.add('is-off'); $('[data-ring]').textContent = 'Call finished'; toast('phone', ...sc.note); }, 6000);
+      show('Phone', `<div class="ap-two ap-phone"><div class="ap-side"><img src="${im(t().seq[0])}" alt=""><div class="gc"><span><small data-ring>Incoming call</small><b data-who>Sarah Cole</b></span>${wave}<button type="button" class="hear" data-hear>${PLAY}<span>${S.trade === 'garage' ? 'Hear a garage’s call' : t().kind === 'visit' ? 'Hear a clinic’s call' : S.trade === 'heat' ? 'Hear a heating call' : 'Hear a heating firm’s call'}</span></button></div></div><div class="ap-main"><div class="tk" data-tk></div><div class="qr" data-qr></div><div class="rw">${sc.rows.map(r => `<p><span>${r[0]}</span><b>${esc(say(r[1]))}</b></p>`).join('')}</div></div></div>`);
+      const tk = $('[data-tk]'), qr = $('[data-qr]'), rows = $$('.rw p'), alt = other(), ring = s => { $('[data-ring]').textContent = s; }; let seen = 0, told = false;
+      at(() => ring('Answered by AI'), 600);
+      const reply = (i, mine) => { told = true; S.slot = i ? alt : null; keep(); chat(tk, i ? [`me:Have you got ${DAY[alt[0]]}?`, `${DAY[alt[0]]} at ${alt[1] > 12 ? alt[1] - 12 : alt[1]} is free. You’re booked in.`] : [sc.say[3]], 40, 1100);
+        at(() => { $('b', rows[2]).textContent = say(sc.rows[2][1]); rows[2].classList.add('is-in'); $('.wv').classList.add('is-off'); ring('Call finished'); toast('phone', ...sc.note.map(say)); nudge(); }, i ? 1900 : 900); };
+      const offer = () => turn(qr, 'Your turn. Answer as Sarah.', [sc.say[3].replace('me:', ''), `Have you got ${DAY[alt[0]]}?`], reply);
+      const run = n => chat(tk, sc.say.slice(n, 3), n ? 200 : 650, 1300, () => { seen++; if (seen === 2) [rows[0], rows[1]].forEach(r => r.classList.add('is-in')); if (seen === 3) at(offer, 650); });
+      run(0);
       /* a recording of the assistant on a call to a made-up firm (assets/voice, the same ones as on /ai/). It says whose call it is, and theirs steps aside while it plays */
       const [clip, firm, sort] = S.trade === 'garage' ? ['garage', 'Kerb & Camber', 'a garage'] : t().kind === 'visit' ? ['physio', 'Fern Physio', 'a clinic'] : ['boiler', 'Larchfield Heating', 'a heating firm'], b = $('[data-hear]'), wv = $('.wv'), main = $('.ap-main');
-      const over = () => { voice = null; if (!b.isConnected) return; b.innerHTML = PLAY + '<span>Hear it again</span>'; wv.classList.add('is-off'); main.classList.remove('is-tape'); $('[data-ring]').textContent = 'Answered by AI'; $('[data-who]').textContent = 'Sarah Cole'; };
+      const over = () => { voice = null; if (!b.isConnected) return; if (!told && !qr.children.length) seen < 3 ? run(seen) : offer(); b.innerHTML = PLAY + '<span>Hear it again</span>'; wv.classList.add('is-off'); main.classList.remove('is-tape'); ring(told ? 'Call finished' : 'Answered by AI'); $('[data-who]').textContent = 'Sarah Cole'; };
       b.onclick = () => {
         hold(); const was = voice; stop(); if (was) return over();
         voice = new Audio(`${base}assets/voice/${clip}/call.mp3`); wv.classList.remove('is-off'); b.innerHTML = PAUSE + '<span>Stop</span>'; $('[data-ring]').textContent = 'A recorded call'; $('[data-who]').textContent = firm;
         if (!$('.tape', main)) main.insertAdjacentHTML('beforeend', `<p class="tape"><b>This one is ${sort}.</b>${esc(firm)} is made up. Yours answers as ${esc(biz())} and knows your prices.</p>`); main.classList.add('is-tape');
         voice.onended = voice.onerror = over; voice.play().catch(over); track('path_heard', { clip });
       };
-      return 9600;
+      return 11200;
     },
     book(sc){
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
       show('Diary', `<div class="ap-cal"><span></span>${days.map(x => `<span class="d">${x}</span>`).join('')}${[8, 9, 10, 11, 12, 13, 14, 15, 16].map((h, i) => `<span class="h" style="grid-area:${i + 2}/1">${h}:00</span><span class="l" style="grid-row:${i + 2}"></span>`).join('')}${sc.week.map(([c, s, l, w]) => `<span class="ev" style="grid-area:${s - 6}/${c + 2}/span ${l}">${esc(w)}</span>`).join('')}</div>`);
-      at(() => $('.ap-cal').insertAdjacentHTML('beforeend', `<span class="ev is-new" style="grid-area:3/5/span 2">Sarah Cole<small>${esc(say(sc.add))}, 9:00</small></span>`), 900);
-      at(() => toast('book', ...sc.note), 2600);
-      return 7200;
+      /* Sarah can be moved: drag her, press a gap, or use the arrow keys. She snaps to the nearest time that is free, and gets a text */
+      const cal = $('.ap-cal'), cols = $$('.d', cal), line = $$('.l', cal); let el, [c, h] = slot(), pull = null;
+      const area = (i, j) => `${j - 6}/${i + 2}/span 2`, cell = e => { const y = line[0].getBoundingClientRect(), one = line[1].getBoundingClientRect().top - y.top, i = cols.findIndex(x => e.clientX < x.getBoundingClientRect().right); return [i < 0 ? 4 : i, 8 + (e.clientY - y.top) / one - 1]; };
+      const put = ([i, j], from) => {
+        const was = from || el.getBoundingClientRect(), same = i === c && j === h; [c, h] = [i, j]; el.style.gridArea = area(c, h); $('small', el).textContent = `${say(sc.add)}, ${h}:00`; el.setAttribute('aria-label', `Sarah Cole, ${DAY[c]} at ${h}:00. Arrow keys move her.`);
+        const b = el.getBoundingClientRect(); if (!still) el.animate([{ transform: `translate(${was.left - b.left}px,${was.top - b.top}px)` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,1.2,.3,1)' });
+        if (same) return; S.slot = [c, h]; keep(); const q = $('.cue', pane); if (q) q.remove(); toast('book', `Moved to ${DAY[c]}, ${h}:00`, 'Sarah’s had a text with the new time'); track('path_moved', { trade: S.trade }); nudge();
+      };
+      at(() => {
+        cal.insertAdjacentHTML('beforeend', `<button type="button" class="ev is-new" style="grid-area:${area(c, h)}" aria-label="Sarah Cole, ${DAY[c]} at ${h}:00. Arrow keys move her.">Sarah Cole<small>${esc(say(sc.add))}, ${h}:00</small></button>`); el = $('.ev.is-new', cal);
+        const mine = () => { hold(); stop(); };
+        el.onpointerdown = e => { if (e.button) return; el.getAnimations().forEach(a => a.finish()); el.style.animation = 'none'; pull = { x: e.clientX, y: e.clientY, on: 0 }; el.setPointerCapture(e.pointerId); };
+        el.onpointermove = e => { if (!pull) return; const x = e.clientX - pull.x, y = e.clientY - pull.y; if (!pull.on){ if (Math.hypot(x, y) < 5) return; mine(); pull.on = 1; el.classList.add('is-up'); cal.insertAdjacentHTML('beforeend', '<span class="gh"></span>'); } el.style.transform = `translate(${x}px,${y}px) scale(1.04)`; $('.gh', cal).style.gridArea = area(...near(...cell(e))); };
+        el.onpointerup = e => { const g = pull; pull = null; if (!g || !g.on) return; const r = el.getBoundingClientRect(); el.classList.remove('is-up'); el.style.transform = ''; $('.gh', cal).remove(); put(near(...cell(e)), r); };
+        el.onpointercancel = () => { pull = null; el.classList.remove('is-up'); el.style.transform = ''; const g = $('.gh', cal); if (g) g.remove(); };
+        cal.onclick = e => { if (e.target.closest('.ev')) return; const [i, j] = cell(e), to = near(i, j); if (to[0] !== i) return; mine(); el.style.animation = 'none'; put(to); };
+        el.onkeydown = e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); let i = c, j = h; for (let n = 0; n < 8; n++){ i += k[0]; j += k[1]; const to = k[0] ? (i >= 0 && i < 5 ? near(i, h) : null) : free(i, j) ? [i, j] : null; if (to && (k[1] || to[0] === i)){ mine(); el.style.animation = 'none'; return put(to); } } };
+      }, 900);
+      at(() => toast('book', ...sc.note.map(say)), 2600);
+      at(() => { if (!$('.cue', pane)) pane.insertAdjacentHTML('beforeend', '<p class="cue is-over">Drag Sarah to another time</p>'); }, 1900);
+      return 8800;
     },
     chase(sc){
       const it = sc.item || choice(), price = gbp(it[2]), dep = gbp(it[2] * (sc.dep || 0)), fill = s => s.replace('{dep}', dep).replace('{price}', price);
       const card = sc.card ? `<div class="pp" style="--yc:${t().c}"><header><i>${esc(first())}</i>${esc(biz())}</header><p class="is-t"><span>${sc.card[0]}</span></p><p><span>${sc.card[1]}</span></p><span class="st" data-st>${sc.card[2]}</span></div>`
         : `<div class="pp" style="--yc:${t().c}"><img class="pp-i" src="${im(done())}" alt=""><header><i>${esc(first())}</i>${esc(biz())}</header><p class="is-x"><span>Quote for</span><b>Sarah Cole</b></p><p class="is-t"><span>${esc(it[0])}</span><span>${price}</span></p>${sc.dep ? `<p class="is-x"><span>Deposit to start</span><span>${dep}</span></p>` : ''}<span class="st" data-st>Sent, no reply yet</span></div>`;
-      show(sc.card ? 'Customers' : 'Quotes', `<div class="ap-two"><div class="ap-side ap-q">${card}</div><div class="ap-main"><div class="tk" data-tk></div></div></div>`);
-      chat($('[data-tk]'), sc.say, 700, 1900); const end = 700 + (sc.say.length - 1) * 1900 + 700;
-      at(() => { const s = $('[data-st]'); s.classList.add('is-ok'); s.innerHTML = TICK + (sc.dep ? 'Accepted, deposit paid' : sc.ok); toast('chase', sc.note[0], fill(sc.note[1])); }, end);
-      return end + 4400;
+      show(sc.card ? 'Customers' : 'Quotes', `<div class="ap-two"><div class="ap-side ap-q">${card}</div><div class="ap-main"><div class="tk" data-tk></div><div class="qr" data-qr></div></div></div>`);
+      const tk = $('[data-tk]'), qr = $('[data-qr]'), st = $('[data-st]'); chat(tk, sc.say.slice(0, 1), 700, 0);
+      const ok = (a, b) => { st.outerHTML = `<span class="st is-ok" data-st>${TICK}${a}</span>`; toast('chase', ...b); nudge(); };
+      if (sc.card) at(() => turn(qr, 'Your turn. Answer as Sarah.', [sc.say[1].replace('me:', ''), 'Not just yet'], i => {
+        S.later = i; keep(); chat(tk, i ? ['me:Not just yet', 'No problem. I’ll ask you again next week.'] : sc.say.slice(1), 40, 1200);
+        at(() => ok(i ? 'Asking again next week' : sc.ok, i ? ['Still on the list', 'Sarah gets asked again next week'] : sc.note), 1900);
+      }), 1700);
+      else at(() => {
+        const cue = 'Your turn. Accept it as Sarah.'; st.outerHTML = '<button type="button" class="st is-go" data-yes><span class="is-l">Accept the quote</span><span class="is-s">Accept</span></button>'; qr.innerHTML = `<p class="cue">${cue}</p>`; const b = $('[data-yes]');
+        const yes = () => { b.disabled = true; qr.innerHTML = ''; chat(tk, sc.say.slice(1), 40, 0); at(() => { b.outerHTML = `<span class="st is-ok" data-st>${TICK}${sc.dep ? 'Accepted, deposit paid' : sc.ok}</span>`; toast('chase', sc.note[0], fill(sc.note[1])); nudge(); }, 650); };
+        b.onclick = () => { hold(); stop(); track('path_played', { part: S.trade }); yes(); };
+        at(() => { if (held) return; b.classList.add('is-tap'); at(yes, 380); }, 3000);
+      }, 1700);
+      return 10200;
     },
     review(sc){
       show('Reviews', `<div class="ap-two"><div class="ap-side"><img src="${im(dusk())}" alt=""></div><div class="ap-main"><div class="tk" data-tk></div></div></div>`);
-      chat($('[data-tk]'), sc.say, 450, 1600);
-      at(() => { $('.ap-side').insertAdjacentHTML('beforeend', `<div class="gc"><span><b class="rv">${esc(sc.quote)}</b><small>Sarah Cole, sample review</small></span></div>`); toast('review', ...sc.note); }, 2700);
-      return 8200;
+      const tk = $('[data-tk]'), side = $('.ap-side'), star = '<path d="m12 3.6 2.500 5.300 5.800.800-4.200 4 1 5.700-5.100-2.800-5.100 2.800 1-5.700-4.200-4 5.800-.800z"/>'; chat(tk, sc.say.slice(0, 1), 450, 0);
+      at(() => {
+        side.insertAdjacentHTML('beforeend', `<div class="gc is-rate"><p class="cue">Your turn. Tap the stars.</p><div class="strs">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">${ic(star)}</button>`).join('')}</div></div>`);
+        const box = $('.gc', side), all = $$('[data-n]', box), fillTo = n => all.forEach((b, i) => b.classList.toggle('is-lit', i < n));
+        const rate = n => {
+          fillTo(n); all.forEach(b => b.disabled = true); const good = n > 3, say2 = `${n} star${n > 1 ? 's' : ''} from Sarah Cole`;
+          at(() => { $('.cue', box).remove(); box.classList.remove('is-rate'); box.insertAdjacentHTML('beforeend', `<span><b class="rv">${good ? esc(sc.quote) : 'It goes up as she left it.'}</b><small>${good ? 'Sarah Cole, sample review' : 'You’re told straight away, so you can ring her.'}</small></span>`); toast('review', good ? sc.note[0] : say2, good ? sc.note[1] : 'You’re told straight away'); nudge(); }, 620);
+          chat(tk, good ? sc.say.slice(1) : ['me:Just done it.'], 900, 1200);
+        };
+        all.forEach((b, i) => { b.onmouseenter = () => { if (!b.disabled) fillTo(i + 1); }; b.onclick = () => { hold(); stop(); track('path_played', { part: S.trade }); rate(i + 1); }; }); $('.strs', box).onmouseleave = () => { if (!all[0].disabled) fillTo(0); };
+        at(() => { if (held) return; [1, 2, 3, 4, 5].forEach(n => at(() => fillTo(n), n * 90)); at(() => rate(5), 620); }, 3000);
+      }, 1500);
+      return 10400;
     },
   };
 
@@ -201,12 +261,12 @@
     tour(o = {}){
       const L = order(), i = Math.min(S.at, L.length - 1), a = L[i], last = i === L.length - 1, next1 = a.k === 'site' && i > 0; let sc = t().sc[a.k];
       if (next1) sc = Object.assign({}, sc, { on: 'It’s {t}. ' + sc.again[0] + ' on her sofa.', note: sc.note.map(x => x.replace('Sarah Cole', sc.again[1])) }); held = still || !!o.held;
-      let on = sc.on; if (a.k === 'site' && hour > 7 && hour < 17) on = on.replace('on her sofa', 'on her break'); if (a.k === 'phone') on = hour > 7 && hour < 17 ? 'The phone goes. You’re on a job.' : 'The phone goes. You’ve just sat down.';
+      let on = sc.on; if (a.k === 'site' && hour > 7 && hour < 17) on = on.replace('on her sofa', 'on her break'); if (a.k === 'phone') on = hour > 7 && hour < 17 ? 'The phone goes. ' + (sc.busy || 'You’re on a job.') : 'The phone goes. You’ve just sat down.';
       talk(`<div class="sg" aria-hidden="true">${L.map((_, n) => `<i class="${n < i ? 'is-done' : n === i ? 'is-now' : ''}"></i>`).join('')}</div><p class="tom-on">${esc(say(on))}</p><h2 tabindex="-1">${esc(sc.h)}</h2><p class="tom-p">${esc(sc.p)}</p>
         <div class="act">${backBtn}<button class="b-r" type="button" data-hold aria-label="${held ? 'Play' : 'Pause'}">${held ? PLAY : PAUSE}</button>${`<button class="b-go" type="button" data-next>${last ? 'See the whole setup' : 'Next: ' + label(L[i + 1]).toLowerCase()}</button>`}</div>`);
       tom.classList.toggle('is-held', held); dock(a.k, L.slice(0, i + 1).map(x => x.k));
       const ms = APP[a.k](sc); openFrom(a.k); $('.sg').style.setProperty('--d', ms + 'ms');
-      const next = () => { stop(); if (last){ S.seen = 1; keep(); track('path_toured', { trade: S.trade }); return go('plan'); } S.at = i + 1; keep(); flow(.2); render('tour', { quiet: 1, held: held && !still }); };
+      const next = () => { stop(); if (last){ S.seen = 1; keep(); track('path_toured', { trade: S.trade }); return go('plan'); } S.at = i + 1; keep(); flow(.25); render('tour', { quiet: 1, held: held && !still }); };
       if (!held) at(() => { if (!held && !d.hidden) next(); else hold(); }, ms);
       $('[data-next]').onclick = next;
       $('[data-hold]').onclick = () => { if (held){ held = false; render('tour', { quiet: 1 }); } else hold(); };
@@ -222,8 +282,8 @@
       const IN = {
         site: `<img src="${im(dusk())}" alt="">`,
         phone: `<p class="bb">${esc(say('Hi, you’re through to {n}.'))}</p><p class="bb is-me">${esc(say(sc.phone.say[1].replace('me:', '')))}</p>`,
-        book: `<div class="wg-wk">${sc.book.week.map(([c, h, l]) => `<i style="grid-area:${h - 7}/${c + 1}/span ${l}"></i>`).join('')}<i class="is-n" style="grid-area:2/4/span 2"></i></div><p class="wg-l"><b>Sarah Cole</b>, Thursday at 9:00</p>`,
-        chase: sc.chase.dep ? `<p class="wg-n">${money('{dep}')}</p><p class="st is-ok">${TICK}Deposit paid</p>` : v ? `<p class="wg-n">Saturday, 10:00</p><p class="st is-ok">${TICK}Rebooked</p>` : `<p class="wg-n">${money('{price}')}</p><p class="st is-ok">${TICK}Accepted</p>`,
+        book: `<div class="wg-wk">${sc.book.week.map(([c, h, l]) => `<i style="grid-area:${h - 7}/${c + 1}/span ${l}"></i>`).join('')}<i class="is-n" style="grid-area:${slot()[1] - 7}/${slot()[0] + 1}/span 2"></i></div><p class="wg-l"><b>Sarah Cole</b>, ${DAY[slot()[0]]} at ${slot()[1]}:00</p>`,
+        chase: sc.chase.dep ? `<p class="wg-n">${money('{dep}')}</p><p class="st is-ok">${TICK}Deposit paid</p>` : v && S.later ? '<p class="wg-n">Next week</p><p class="st">Asks her again</p>' : v ? `<p class="wg-n">Saturday, 10:00</p><p class="st is-ok">${TICK}Rebooked</p>` : `<p class="wg-n">${money('{price}')}</p><p class="st is-ok">${TICK}Accepted</p>`,
         review: `<p class="wg-q">${esc(sc.review.quote)}</p><p class="wg-l">Sarah Cole, sample review</p>`,
       };
       show('Setup for ' + biz(), `<div class="wl">${APPS.map((a, i) => `<div class="wg is-${a.k}" data-w="${a.k}" style="animation-delay:${.05 + i * .07}s">${a.k === 'site' ? IN.site : ''}<div class="wg-t">${appIcon(a.k)}<span class="wg-s" data-sw><input type="checkbox" role="switch" data-a="${a.k}" aria-label="${label(a)}" aria-describedby="wd-${a.k}"><span class="sw2"></span></span></div><div class="wg-w"><b>${label(a)}</b><span id="wd-${a.k}" data-d></span></div>${a.k === 'site' ? '' : `<div class="wg-i" aria-hidden="true">${IN[a.k]}</div>`}</div>`).join('')}</div>`);
@@ -286,7 +346,7 @@
     const b = $('[data-back]', tom); if (b) b.onclick = () => { if (s === 'tour' && S.at > 0){ stop(); S.at--; keep(); return render('tour', { quiet: 1, held: true }); } if (s === 'plan'){ S.at = 0; } history.length > 1 && history.state && history.state.p ? history.back() : render('trade'); };
     const h = $('h1,h2', tom); if (h && !o.first && !(wide.matches && (s === 'name' || s === 'who'))) h.focus({ preventScroll: true });
   }
-  const pick = k => { if (S.trade !== k) Object.assign(S, { trade: k, opt: 0, at: 0, off: [], snag: S.pre || '', how: '' }); keep(); track('yours_trade', { trade: k }); load([t().seq[0], t().seq[1], done()]); };
+  const pick = k => { if (S.trade !== k) Object.assign(S, { trade: k, opt: 0, at: 0, off: [], snag: S.pre || '', how: '', slot: null, later: 0 }); keep(); track('yours_trade', { trade: k }); load([t().seq[0], t().seq[1], done()]); };
 
   /* the first screen's words: someone who has been here this visit carries on; someone from a social app, or comparing on Google, gets a line that suits */
   function hello(){
@@ -315,9 +375,14 @@
     if (e.target.closest('[data-all]')){ history.pushState({ p: 'trade', all: 1 }, ''); more(true); const f = $('.tl.is-rest'); if (f) f.focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-less]')){ history.state && history.state.all ? history.back() : more(false); return; }
     const a = e.target.closest('a[data-trade]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    const p = $('.tl-a', a) || $('img', a); tapped = { src: p.currentSrc || p.src, r: a.getBoundingClientRect(), c: getComputedStyle(a).borderRadius };
+    const p = $('.tl-a', a) || $('img', a); tapped = p && { src: p.currentSrc || p.src, r: a.getBoundingClientRect(), c: getComputedStyle(a).borderRadius };
     e.preventDefault(); pick(a.dataset.trade); go('name');
   });
+  /* run the pointer over a job and it goes from before to finished under it */
+  if (!still && matchMedia('(hover:hover)').matches){
+    os.addEventListener('pointermove', e => { const a = e.target.closest('.tl.is-do'); if (!a || !os.classList.contains('is-ran')) return; const r = a.getBoundingClientRect(); a.classList.add('is-rub'); a.style.setProperty('--x', (100 * (e.clientX - r.left) / r.width).toFixed(1) + '%'); });
+    os.addEventListener('pointerout', e => { const a = e.target.closest('.tl.is-do'); if (a && !a.contains(e.relatedTarget)) a.classList.remove('is-rub'); });
+  }
   d.addEventListener('click', e => { const dn = e.target.closest('[data-down]'); if (dn){ d.getElementById('what').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); return; }
     if (e.target.closest('[data-up]')){ scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); $('h1,h2', tom).focus({ preventScroll: true }); } });
   d.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('a,button,input,summary') || e.metaKey) return; const b = step !== 'trade' && $('[data-next]', tom); if (b){ e.preventDefault(); b.click(); } });

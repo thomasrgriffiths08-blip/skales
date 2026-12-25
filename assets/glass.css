@@ -5,21 +5,23 @@
 body{font-size:17px;line-height:1.52;letter-spacing:-.011em}
 h1,h2,h3{font-weight:650}
 .gl{background:rgba(250,250,252,.62);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 1px rgba(255,255,255,.9),0 0 0 .5px rgba(10,10,20,.13),0 6px 24px rgba(15,20,40,.08)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 1px rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.098),0 6px 24px rgba(0,0,0,.06)}
 
 /* ---------- the menu bar ----------
-   Sits on the wallpaper at the top of every page: the name, four places to go, Book a call, and See yours in blue. On a phone
+   Sits on the desk at the top of every page: the name, four places to go, Book a call, and See yours in blue. On a phone
    the places fold into Menu, and See yours is a button under the thumb (.gobar). */
-.hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;height:44px;padding:0 clamp(12px,1.8vw,24px);color:#0B0B10;font-size:.9063rem;letter-spacing:-.01em}
-.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,250,255,.58);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 .5px 0 rgba(10,12,40,.16)}
+.hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;height:44px;padding:0 clamp(12px,1.8vw,24px);color:#111214;font-size:.9063rem;letter-spacing:-.01em}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,253,246,.74);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);transition:opacity .25s}
+/* on the front page the bar is clear until the page moves under it */
+html:not(.is-moving) .hd.is-home::before{opacity:0}
 .hd .wordmark{display:inline-flex;align-items:center;height:44px;padding:0 14px 2px 4px}
 .wordmark{font-weight:700;font-size:1.375rem;letter-spacing:-.045em;line-height:1;color:var(--tx)}
 .wordmark i{font-style:normal;color:var(--blue)}
 .hd .wordmark i{color:#005FDB}
 .hd-nav{display:flex;gap:2px}
 .hd-nav a,.hd-book{display:inline-flex;align-items:center;height:36px;padding:0 13px;border-radius:18px;font-weight:550;white-space:nowrap;transition:background-color .2s}
-.hd-nav a:hover,.hd-book:hover{background:rgba(20,20,60,.09)}
-.hd-nav a[aria-current="page"]{background:rgba(20,20,60,.12)}
+.hd-nav a:hover,.hd-book:hover{background:rgba(0,0,0,.09)}
+.hd-nav a[aria-current="page"]{background:rgba(0,0,0,.12)}
 .hd-end{display:flex;align-items:center;gap:6px;margin-left:auto}
 .hd-time{padding-right:8px;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
 .hd-set{display:inline-flex;align-items:center;height:36px;padding:0 17px;border-radius:18px;background:var(--c);color:#fff;font-weight:600;white-space:nowrap;transition:background-color .2s,transform .2s var(--ease)}
@@ -27,32 +29,28 @@ h1,h2,h3{font-weight:650}
 .hd-more{display:none;position:relative}
 .hd-more summary{display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:20px;font-weight:600;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hd-more summary::-webkit-details-marker{display:none}
-.hd-more[open] summary{background:rgba(20,20,60,.12)}
-.hd-sheet{position:absolute;top:calc(100% + 8px);right:0;display:grid;width:236px;padding:7px;border-radius:22px;background:rgba(252,252,255,.97);box-shadow:0 0 0 .5px rgba(10,12,40,.2),0 24px 60px -14px rgba(12,8,60,.5)}
+.hd-more[open] summary{background:rgba(0,0,0,.12)}
+.hd-sheet{position:absolute;top:calc(100% + 8px);right:0;display:grid;width:236px;padding:7px;border-radius:22px;background:rgba(252,252,255,.97);box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 24px 60px -14px rgba(0,0,0,.30)}
 .hd-sheet a{display:flex;align-items:center;min-height:48px;padding:0 15px;border-radius:15px;font-size:1.0625rem;font-weight:500}
-.hd-sheet a:active,.hd-sheet a:hover{background:rgba(20,20,60,.08)}
+.hd-sheet a:active,.hd-sheet a:hover{background:rgba(0,0,0,.08)}
 .hd-sheet a[aria-current="page"]{font-weight:650}
-/* on the front page the bar is part of the desktop: clear glass over the wallpaper, and it scrolls away with it */
 .hd.is-home{position:fixed;inset:0 0 auto}
-.hd.is-home::before{background:rgba(250,250,255,.62);box-shadow:none}
 .gobar{display:none}
 
-/* ---------- the page is a window on the visitor's wallpaper ----------
-   data-day (dawn, day, dusk, night) is set from their own clock before anything is painted (tools/lib.js) */
-html{--wall:url(wall/day.webp);--wall-p:url(wall/day-p.webp);--wall-c:#6E8CFF}
-html[data-day=dawn]{--wall:url(wall/dawn.webp);--wall-p:url(wall/dawn-p.webp);--wall-c:#A79BFA}
-html[data-day=dusk]{--wall:url(wall/dusk.webp);--wall-p:url(wall/dusk-p.webp);--wall-c:#8A3FE0}
-html[data-day=night]{--wall:url(wall/night.webp);--wall-p:url(wall/night-p.webp);--wall-c:#3B3FE0}
-html{background:var(--wall-c)}
+/* ---------- the desk ----------
+   One yellow behind every page (assets/wall.js), white windows and clear glass on top of it, and one blue for the thing to press.
+   The photos are the only other colour. No purple anywhere. */
+html{--desk:#FFEEAA;--glass:rgba(255,255,255,.84);--blur:blur(36px) saturate(1.1);background:var(--desk)}
 body{background:none}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--desk) url(wall/wall.webp) center/cover no-repeat}
+@media (max-width:760px){body::before{background-image:url(wall/wall-p.webp)}}
 main{--sheet:clamp(0px,1.4vw,18px)}
-body>main:not(.is-desk){margin:var(--sheet) var(--sheet) 0;border-radius:26px;background:var(--pg);box-shadow:0 0 0 .5px rgba(10,12,40,.16),0 30px 90px -30px rgba(12,8,60,.55);overflow:clip}
-.is-desk .sheet{margin:0 clamp(0px,1.4vw,18px);border-radius:26px;background:var(--pg);box-shadow:0 0 0 .5px rgba(10,12,40,.16),0 30px 90px -30px rgba(12,8,60,.55);overflow:clip}
+body>main:not(.is-desk){margin:var(--sheet) var(--sheet) 0;border-radius:26px;background:var(--pg);box-shadow:0 0 0 .5px rgba(0,0,0,.08);overflow:clip}
+.is-desk .sheet{margin:0 clamp(0px,1.4vw,18px);border-radius:26px;background:var(--pg);box-shadow:0 0 0 .5px rgba(0,0,0,.08);overflow:clip}
 html[data-os=win] body>main:not(.is-desk),html[data-os=win] .is-desk .sheet{border-radius:8px}
 body>main.wrap{width:auto;max-width:none;padding-inline:max(var(--gut-l,20px),calc((100vw - 1240px)/2))}
 /* one question a screen (/start/, /enquire/): plain white, nothing to look at but the question */
-html:has(main.sf),body:has(>main.sf){background:var(--pg)}body:has(>main.sf)::before{display:none}
+html:has(main.sf),body:has(>main.sf){background:var(--pg)}
 body>main.sf:not(.is-desk){margin:0 auto;border-radius:0;box-shadow:none;overflow:visible}
 html[data-os=win] :is(.hd-nav a,.hd-book,.hd-set,.hd-more summary,.hd-sheet a){border-radius:5px}
 html[data-os=win] .hd-sheet{border-radius:8px}
@@ -62,7 +60,6 @@ html:is([data-os=mac],[data-os=ios],[data-os=ipad]) .hd{font-family:-apple-syste
 
 @media (max-width:899px){
   html{scroll-padding-top:62px}
-  body::before{background-image:var(--wall-p)}
   .hd-nav,.hd-time,.hd-set{display:none}
   .hd-more{display:block}
   .hd-book{height:40px;font-weight:600}
@@ -120,11 +117,11 @@ main{position:relative}
 .badge{background:var(--c);color:#fff}
 
 /* the last band before the footer: a soft grey sheet, the one blue button on it */
-.cta-band{margin:clamp(14px,1.8vw,26px) auto clamp(40px,6vw,80px);width:min(var(--shell),100% - 2*var(--pad));padding:clamp(36px,5vw,64px);border-radius:var(--r-l);background:var(--alu);color:var(--tx);border:0;position:relative;z-index:1}
+.cta-band{margin:clamp(14px,1.8vw,26px) auto clamp(40px,6vw,80px);width:min(var(--shell),100% - 2*var(--pad));padding:clamp(36px,5vw,64px);border-radius:var(--r-l);background:var(--pg);color:var(--tx);border:0;position:relative;z-index:1}
 .cta-band .wrap{width:100%}
 .cta-band .lead{color:var(--tx-2);opacity:1}
 .cta-band .btn-live{background:var(--c);color:#fff}
-.cta-band .btn-ghost{background:var(--pg);color:var(--tx)}
+.cta-band .btn-ghost{background:var(--fill);color:var(--tx)}
 .flood{background:var(--alu);color:var(--tx)}
 .invite{background:var(--alu);color:var(--tx)}
 .invite p{color:var(--tx-2)}
@@ -147,7 +144,7 @@ main{position:relative}
 }
 
 /* ---------- footer ---------- */
-.site-foot,.site-foot.is-dark{margin:0 clamp(0px,1.4vw,18px);background:rgba(250,250,255,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);margin-top:clamp(8px,1.4vw,18px);margin-bottom:clamp(0px,1.4vw,18px);border-radius:26px;border-top:0;color:var(--tx-2);padding-top:clamp(44px,6vw,72px)}
+.site-foot,.site-foot.is-dark{margin:0 clamp(0px,1.4vw,18px);background:#fff;margin-top:clamp(8px,1.4vw,18px);margin-bottom:clamp(0px,1.4vw,18px);border-radius:26px;border-top:0;color:var(--tx-2);padding-top:clamp(44px,6vw,72px)}
 .site-foot .f-note,.site-foot.is-dark .f-note{color:var(--tx-2)}
 .f-top h2{font-size:.875rem;letter-spacing:-.005em}
 .f-top a{font-size:.9063rem}
@@ -167,7 +164,7 @@ main{position:relative}
 @media (prefers-reduced-transparency:reduce){.gl,.hd::before{background:#fbfbfd;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* the short form in front of the calendar (L.leadForm), on /book/ and the home page */
-.lf{position:relative;scroll-margin-top:96px;padding:clamp(22px,3.2vw,40px);border-radius:var(--r-l,28px);background:var(--pg);box-shadow:0 0 0 1px var(--line),0 24px 70px -24px rgba(15,25,50,.16)}
+.lf{position:relative;scroll-margin-top:96px;padding:clamp(22px,3.2vw,40px);border-radius:var(--r-l,28px);background:var(--pg);box-shadow:0 0 0 1px var(--line),0 24px 70px -24px rgba(0,0,0,.12)}
 .lf.is-cal{padding:0;overflow:hidden}
 .lf h2,.lf h3{margin:0;font-size:clamp(1.375rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
 .lf-g{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:26px}

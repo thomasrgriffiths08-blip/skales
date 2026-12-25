@@ -21,14 +21,16 @@ const ICON = {
   chase: '<path d="M6.600 3.800h7.600l4 4v10a2.400 2.400 0 0 1-2.400 2.400H6.600a2 2 0 0 1-2-2V5.800a2 2 0 0 1 2-2z"/><path d="M13.800 10.200a2.300 2.300 0 0 0-4.300 1.200v2.200a2 2 0 0 1-1 1.900h5.700M8.200 12.700h3.900"/>',
   review: '<path d="M6.600 4.800h10.800a3 3 0 0 1 3 3v5.600a3 3 0 0 1-3 3h-4.800l-4.200 3.400v-3.400H6.600a3 3 0 0 1-3-3V7.800a3 3 0 0 1 3-3z"/><path d="M12 13.200c-2-1.300-3-2.300-3-3.400a1.500 1.500 0 0 1 3-.5 1.500 1.500 0 0 1 3 .5c0 1.100-1 2.100-3 3.400z" fill="currentColor"/>',
 };
+/* the plain tiles say what they do with a line icon, not a photo */
+const mark = d => `<svg class="tl-i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const icon = k => `<i class="app is-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></i>`;
 
 /* ---------- the first screen ---------- */
-const FIRST = ['drive', 'pool', 'garden', 'ext', 'heat', 'air', 'roof'];
+const FIRST = ['drive', 'pool', 'garden', 'ext', 'heat', 'roof', 'salon'];
 /* these four get finished in front of you: the photo from before is underneath and the new one is laid over it (t-<trade>-0.webp) */
 const DONE = ['drive', 'pool', 'garden', 'ext'];
 const thumb = (b, n, i, cls = '') => `<img${cls} src="${b}assets/yours/t-${n}.webp" width="560" height="380" alt=""${i < 6 ? ' fetchpriority="high"' : ''} decoding="async">`;
-const tile = (b, k, i) => `<a class="tl${FIRST.includes(k) ? '' : ' is-rest'}${k === 'other' ? ' is-other' : ''}${DONE.includes(k) ? ' is-do' : ''}" href="${b}${T[k].href}" data-trade="${k}">${DONE.includes(k) ? thumb(b, k + '-0', i) + thumb(b, k, i, ' class="tl-a"') : thumb(b, k, i)}<span>${k === 'other' ? 'Something else' : T[k].n}</span></a>`;
+const tile = (b, k, i) => `<a class="tl${FIRST.includes(k) ? '' : ' is-rest'}${k === 'other' ? ' is-other' : ''}${DONE.includes(k) ? ' is-do' : ''}" href="${b}${T[k].href}" data-trade="${k}">${DONE.includes(k) ? thumb(b, k + '-0', i) + thumb(b, k, i, ' class="tl-a"') : k === 'other' ? mark('<path d="M5 19l1-4.200L15.800 5a2 2 0 0 1 2.900 0l.3.300a2 2 0 0 1 0 2.900L9.200 18z"/><path d="m13.800 7 3.200 3.200"/>') : thumb(b, k, i)}<span>${k === 'other' ? 'Something else' : T[k].n}</span></a>`;
 const first = b => `<section class="os" id="os" data-step="trade" aria-label="See your business set up">
   <div class="os-wall" aria-hidden="true"><canvas></canvas></div>
   <div class="os-in">
@@ -42,7 +44,7 @@ const first = b => `<section class="os" id="os" data-step="trade" aria-label="Se
     </div>
     <div class="win" id="win">
       <div class="win-bar"><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span><b data-title>What do you do?</b></div>
-      <div class="win-in" data-win><div class="tls">${Object.keys(T).map((k, i) => tile(b, k, i)).join('')}<button class="tl is-tog" type="button" data-all><img src="${b}assets/yours/t-other.webp" width="560" height="380" alt="" decoding="async"><span>More trades</span></button><button class="tl is-less" type="button" data-less><span>Back</span></button></div></div>
+      <div class="win-in" data-win><div class="tls">${Object.keys(T).map((k, i) => tile(b, k, i)).join('')}<button class="tl is-tog" type="button" data-all>${mark('<path d="M12 5v14M5 12h14"/>')}<span>More trades</span></button><button class="tl is-less" type="button" data-less>${mark('<path d="m14.500 5.500-6.500 6.500 6.500 6.500"/>')}<span>Back</span></button></div></div>
     </div>
   </div>
   <ul class="dock" aria-label="What gets set up">${P.APPS.map(a => `<li data-app="${a.k}">${icon(a.k)}<span>${a.n}</span></li>`).join('')}</ul>
