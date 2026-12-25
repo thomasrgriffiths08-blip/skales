@@ -158,13 +158,14 @@
       /* Sarah can be moved: drag her, press a gap, or use the arrow keys. She snaps to the nearest time that is free, and gets a text */
       const cal = $('.ap-cal'), cols = $$('.d', cal), line = $$('.l', cal); let el, [c, h] = slot(), pull = null;
       const area = (i, j) => `${j - 6}/${i + 2}/span 2`, cell = e => { const y = line[0].getBoundingClientRect(), one = line[1].getBoundingClientRect().top - y.top, i = cols.findIndex(x => e.clientX < x.getBoundingClientRect().right); return [i < 0 ? 4 : i, 8 + (e.clientY - y.top) / one - 1]; };
+      const name = () => `Sarah Cole ${say(sc.add)}, ${h}:00, ${DAY[c]}. Arrow keys move her.`;
       const put = ([i, j], from) => {
-        const was = from || el.getBoundingClientRect(), same = i === c && j === h; [c, h] = [i, j]; el.style.gridArea = area(c, h); $('small', el).textContent = `${say(sc.add)}, ${h}:00`; el.setAttribute('aria-label', `Sarah Cole, ${DAY[c]} at ${h}:00. Arrow keys move her.`);
+        const was = from || el.getBoundingClientRect(), same = i === c && j === h; [c, h] = [i, j]; el.style.gridArea = area(c, h); $('small', el).textContent = `${say(sc.add)}, ${h}:00`; el.setAttribute('aria-label', name());
         const b = el.getBoundingClientRect(); if (!still) el.animate([{ transform: `translate(${was.left - b.left}px,${was.top - b.top}px)` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,1.2,.3,1)' });
         if (same) return; S.slot = [c, h]; keep(); const q = $('.cue', pane); if (q) q.remove(); toast('book', `Moved to ${DAY[c]}, ${h}:00`, 'Sarah’s had a text with the new time'); track('path_moved', { trade: S.trade }); nudge();
       };
       at(() => {
-        cal.insertAdjacentHTML('beforeend', `<button type="button" class="ev is-new" style="grid-area:${area(c, h)}" aria-label="Sarah Cole, ${DAY[c]} at ${h}:00. Arrow keys move her.">Sarah Cole<small>${esc(say(sc.add))}, ${h}:00</small></button>`); el = $('.ev.is-new', cal);
+        cal.insertAdjacentHTML('beforeend', `<button type="button" class="ev is-new" style="grid-area:${area(c, h)}" aria-label="${esc(name())}">Sarah Cole <small>${esc(say(sc.add))}, ${h}:00</small></button>`); el = $('.ev.is-new', cal);
         const mine = () => { hold(); stop(); };
         el.onpointerdown = e => { if (e.button) return; el.getAnimations().forEach(a => a.finish()); el.style.animation = 'none'; pull = { x: e.clientX, y: e.clientY, on: 0 }; el.setPointerCapture(e.pointerId); };
         el.onpointermove = e => { if (!pull) return; const x = e.clientX - pull.x, y = e.clientY - pull.y; if (!pull.on){ if (Math.hypot(x, y) < 5) return; mine(); pull.on = 1; el.classList.add('is-up'); cal.insertAdjacentHTML('beforeend', '<span class="gh"></span>'); } el.style.transform = `translate(${x}px,${y}px) scale(1.04)`; $('.gh', cal).style.gridArea = area(...near(...cell(e))); };
@@ -189,8 +190,8 @@
         at(() => ok(i ? 'Asking again next week' : sc.ok, i ? ['Still on the list', 'Sarah gets asked again next week'] : sc.note), 1900);
       }), 1700);
       else at(() => {
-        const cue = 'Your turn. Accept it as Sarah.'; st.outerHTML = '<button type="button" class="st is-go" data-yes><span class="is-l">Accept the quote</span><span class="is-s">Accept</span></button>'; qr.innerHTML = `<p class="cue">${cue}</p>`; const b = $('[data-yes]');
-        const yes = () => { b.disabled = true; qr.innerHTML = ''; chat(tk, sc.say.slice(1), 40, 0); at(() => { b.outerHTML = `<span class="st is-ok" data-st>${TICK}${sc.dep ? 'Accepted, deposit paid' : sc.ok}</span>`; toast('chase', sc.note[0], fill(sc.note[1])); nudge(); }, 650); };
+        const cue = 'Your turn. Accept it as Sarah.'; st.outerHTML = '<button type="button" class="st is-go" data-yes><span class="is-l">Accept the quote</span><span class="is-s">Accept</span></button><p class="cue is-by">' + cue + '</p>'; qr.innerHTML = `<p class="cue is-far">${cue}</p>`; const b = $('[data-yes]');
+        const yes = () => { b.disabled = true; qr.innerHTML = ''; b.nextElementSibling.style.visibility = 'hidden'; chat(tk, sc.say.slice(1), 40, 0); at(() => { b.nextElementSibling.remove(); b.outerHTML = `<span class="st is-ok" data-st>${TICK}${sc.dep ? 'Accepted, deposit paid' : sc.ok}</span>`; toast('chase', sc.note[0], fill(sc.note[1])); nudge(); }, 650); };
         b.onclick = () => { hold(); stop(); track('path_played', { part: S.trade }); yes(); };
         at(() => { if (held) return; b.classList.add('is-tap'); at(yes, 380); }, 3000);
       }, 1700);

@@ -93,10 +93,10 @@ a.hub-card:hover{background:var(--alu-2);transform:translateY(-2px)}
 .ag-who div{display:grid;min-width:0}
 .ag-who b{font-weight:400;font-size:.875rem;color:#202124}
 .ag-who span{font-size:.75rem;color:#4D5156;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ag-h{margin-top:8px;font-size:1.25rem;line-height:1.3;color:#1A0DAB}
+.ag-h{margin-top:8px;font-size:1.25rem;line-height:1.3;color:#1558D6}
 .ag-d{margin-top:4px;font-size:.875rem;line-height:1.55;color:#4D5156}
 .ag-sl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
-.ag-sl span{font-size:.875rem;color:#1A0DAB}
+.ag-sl span{font-size:.875rem;color:#1558D6}
 
 /* two plain sections in a row share one gap, and a pair of cards fills the row */
 .sec:not(.sec-alu)+.sec:not(.sec-alu){padding-top:0}
